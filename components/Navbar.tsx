@@ -9,7 +9,7 @@ interface NavbarProps {
 const Navbar: React.FC<NavbarProps> = ({ add }) => {
     return (
         <header className="sticky h-[10vh] w-full top-0 bg-zinc-400 z-50">
-            <section id="promotion-slice" className="h-[25%] bg-gradient-to-r from-lime-700 to-lime-900 flex justify-center items-center">
+            <section id="promotion-slice" className="h-[25%] bg-gradient-to-r from-gray-700 to-gray-500 flex justify-center items-center">
                 <a className="text-white capitalize text-xs">
                     {add}
                 </a>
