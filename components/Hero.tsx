@@ -1,10 +1,11 @@
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/Button";
+import Image from "next/image";
 
 interface HomePageHeroProps {
     img: string,
 }
 
-const HomePageHero: React.FC<HomePageHeroProps> = ({ img }) => {
+const HomePageHero: React.FC<HomePageHeroProps> = ({ imageUrl }) => {
     return ( 
         <section
             className="relative w-full max-h-[90vh] overflow-hidden"
@@ -12,9 +13,11 @@ const HomePageHero: React.FC<HomePageHeroProps> = ({ img }) => {
             <div
                 className="block h-full w-full"
             >
-                <img 
-                    className="w-full h-full object-cover inset-0 z-0 pointer-events-none select-none brightness-75" 
-                    src={img} 
+                <Image
+                    className="w-full h-full object-cover inset-0 z-10 pointer-events-none select-none brightness-75"
+                    width={2000}
+                    height={1600}
+                    src={imageUrl} 
                     alt="Image Of Nature"
                 />
             </div>

@@ -1,5 +1,5 @@
 import Navbar from "@/components/navbar/Navbar";
-import HomePageHero from "@/components/HomePageHero";
+import Hero from "@/components/Hero";
 
 export default function Home() {
 
@@ -7,8 +7,8 @@ export default function Home() {
     <div className="h-full">
       <Navbar add='shop our best sellers'/>
       <main>
-        <HomePageHero
-          img='/images/13.jpg'
+        <Hero
+          imageUrl='/images/13.jpg'
         />
       </main>
     </div>
