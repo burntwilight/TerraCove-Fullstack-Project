@@ -58,7 +58,7 @@ const Carousel: React.FC<CarouselProps> = ({ productPhotos }) => {
             <div className="mt-6 h-auto w-full flex justify-between items-center">
                 <button 
                     className="cursor-pointer"
-                    onClick={() => handleSlide(progress - 10, 100)}>
+                    onClick={() => handleSlide(progress - 10)}>
                     <FaArrowLeft size={16} />
                 </button>
                 {/* <span className="h-0 w-[25vw] border rounded-md border-black"></span> */}
