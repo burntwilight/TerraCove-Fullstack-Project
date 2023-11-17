@@ -8,8 +8,8 @@ interface NavbarProps {
 
 const Navbar: React.FC<NavbarProps> = ({ add }) => {
     return (
-        <header className="sticky h-[10vh] w-full top-0 bg-zinc-400 z-50">
-            <section id="promotion-slice" className="h-[25%] bg-gradient-to-r from-gray-700 to-gray-500 flex justify-center items-center">
+        <header className="sticky h-[10vh] w-full top-0 bg-zinc-100 z-50">
+            <section id="promotion-slice" className="h-[25%] bg-orange-900  flex justify-center items-center">
                 <a className="text-white capitalize text-xs">
                     {add}
                 </a>
@@ -32,46 +32,45 @@ const Navbar: React.FC<NavbarProps> = ({ add }) => {
                     <ul className="flex items-center whitespace-nowrap">
                         <li 
                             className=""
-
                         >
-                            <a className="group relative text-lg text-neutral-800 p-6" href="">
+                            <a className="group relative text-lg text-neutral-800 p-6" href="/all">
                                 Shop
                                 <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-neutral-800" />
                             </a>
                             
                         </li>
                         <li className="">
-                            <a className="group relative text-lg text-neutral-800 p-6" href="">
+                            <a className="group relative text-lg text-neutral-800 p-6" href="/best-sellers">
                                 Best Selling
                                 <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-neutral-800" />
                             </a>
                         </li>
                         <li>
-                            <a className="group relative text-lg text-neutral-800 p-6" href="">
+                            <a className="group relative text-lg text-neutral-800 p-6" href="/winter">
                                 Winter
                                 <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-neutral-800" />
                             </a>
                         </li>
                         <li>
-                            <a className="group relative text-lg text-neutral-800 p-6" href="">
+                            <a className="group relative text-lg text-neutral-800 p-6" href="/spring">
                                 Spring
                                 <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-neutral-800" />
                             </a>
                         </li>
                         <li>
-                            <a className="group relative text-lg text-neutral-800 p-6" href="">
+                            <a className="group relative text-lg text-neutral-800 p-6" href="/summer">
                                 Summer
                                 <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-neutral-800" />
                             </a>
                         </li>
                         <li>
-                            <a className="group relative text-lg text-neutral-800 p-6" href="">
+                            <a className="group relative text-lg text-neutral-800 p-6" href="/fall">
                                 Fall
                                 <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-neutral-800" />
                             </a>
                         </li>
                         <li>
-                            <a className="group relative text-lg text-neutral-800 p-6" href="">
+                            <a className="group relative text-lg text-neutral-800 p-6" href="/sale">
                                 Sale
                                 <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-neutral-800" />
                             </a>

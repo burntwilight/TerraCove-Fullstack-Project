@@ -1,5 +1,5 @@
 const New = () => {
-    return ( <div></div> );
+    return ( <div>Sale</div> );
 }
  
 export default New;

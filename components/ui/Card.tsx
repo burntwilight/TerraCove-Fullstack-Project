@@ -11,7 +11,7 @@ const Card: React.FC<CardProps> = ({ imageUrl, productName }) => {
         <div className="w-auto h-auto max-w-150 max-h-300 pr-4">
             <div className="flex flex-col items-center justify-center h-full">
                 <a href="/" className="flex flex-col items-center justify-center h-full">
-                    <div className="w-[150px] h-[200px] lg:w-[250px] lg:h-[300px]">
+                    <div className="w-[200px] h-[250px] md:w-[250px] md:h-[300px] lg:w-[300px] lg:h-[400px] xl:w-[500px] xl:h-[600px]">
                         <Image 
                             width={450}
                             height={450}
@@ -24,7 +24,7 @@ const Card: React.FC<CardProps> = ({ imageUrl, productName }) => {
                     <p id="product_name" className="pt-2">{productName}</p>
                     <p id="price">$22</p>
                 </a>
-                <Button className="border hover:bg-white hover:text-black hover:border-black uppercase text-center mt-2">
+                <Button className="bg-amber-950 border hover:bg-white hover:text-black hover:border-black uppercase text-center mt-2">
                     add to cart
                 </Button>
             </div>
