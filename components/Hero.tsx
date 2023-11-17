@@ -2,13 +2,14 @@ import { Button } from "@/components/ui/Button";
 import Image from "next/image";
 
 interface HomePageHeroProps {
-    img: string,
+    imageUrl: string,
 }
 
 const HomePageHero: React.FC<HomePageHeroProps> = ({ imageUrl }) => {
     return ( 
         <section
-            className="relative w-full max-h-[90vh] overflow-hidden"
+            className="relative w-full max-h-[90vh] overflow-hidden
+            mb-12"
         >
             <div
                 className="block h-full w-full"
@@ -22,9 +23,9 @@ const HomePageHero: React.FC<HomePageHeroProps> = ({ imageUrl }) => {
                 />
             </div>
 
-            <div className="absolute top-1/4 left-[10%] translate-y-50 z-10 uppercase">
+            <div className="absolute top-1/4 left-[10%] translate-y-50 z-10 uppercase line-clamp-3 whitespace-nowrap">
                 <h2 className="text-sm sm:text-lg md:text-2xl lg:text-3xl text-white mb-2">
-                    On Sale
+                    now available
                 </h2>
                 <h1 className="text-4xl sm:text-7xl md:text-8xl lg:text-9xl text-white">
                     Winter
