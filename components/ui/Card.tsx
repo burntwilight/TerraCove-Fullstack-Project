@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "./Button";
+import { motion } from 'framer-motion'
 
 interface CardProps {
     imageUrl: string,
@@ -11,16 +12,35 @@ const Card: React.FC<CardProps> = ({ imageUrl, productName }) => {
         <div className="w-auto h-auto max-w-150 max-h-300 pr-4">
             <div className="flex flex-col items-center justify-center h-full">
                 <a href="/" className="flex flex-col items-center justify-center h-full">
-                    <div className="w-[200px] h-[250px] md:w-[250px] md:h-[300px] lg:w-[300px] lg:h-[400px] xl:w-[500px] xl:h-[600px]">
+                    <motion.div 
+                        className="
+                            w-[200px] 
+                            h-[250px] 
+                            md:w-[250px] 
+                            md:h-[300px] 
+                            lg:w-[300px] 
+                            lg:h-[400px] 
+                            xl:w-[500px] 
+                            xl:h-[600px]
+                        "
+                        whileHover={{ filter: 'brightness(70%)' }}
+                    >
                         <Image 
                             width={450}
                             height={450}
                             src={imageUrl}
                             alt={productName}
                             // objectFit="contain"
-                            className="w-full h-full inset-0 z-0 transition-transform duration-200"
+                            className="
+                                w-full 
+                                h-full 
+                                inset-0 
+                                z-0 
+                                transition-transform 
+                                duration-200
+                            "
                         />
-                    </div>
+                    </motion.div>
                     <p id="product_name" className="pt-2">{productName}</p>
                     <p id="price">$22</p>
                 </a>

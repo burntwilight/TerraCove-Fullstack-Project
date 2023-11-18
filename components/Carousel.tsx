@@ -44,15 +44,11 @@ const Carousel: React.FC<CarouselProps> = ({ productPhotos }) => {
             
             <motion.div className='w-[200%] flex' animate={controls}>
                 {productPhotos.map((photo, index) =>
-                    <motion.div
-                        key={index}
-                        whileHover={{ filter: 'brightness(70%)' }}
-                    >
                         <Card
+                            key={index}
                             imageUrl={photo.imageUrl}
                             productName={photo.productName}
                         />
-                    </motion.div>
                 )}
             </motion.div>
             <div className="mt-6 h-auto w-full flex justify-between items-center">
