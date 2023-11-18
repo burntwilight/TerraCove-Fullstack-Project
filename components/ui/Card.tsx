@@ -9,9 +9,9 @@ interface CardProps {
 
 const Card: React.FC<CardProps> = ({ imageUrl, productName }) => {
     return (
-        <div className="w-auto h-auto max-w-150 max-h-300 pr-4">
-            <div className="flex flex-col items-center justify-center h-full">
-                <a href="/" className="flex flex-col items-center justify-center h-full">
+        <div className="w-auto h-auto max-w-150 max-h-300 pr-4 ">
+            <div className="flex flex-col items-center justify-center h-full ">
+                <a href="/" className="flex flex-col items-center justify-center h-full ">
                     <motion.div 
                         className="
                             w-[200px] 
@@ -22,15 +22,15 @@ const Card: React.FC<CardProps> = ({ imageUrl, productName }) => {
                             lg:h-[400px] 
                             xl:w-[500px] 
                             xl:h-[600px]
+                            
                         "
                         whileHover={{ filter: 'brightness(70%)' }}
                     >
-                        <Image 
+                        <Image
                             width={450}
                             height={450}
                             src={imageUrl}
                             alt={productName}
-                            // objectFit="contain"
                             className="
                                 w-full 
                                 h-full 
@@ -38,6 +38,7 @@ const Card: React.FC<CardProps> = ({ imageUrl, productName }) => {
                                 z-0 
                                 transition-transform 
                                 duration-200
+                                
                             "
                         />
                     </motion.div>

@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Carousel from "@/components/Carousel";
+import Footer from "@/components/Footer";
 
 import getProductImages from "@/lib/getProductImages";
 
@@ -18,7 +19,8 @@ export default function Home() {
         />
         <Carousel
           productPhotos={productPhotos}
-        /> 
+        />
+        <Footer />
       </main>
     </div>
   )

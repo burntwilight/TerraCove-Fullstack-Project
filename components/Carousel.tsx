@@ -1,9 +1,9 @@
 'use client'
 
-import { motion, useAnimation, useInView } from 'framer-motion';
+import { motion, useAnimation, useInView, useScroll } from 'framer-motion';
 import { FaArrowRight } from "react-icons/fa";
 import { FaArrowLeft } from "react-icons/fa";
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef } from 'react'
 
 
 import Card from '@/components/ui/Card'
@@ -31,6 +31,9 @@ const Carousel: React.FC<CarouselProps> = ({ productPhotos }) => {
     const ref = useRef(null)
     const isInView = useInView(ref, {once: true})
 
+    // TODO ADD X SCROLL CAPABILITY
+    // const { scrollX } = useScroll({ container: ref })
+
     return ( 
         <motion.section
             className='mb-12 mx-12 overflow-x-hidden relative' 
@@ -42,7 +45,10 @@ const Carousel: React.FC<CarouselProps> = ({ productPhotos }) => {
             }}
         >
             
-            <motion.div className='w-[200%] flex' animate={controls}>
+            <motion.div 
+                className='w-[200%] flex' 
+                animate={controls}
+            >
                 {productPhotos.map((photo, index) =>
                         <Card
                             key={index}
@@ -54,17 +60,21 @@ const Carousel: React.FC<CarouselProps> = ({ productPhotos }) => {
             <div className="mt-6 h-auto w-full flex justify-between items-center">
                 <button 
                     className="cursor-pointer"
-                    onClick={() => handleSlide(progress - 10)}>
-                    <FaArrowLeft size={16} />
+                    onClick={() => handleSlide(progress - 10)}
+                >
+                    <div className='border rounded-full border-black hover:text-white hover:bg-black transition-all duration-200 p-2 sm:p-3 md:p-4 l:p-5 xl:p-6'>
+                        <FaArrowLeft size={16} />
+                    </div>
                 </button>
-                {/* <span className="h-0 w-[25vw] border rounded-md border-black"></span> */}
                 <Progress value={progress} />
                 <button 
                     className="cursor-pointer"
-                    onClick={() => handleSlide(progress + 10)}>
-                    <FaArrowRight size={16} />
+                    onClick={() => handleSlide(progress + 10)}
+                >
+                    <div className='border rounded-full border-black hover:text-white hover:bg-black transition-all duration-200 p-2 md:p-4 l:p-5 xl:p-6'>
+                        <FaArrowRight size={16} />
+                    </div>
                 </button>
-                
             </div>
             
         </motion.section>    
