@@ -4,8 +4,8 @@ import { BsFacebook, BsInstagram, BsTiktok } from "react-icons/bs";
 const Footer = () => {
     return (
         <footer className="pb-6">
-            <div id="footer-container" className="flex flex-col mx-12">
-                <section className="flex justify-between pb-6">
+            <div id="footer-container" className="flex flex-col mx-12 pt-12 border-t border-t-black">
+                <section className="flex flex-wrap justify-between pb-6">
                     <div>
                         <h1 className="text-xl pb-4">
                             About
@@ -34,14 +34,19 @@ const Footer = () => {
                             Resources
                         </h1>
                         <ul className="text-md">
-                            Get Help
+                            <li>
+                                <a href="#">
+                                    Get Help
+                                </a>
+                            </li>
+                            
                         </ul>
                     </div>
                     <div>
                         <h1 className="text-xl pb-4">
                             Social Media
                         </h1>
-                        <ul className="text-md flex">
+                        <ul className="text-md flex justify-center">
                             <div className="pr-2">
                                 <a className="
                                     flex 
@@ -99,7 +104,7 @@ const Footer = () => {
                         </ul>
                     </div>
                 </section>
-                <section className="flex justify-between items-center sm:items-end">
+                <section className="flex flex-wrap justify-between items-center sm:items-end">
                     <div className="pr-2 text-2xl">
                         TerraCove
                     </div>

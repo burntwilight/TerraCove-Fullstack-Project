@@ -34,7 +34,7 @@ const Carousel: React.FC<CarouselProps> = ({ productPhotos }) => {
     // TODO ADD X SCROLL CAPABILITY
     // const { scrollX } = useScroll({ container: ref })
 
-    return ( 
+    return (
         <motion.section
             className='mb-12 mx-12 overflow-x-hidden relative' 
             ref={ref}
@@ -57,7 +57,7 @@ const Carousel: React.FC<CarouselProps> = ({ productPhotos }) => {
                         />
                 )}
             </motion.div>
-            <div className="mt-6 h-auto w-full flex justify-between items-center">
+            <div className="pt-6 h-auto w-full flex justify-between items-center">
                 <button 
                     className="cursor-pointer"
                     onClick={() => handleSlide(progress - 10)}
