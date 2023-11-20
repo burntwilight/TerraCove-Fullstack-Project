@@ -1,0 +1,64 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+datasource db {
+  provider     = "mysql"
+  url          = env("DATABASE_URL")
+  relationMode = "prisma"
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/client"
+}
+
+// HANDLE THIS AUTHENTICATION VIA 
+model Sellers {
+  id       Int      @id @default(autoincrement())
+  Orders   Orders[]
+}
+
+model Categories {
+  id       Int        @id @default(autoincrement())
+  name     String
+  Products Products[]
+}
+
+model Products {
+  id          Int          @id @default(autoincrement())
+  name        String
+  description String
+  price       Float
+  imageUrl    String
+  category    Categories   @relation(fields: [categoryId], references: [id])
+  categoryId  Int
+  Orders      Orders?      @relation(fields: [ordersId], references: [id])
+  ordersId    Int?
+  OrderItems  OrderItems[]
+
+  @@index([categoryId])
+  @@index([ordersId])
+}
+
+model Orders {
+  id         Int          @id @default(autoincrement())
+  createdAt  DateTime     @default(now())
+  user       Sellers        @relation(fields: [userId], references: [id])
+  userId     Int
+  products   Products[]
+  OrderItems OrderItems[]
+
+  @@index([userId])
+}
+
+model OrderItems {
+  id        Int      @id @default(autoincrement())
+  quantity  Int
+  order     Orders   @relation(fields: [orderId], references: [id])
+  orderId   Int
+  product   Products @relation(fields: [productId], references: [id])
+  productId Int
+
+  @@index([orderId])
+  @@index([productId])
+}

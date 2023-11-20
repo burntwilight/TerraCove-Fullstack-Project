@@ -1,21 +1,31 @@
 import { FaMagnifyingGlass } from "react-icons/fa6";
 import { IoBagOutline } from "react-icons/io5";
+import { BsFillPersonFill } from "react-icons/bs";
 import { RxHamburgerMenu } from "react-icons/rx";
+import { SignedOut, UserButton } from "@clerk/nextjs";
+import Link from "next/link";
 
 interface NavbarProps {
     add: string;
+    redirect: string
 }
 
-const Navbar: React.FC<NavbarProps> = ({ add }) => {
+const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
+
+    const user = true
+
     return (
         <header className="sticky h-[10vh] w-full top-0 bg-zinc-100 z-50">
             <section id="promotion-slice" className="h-[25%] bg-orange-900  flex justify-center items-center">
-                <a className="text-white capitalize text-xs">
+                <a 
+                    className="text-white capitalize text-xs"
+                    href={redirect}
+                >
                     {add}
                 </a>
             </section>
             <section id="navigation-section" className="w-full h-[75%] flex justify-between items-center px-12 mx-auto">
-                <div id="mobile-hamburger" className="lg:hidden flex flex-1 justify-start items-center">
+                <div id="mobile-hamburger" className="lg:hidden flex flex-1 justify-start items-center pr-2">
                     <RxHamburgerMenu size={20} />
                 </div>
                 <div id="navbar-left" className="flex items-center">
@@ -78,16 +88,28 @@ const Navbar: React.FC<NavbarProps> = ({ add }) => {
                     </ul>
                 </nav>
                 <nav id="navbar-right" className="max-lg:flex max-lg:flex-1 max-lg:justify-end">
-                    <ul className="flex justify-end items-center">
-                        <li className="hidden lg:flex p-6">
+                    <ul className="flex justify-end items-center gap-2 sm:gap-3 md:gap-4 lg:gap-5 xl:gap-6">
+                        <li className="hidden lg:flex ">
                             <button className="text-neutral-800 h-5 w-5">
                                 <FaMagnifyingGlass size={20} />
                             </button>
                         </li>
-                        <li className="h-5 w-5 lg:ml-2">
+                        <li className="h-5 w-5 ">
                             <button className="text-neutral-800 h-5 w-5">
                                 <IoBagOutline size={20} />
                             </button>
+                        </li>
+                        <SignedOut>
+                            <li className="h-5 w-5 border border-black rounded-full flex justify-center items-center p-4">
+                                <Link href={'/sign-in'}>
+                                    <BsFillPersonFill size={24}/>
+                                </Link>
+                            </li>
+                        </SignedOut>
+                        <li className="">
+                            <UserButton
+                                afterSignOutUrl='/'
+                            />
                         </li>
                     </ul>
                 </nav>

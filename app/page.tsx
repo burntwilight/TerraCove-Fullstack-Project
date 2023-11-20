@@ -15,7 +15,7 @@ export default function Home() {
 
   return (
     <div>
-      <Navbar add='shop our best sellers'/>
+      <Navbar add='shop our best sellers' redirect='/best-sellers'/>
       <main>
         <Hero
           imageUrl='/images/nature/hero-2.jpg'
