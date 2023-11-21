@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/shadcn-ui/button";
 import Image from "next/image";
 
 interface HomePageHeroProps {

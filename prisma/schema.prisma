@@ -12,7 +12,6 @@ generator client {
   output   = "./generated/client"
 }
 
-// HANDLE THIS AUTHENTICATION VIA 
 model Sellers {
   id       Int      @id @default(autoincrement())
   Orders   Orders[]

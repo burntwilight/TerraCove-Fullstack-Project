@@ -13,6 +13,7 @@ interface NavbarProps {
 const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
 
     const user = true
+    // TODO MAKE CART TOGGLE BASED ON BAG BUTTON
 
     return (
         <header className="sticky h-[10vh] w-full top-0 bg-zinc-100 z-50">
@@ -30,7 +31,7 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
                 </div>
                 <div id="navbar-left" className="flex items-center">
                     
-                <a className="text-2xl text-neutral-800 h-8" href="">
+                <a className="text-2xl text-black h-8" href="">
                     {/* TODO ADD TREE IMAGE ON HOVER */}
                     {/* <span className="hidden group-hover:inline-block">
                         <img className="transition-all duration-300 ease-in-out" src="../icon.png" width={'16px'} alt="Tree Image" />
@@ -43,60 +44,63 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
                         <li 
                             className=""
                         >
-                            <a className="group relative text-lg text-neutral-800 p-6" href="/all">
+                            <a className="group relative text-lg text-black p-6" href="/all">
                                 Shop
                                 <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-neutral-800" />
                             </a>
                             
                         </li>
                         <li className="">
-                            <a className="group relative text-lg text-neutral-800 p-6" href="/best-sellers">
+                            <a className="group relative text-lg text-black p-6" href="/best-sellers">
                                 Best Selling
-                                <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-neutral-800" />
+                                <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-black" />
                             </a>
                         </li>
                         <li>
-                            <a className="group relative text-lg text-neutral-800 p-6" href="/winter">
+                            <a className="group relative text-lg text-black p-6" href="/winter">
                                 Winter
-                                <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-neutral-800" />
+                                <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-black" />
                             </a>
                         </li>
                         <li>
-                            <a className="group relative text-lg text-neutral-800 p-6" href="/spring">
+                            <a className="group relative text-lg text-black p-6" href="/spring">
                                 Spring
-                                <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-neutral-800" />
+                                <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-black" />
                             </a>
                         </li>
                         <li>
-                            <a className="group relative text-lg text-neutral-800 p-6" href="/summer">
+                            <a className="group relative text-lg text-black p-6" href="/summer">
                                 Summer
-                                <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-neutral-800" />
+                                <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-black" />
                             </a>
                         </li>
                         <li>
-                            <a className="group relative text-lg text-neutral-800 p-6" href="/fall">
+                            <a className="group relative text-lg text-black p-6" href="/fall">
                                 Fall
-                                <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-neutral-800" />
+                                <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-black" />
                             </a>
                         </li>
                         <li>
-                            <a className="group relative text-lg text-neutral-800 p-6" href="/sale">
+                            <a className="group relative text-lg text-black p-6" href="/sale">
                                 Sale
-                                <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-neutral-800" />
+                                <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-black" />
                             </a>
                         </li>
                     </ul>
                 </nav>
                 <nav id="navbar-right" className="max-lg:flex max-lg:flex-1 max-lg:justify-end">
                     <ul className="flex justify-end items-center gap-2 sm:gap-3 md:gap-4 lg:gap-5 xl:gap-6">
-                        <li className="hidden lg:flex ">
-                            <button className="text-neutral-800 h-5 w-5">
+                        <li className="hidden lg:flex">
+                            <button className="text-black h-5 w-5">
                                 <FaMagnifyingGlass size={20} />
                             </button>
                         </li>
-                        <li className="h-5 w-5 ">
-                            <button className="text-neutral-800 h-5 w-5">
-                                <IoBagOutline size={20} />
+                        <li className="flex justify-center items-center h-5 w-5">
+                            <button 
+                                className="text-black h-5 w-5 flex justify-center items-center"
+                                // onClick={() => {toggleCart}}
+                            >
+                                <IoBagOutline size={22} />
                             </button>
                         </li>
                         <SignedOut>
@@ -114,7 +118,6 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
                     </ul>
                 </nav>
             </section>
-
         </header>
     );
 }

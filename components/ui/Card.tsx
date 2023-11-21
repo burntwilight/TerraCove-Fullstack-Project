@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Button } from "./Button";
+import { Button } from "../shadcn-ui/button";
 import { motion } from 'framer-motion'
 
 interface CardProps {
