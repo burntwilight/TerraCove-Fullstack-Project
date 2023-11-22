@@ -9,8 +9,7 @@ import CardSection from "@/components/seller-components/CardSection";
 import { RecentSales } from "@/components/seller-components/RecentSales";
 
 const SellerDashboard = () => {
-    
-    
+
     const { userId } = auth()
 
     return (
@@ -58,12 +57,13 @@ const SellerDashboard = () => {
                         
                         <Button
                             className="bg-gray-500 border hover:bg-white hover:text-black hover:border-teal-100 uppercase text-center mt-4"
+                            
                         >
                             Add Item
                         </Button>
                     </div>
                     
-                    {/* <AddItemModal /> */}
+                    <AddItemModal />
                 </section>
             </main>
         </div>
