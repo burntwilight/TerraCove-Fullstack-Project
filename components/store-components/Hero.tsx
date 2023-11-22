@@ -20,6 +20,7 @@ const HomePageHero: React.FC<HomePageHeroProps> = ({ imageUrl }) => {
                     height={1600}
                     src={imageUrl} 
                     alt="Image Of Nature"
+                    priority
                 />
             </div>
 

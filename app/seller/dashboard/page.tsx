@@ -64,13 +64,61 @@ const SellerDashboard = () => {
                             </div>
                         </div>
 
-                        
-                        <Button
-                            className="bg-gray-500 border hover:bg-white hover:text-black hover:border-teal-100 uppercase text-center mt-4"
-                            onClick={openAddItemModal}
-                        >
-                            Add Item
-                        </Button>
+                        {/* ACTIONS SECTION */}
+                        <div className="w-full h-[10%] flex flex-col justify-center items-center">
+                            <h1 className="text-black text-2xl font-bold">Actions</h1>
+                            <div className="flex justify-evenly items-center">
+                                <Button
+                                    className="
+                                        bg-gray-500 
+                                        border 
+                                        hover:bg-white 
+                                        hover:text-black 
+                                        hover:border-teal-100 
+                                        uppercase 
+                                        text-center 
+                                        mt-4 
+                                        mb-2
+                                    "
+                                    onClick={openAddItemModal}
+                                >
+                                    Add Item
+                                </Button>
+                                <Button
+                                    className="
+                                    bg-gray-500 
+                                    border 
+                                    hover:bg-white 
+                                    hover:text-black 
+                                    hover:border-teal-100 
+                                    uppercase 
+                                    text-center 
+                                    mt-4 
+                                    mb-2
+                                "                                    
+                                    onClick={openAddItemModal}
+                                >
+                                    Delete Item
+                                </Button>
+                                <Button
+                                    className="
+                                    bg-gray-500 
+                                    border 
+                                    hover:bg-white 
+                                    hover:text-black 
+                                    hover:border-teal-100 
+                                    uppercase 
+                                    text-center 
+                                    mt-4 
+                                    mb-2
+                                "                                    
+                                    onClick={openAddItemModal}
+                                >
+                                    Update Items
+                                </Button>                                
+                            </div>
+
+                        </div>
                     </div>
                     
                     <AddItemModal
