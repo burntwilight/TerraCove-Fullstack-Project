@@ -1,4 +1,5 @@
-import { auth } from "@clerk/nextjs";
+'use client'
+// import { auth } from "@clerk/nextjs";
 
 import { Button } from "@/components/shadcn-ui/button";
 import Overview from '@/components/seller-components/Overview'
@@ -7,10 +8,19 @@ import SellerNavBar from "@/components/seller-components/navbars/SellerNavbar";
 import SellerMobileNavbar from '@/components/seller-components/navbars/SellerMobileNavbar'
 import CardSection from "@/components/seller-components/CardSection";
 import { RecentSales } from "@/components/seller-components/RecentSales";
+import { useState } from "react";
 
 const SellerDashboard = () => {
 
-    const { userId } = auth()
+    // const { userId } = auth()
+    const [isAddItemModalOpen, setAddItemModalOpen] = useState(false)
+
+    const openAddItemModal = () => {
+        setAddItemModalOpen(true)
+    }
+    const closeAddItemModal = () => {
+        setAddItemModalOpen(false)
+    }
 
     return (
         <div className="w-full h-screen flex overflow-hidden">
@@ -57,13 +67,16 @@ const SellerDashboard = () => {
                         
                         <Button
                             className="bg-gray-500 border hover:bg-white hover:text-black hover:border-teal-100 uppercase text-center mt-4"
-                            
+                            onClick={openAddItemModal}
                         >
                             Add Item
                         </Button>
                     </div>
                     
-                    <AddItemModal />
+                    <AddItemModal
+                        isOpen={isAddItemModalOpen}
+                        onClose={closeAddItemModal}
+                    />
                 </section>
             </main>
         </div>
