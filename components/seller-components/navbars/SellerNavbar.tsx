@@ -6,6 +6,7 @@ import { AiOutlineHome } from 'react-icons/ai'
 import { UserButton } from "@clerk/nextjs";
 import SignOutButton from "../SignOutButton";
 import { BsListCheck, BsBook, BsGraphUpArrow } from "react-icons/bs";
+import Link from "next/link";
 
 interface SellerNavBarProps {
     sellerName: string;
@@ -53,7 +54,10 @@ const SellerNavBar: React.FC<SellerNavBarProps> = ({ sellerName }) => {
             </NavItem>
           </nav>
           <div className="flex justify-start items-end">
-            <SignOutButton />
+            <div className="w-full flex justify-evenly">
+              <SignOutButton />
+              <Link href={'/'} className="leading-5 text-md pl-4">Home</Link>
+            </div>
           </div>
         </div>
     );

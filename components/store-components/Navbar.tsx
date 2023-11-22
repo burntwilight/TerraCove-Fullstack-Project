@@ -2,7 +2,8 @@ import { FaMagnifyingGlass } from "react-icons/fa6";
 import { IoBagOutline } from "react-icons/io5";
 import { BsFillPersonFill } from "react-icons/bs";
 import { RxHamburgerMenu } from "react-icons/rx";
-import { SignedOut, UserButton } from "@clerk/nextjs";
+import { MdOutlineSpaceDashboard } from "react-icons/md";
+import { SignedOut, UserButton, auth } from "@clerk/nextjs";
 import Link from "next/link";
 
 interface NavbarProps {
@@ -12,7 +13,8 @@ interface NavbarProps {
 
 const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
 
-    const user = true
+    const user = auth()
+    console.log(user)
     // TODO MAKE CART TOGGLE BASED ON BAG BUTTON
 
     return (
@@ -110,6 +112,15 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
                                 </Link>
                             </li>
                         </SignedOut>
+                        { user.userId &&
+                            <li className="h-5 w-5 flex justify-center items-center p-2">
+                                <Link
+                                    href={'/seller/dashboard'}
+                                >
+                                    <MdOutlineSpaceDashboard size={20} />
+                                </Link>
+                            </li>
+                        }
                         <li className="">
                             <UserButton
                                 afterSignOutUrl='/'
