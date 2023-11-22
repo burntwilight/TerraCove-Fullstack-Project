@@ -14,7 +14,6 @@ interface NavbarProps {
 const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
 
     const user = auth()
-    console.log(user)
     // TODO MAKE CART TOGGLE BASED ON BAG BUTTON
 
     return (
@@ -126,15 +125,6 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
                                 afterSignOutUrl='/'
                             />
                         </li>
-                        { user.userId &&
-                            <li className="h-5 w-5 flex justify-center items-center p-4">
-                                <Link
-                                    href={'/seller/dashboard'}
-                                >
-                                    <MdOutlineSpaceDashboard size={20} />
-                                </Link>
-                            </li>
-                        }
                     </ul>
                 </nav>
             </section>
