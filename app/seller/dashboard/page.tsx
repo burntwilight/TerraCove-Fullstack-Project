@@ -3,7 +3,7 @@
 
 import { Button } from "@/components/shadcn-ui/button";
 import Overview from '@/components/seller-components/Overview'
-import AddItemModal from "@/components/seller-components/seller-modals/AddItemModal";
+import AddItemModal from "@/components/seller-components/modals/AddItemModal";
 import SellerNavBar from "@/components/seller-components/navbars/SellerNavbar";
 import SellerMobileNavbar from '@/components/seller-components/navbars/SellerMobileNavbar'
 import CardSection from "@/components/seller-components/CardSection";
@@ -14,6 +14,7 @@ const SellerDashboard = () => {
 
     // const { userId } = auth()
     const [isAddItemModalOpen, setAddItemModalOpen] = useState(false)
+    
 
     const openAddItemModal = () => {
         setAddItemModalOpen(true)

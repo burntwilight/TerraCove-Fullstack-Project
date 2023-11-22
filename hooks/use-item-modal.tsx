@@ -2,8 +2,8 @@ import { create } from 'zustand'
 
 interface useItemModalInterface {
     isOpen: boolean
-    onOpen: () => {}
-    onClose: () => {}
+    onOpen: () => void
+    onClose: () => void
 }
 
 export const useItemModal = create<useItemModalInterface> ((set) => ({

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import axios from 'axios'
+import { useItemModal } from '@/hooks/use-item-modal';
 
 interface AddItemModalProps {
     isOpen: boolean,
@@ -14,6 +15,8 @@ const AddItemModal: React.FC<AddItemModalProps> = ({
     onClose,
     children
 }) => {
+    const itemModal = useItemModal()
+    // console.log(itemModal)
     const onChange = (open: boolean) => {if (!open) {onClose()}}
     const [loading, setLoading] = useState(false)
 
