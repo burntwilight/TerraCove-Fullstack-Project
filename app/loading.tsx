@@ -5,7 +5,7 @@ const Loading = () => {
             <Loader
                 twLineHeight="leading-loose"
                 twBackground="bg-zinc-400"
-                imgUrl="/images/7.jpg"      
+                imgUrl="/images/nature/7.jpg"      
             />
     );
 }

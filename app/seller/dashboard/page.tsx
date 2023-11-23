@@ -1,5 +1,4 @@
 'use client'
-// import { auth } from "@clerk/nextjs";
 
 import { Button } from "@/components/shadcn-ui/button";
 import Overview from '@/components/seller-components/Overview'
@@ -12,7 +11,7 @@ import { useState } from "react";
 
 const SellerDashboard = () => {
 
-    // const { userId } = auth()
+
     const [isAddItemModalOpen, setAddItemModalOpen] = useState(false)
     
 
@@ -97,7 +96,7 @@ const SellerDashboard = () => {
                                     mt-4 
                                     mb-2
                                 "                                    
-                                    onClick={openAddItemModal}
+                                    onClick={() => {}}
                                 >
                                     Delete Item
                                 </Button>
@@ -113,7 +112,7 @@ const SellerDashboard = () => {
                                     mt-4 
                                     mb-2
                                 "                                    
-                                    onClick={openAddItemModal}
+                                    onClick={() => {}}
                                 >
                                     Update Items
                                 </Button>                                
