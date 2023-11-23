@@ -34,8 +34,26 @@ const ReviewSection = () => {
                             />
                             <AvatarFallback></AvatarFallback>
                             </Avatar>
-                            <h2 className='text-xl text-black pt-2'>Testing</h2>
-                            <p className='text-center text-sm text-black max-w-[200px] text-ellipsis line-clamp-2'>"Top quality hand made products!"</p>
+                            <h2 
+                                className='text-xl text-black pt-2'
+                                style={{
+                                    transform: isInView ? "none" : "translateY(200px)",
+                                    opacity: isInView ? 1 : 0,
+                                    transition: "all 0.9s cubic-bezier(0.17, 0.55, 0.55, 1) 0.5s"
+                                }}
+                            >
+                                Testing
+                            </h2>
+                            <p 
+                                className='text-center text-sm text-black max-w-[200px] text-ellipsis line-clamp-2'
+                                style={{
+                                    transform: isInView ? "none" : "translateY(200px)",
+                                    opacity: isInView ? 1 : 0,
+                                    transition: "all 0.9s cubic-bezier(0.17, 0.55, 0.55, 1) 0.7s"
+                                }}
+                            >
+                                "Top quality hand made products!"
+                            </p>
                         </div>
                     </div>
 
