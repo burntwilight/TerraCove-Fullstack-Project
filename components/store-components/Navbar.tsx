@@ -105,9 +105,10 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
                             </button>
                         </li>
                         <SignedOut>
-                            <li className="h-5 w-5 border border-black rounded-full flex justify-center items-center p-4">
-                                <Link href={'/sign-in'}>
-                                    <BsFillPersonFill size={24}/>
+                            <li className="border flex justify-center items-center p-4">
+                                <Link className="leading-4 " href={'/sign-in'}>
+                                    {/* <BsFillPersonFill size={24}/> */}
+                                    Sign In
                                 </Link>
                             </li>
                         </SignedOut>

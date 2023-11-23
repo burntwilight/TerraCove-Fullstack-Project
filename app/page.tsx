@@ -5,7 +5,7 @@ import Footer from "@/components/store-components/Footer";
 
 import getProductImages from "@/lib/getProductImages";
 import VideoSection from "@/components/store-components/VideoSection";
-import TestimonialSection from "@/components/store-components/ReviewSection";
+import TestimonialSection from "@/components/store-components/reviews-section/ReviewSection";
 import CartModal from '@/components/store-components/modals/CartModal'
 
 
