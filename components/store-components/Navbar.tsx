@@ -7,31 +7,27 @@ import { RxHamburgerMenu } from "react-icons/rx";
 import { MdOutlineSpaceDashboard } from "react-icons/md";
 import { SignedOut, UserButton, auth } from "@clerk/nextjs";
 import Link from "next/link";
-import axios from 'axios'
+import { useState } from 'react'
+
 
 interface NavbarProps {
     add: string;
-    redirect: string
+    redirect: string;
 }
 
 const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
 
-    // const user = auth()
+    const [isModalOpen, setIsModalOpen] = useState(false);
 
-    const handleCheckout = async (e) => {
-        e.preventDefault()
-        const { data } = await axios.post('/api/payment', 
-        {
-            priceId: 'price_1ODyopHy9nDt08d7pP3hID1g'
-        },
-        {
-            headers: {
-                'Content-Type': 'application/json'
-            },
-        }
-        )
-        window.location.assign(data)
-    }
+    const openModal = () => {
+      setIsModalOpen(true);
+    };
+  
+    const closeModal = () => {
+      setIsModalOpen(false);
+    };
+
+    // const user = auth()
 
     // TODO MAKE CART TOGGLE BASED ON BAG BUTTON
 
@@ -118,7 +114,7 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
                         <li className="flex justify-center items-center h-5 w-5">
                             <button 
                                 className="text-black h-5 w-5 flex justify-center items-center"
-                                onClick={handleCheckout}
+                                // onClick={() => {}}
                             >
                                 <IoBagOutline size={22} />
                             </button>

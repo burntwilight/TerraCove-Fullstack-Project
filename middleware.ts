@@ -9,9 +9,7 @@ export default authMiddleware({
       '/best-sellers',
       '/checkout',
       '/not-found',
-      '/api/getproducts',
-      '/api/seller-items',
-      '/api/checkout'
+      '/api(.*)'
     ],
 });
 
