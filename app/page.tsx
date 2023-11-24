@@ -3,7 +3,7 @@ import Hero from "@/components/store-components/Hero";
 import Carousel from "@/components/store-components/Carousel";
 import Footer from "@/components/store-components/Footer";
 
-import getProductImages from "@/lib/getProductImages";
+import getProductImages from "@/actions/getProductImages";
 import VideoSection from "@/components/store-components/VideoSection";
 import TestimonialSection from "@/components/store-components/reviews-section/ReviewSection";
 import CartModal from '@/components/store-components/modals/CartModal'

@@ -8,7 +8,10 @@ export default authMiddleware({
     publicRoutes: ['/',
       '/best-sellers',
       '/checkout',
-      '/not-found'
+      '/not-found',
+      '/api/getproducts',
+      '/api/seller-items',
+      '/api/checkout'
     ],
 });
 

@@ -1,3 +1,5 @@
+'use client'
+
 import { FaMagnifyingGlass } from "react-icons/fa6";
 import { IoBagOutline } from "react-icons/io5";
 import { BsFillPersonFill } from "react-icons/bs";
@@ -5,6 +7,7 @@ import { RxHamburgerMenu } from "react-icons/rx";
 import { MdOutlineSpaceDashboard } from "react-icons/md";
 import { SignedOut, UserButton, auth } from "@clerk/nextjs";
 import Link from "next/link";
+import axios from 'axios'
 
 interface NavbarProps {
     add: string;
@@ -13,7 +16,23 @@ interface NavbarProps {
 
 const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
 
-    const user = auth()
+    // const user = auth()
+
+    const handleCheckout = async (e) => {
+        e.preventDefault()
+        const { data } = await axios.post('/api/payment', 
+        {
+            priceId: 'price_1ODyopHy9nDt08d7pP3hID1g'
+        },
+        {
+            headers: {
+                'Content-Type': 'application/json'
+            },
+        }
+        )
+        window.location.assign(data)
+    }
+
     // TODO MAKE CART TOGGLE BASED ON BAG BUTTON
 
     return (
@@ -99,7 +118,7 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
                         <li className="flex justify-center items-center h-5 w-5">
                             <button 
                                 className="text-black h-5 w-5 flex justify-center items-center"
-                                // onClick={() => {toggleCart}}
+                                onClick={handleCheckout}
                             >
                                 <IoBagOutline size={22} />
                             </button>
@@ -112,7 +131,7 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
                                 </Link>
                             </li>
                         </SignedOut>
-                        { user.userId &&
+                        {/* { user.userId &&
                             <li className="h-5 w-5 flex justify-center items-center p-2">
                                 <Link
                                     href={'/seller/dashboard'}
@@ -120,7 +139,7 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
                                     <MdOutlineSpaceDashboard size={20} />
                                 </Link>
                             </li>
-                        }
+                        } */}
                         <li className="">
                             <UserButton
                                 afterSignOutUrl='/'
