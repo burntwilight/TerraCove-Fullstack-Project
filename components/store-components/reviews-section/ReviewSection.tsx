@@ -6,7 +6,7 @@ import ReviewItem from './ReviewItem'
 
 const ReviewSection = () => {
     const ref = useRef(null)
-    const isInView = useInView(ref, {once: true})
+    const isInView = useInView(ref, { once: true })
 
     return (
         <section
@@ -25,45 +25,21 @@ const ReviewSection = () => {
                     <h1 className='uppercase text-2xl sm:text-3xl pb-4'>
                         Reviews
                     </h1>
-                    <ul>
-                        <li className='flex'>
-                            <ReviewItem 
-                                isInView={isInView}
-                            />
-                            <ReviewItem 
-                                isInView={isInView}
-                            />
-                            <ReviewItem 
-                                isInView={isInView}
-                            />
-                            <ReviewItem 
-                                isInView={isInView}
-                            />
-                            <ReviewItem 
-                                isInView={isInView}
-                            />
-                            <ReviewItem 
-                                isInView={isInView}
-                            />
-                            <ReviewItem 
-                                isInView={isInView}
-                            />
-                            <ReviewItem 
-                                isInView={isInView}
-                            />
-                            <ReviewItem 
-                                isInView={isInView}
-                            />                                                                                    
-                        </li>
-
-                    </ul>
-
-
-                            
+                    <div className='scrollercontainer' data-animated={true}>
+                        <ul className='scrollercontent' data-animated={true}>
+                            {[...Array(15)].map((_, index) => (
+                                <li key={index}>
+                                    <ReviewItem 
+                                        isInView={isInView} 
+                                    />
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
                 </motion.div>
             </div>
         </section>
     );
 }
- 
+
 export default ReviewSection;
