@@ -5,6 +5,7 @@ import { RxHamburgerMenu } from "react-icons/rx";
 import { MdOutlineSpaceDashboard } from "react-icons/md";
 import { SignedOut, UserButton, auth } from "@clerk/nextjs";
 import Link from "next/link";
+import StoreNavbarMiddle from "./StoreNavbarMiddle";
 
 
 interface NavbarProps {
@@ -37,55 +38,9 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect, userId }) => {
                     TerraCove
                 </a>
                 </div>
-                <nav id="navbar-middle" className="hidden lg:flex items-center ml-6">
-                    <ul className="flex items-center whitespace-nowrap">
-                        <li 
-                            className=""
-                        >
-                            <a className="group relative text-lg text-black p-3 xl:p-6" href="/all">
-                                Shop
-                                <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-neutral-800" />
-                            </a>
-                            
-                        </li>
-                        <li className="">
-                            <a className="group relative text-lg text-black p-3 xl:p-6" href="/best-sellers">
-                                Best Selling
-                                <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-black" />
-                            </a>
-                        </li>
-                        <li>
-                            <a className="group relative text-lg text-black p-3 xl:p-6" href="/winter">
-                                Winter
-                                <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-black" />
-                            </a>
-                        </li>
-                        <li>
-                            <a className="group relative text-lg text-black p-3 xl:p-6" href="/spring">
-                                Spring
-                                <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-black" />
-                            </a>
-                        </li>
-                        <li>
-                            <a className="group relative text-lg text-black p-3 xl:p-6" href="/summer">
-                                Summer
-                                <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-black" />
-                            </a>
-                        </li>
-                        <li>
-                            <a className="group relative text-lg text-black p-3 xl:p-6" href="/fall">
-                                Fall
-                                <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-black" />
-                            </a>
-                        </li>
-                        <li>
-                            <a className="group relative text-lg text-black p-3 xl:p-6" href="/sale">
-                                Sale
-                                <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-black" />
-                            </a>
-                        </li>
-                    </ul>
-                </nav>
+                <StoreNavbarMiddle 
+                    
+                />
                 <nav id="navbar-right" className="max-lg:flex max-lg:flex-1 max-lg:justify-end">
                     <ul className="flex justify-end items-center gap-2 sm:gap-6 lg:gap-4 xl:gap-6 ml-2">
                         <li className="flex">

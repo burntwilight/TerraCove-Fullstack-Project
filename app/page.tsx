@@ -1,4 +1,4 @@
-import Navbar from "@/components/store-components/Navbar";
+import Navbar from "@/components/store-components/navbar/Navbar";
 import Hero from "@/components/store-components/Hero";
 import Carousel from "@/components/store-components/Carousel";
 import Footer from "@/components/store-components/Footer";
@@ -15,7 +15,7 @@ export default function Home() {
 
   // THE FOLLOWING GETS AN ARRAY OF OBJECTS BASED ON THE PUBLIC/IMAGES/MODELS FOLDER
   // Need to change this to get product information from Database
-  
+
   const productInformation = getProductImages()
   const video = '/videos/winter-arial.mp4'
   const {userId} = auth()

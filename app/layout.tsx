@@ -21,7 +21,7 @@ export default function RootLayout({
 
   return (
     <ClerkProvider>
-      <PlanetScaleProvider>
+      {/* <PlanetScaleProvider> */}
         <html lang="en">
           <body 
             className={`${font.className}`}
@@ -29,7 +29,7 @@ export default function RootLayout({
             {children}
           </body>
         </html>
-      </PlanetScaleProvider>
+      {/* </PlanetScaleProvider> */}
     </ClerkProvider>  
   )
 }
