@@ -1,5 +1,3 @@
-'use client'
-
 import { Button } from "@/components/shadcn-ui/button";
 import Overview from '@/components/seller-components/Overview'
 import AddItemModal from "@/components/seller-components/modals/AddItemModal";
@@ -7,20 +5,9 @@ import SellerNavBar from "@/components/seller-components/navbars/SellerNavbar";
 import SellerMobileNavbar from '@/components/seller-components/navbars/SellerMobileNavbar'
 import CardSection from "@/components/seller-components/CardSection";
 import { RecentSales } from "@/components/seller-components/RecentSales";
-import { useState } from "react";
+
 
 const SellerDashboard = () => {
-
-
-    const [isAddItemModalOpen, setAddItemModalOpen] = useState(false)
-    
-
-    const openAddItemModal = () => {
-        setAddItemModalOpen(true)
-    }
-    const closeAddItemModal = () => {
-        setAddItemModalOpen(false)
-    }
 
     return (
         <div className="w-full h-screen flex overflow-hidden">
@@ -80,7 +67,7 @@ const SellerDashboard = () => {
                                         mt-4 
                                         mb-2
                                     "
-                                    onClick={openAddItemModal}
+                                    
                                 >
                                     Add Item
                                 </Button>
@@ -96,7 +83,7 @@ const SellerDashboard = () => {
                                     mt-4 
                                     mb-2
                                 "                                    
-                                    onClick={() => {}}
+                                    
                                 >
                                     Delete Item
                                 </Button>
@@ -112,7 +99,7 @@ const SellerDashboard = () => {
                                     mt-4 
                                     mb-2
                                 "                                    
-                                    onClick={() => {}}
+                                    
                                 >
                                     Update Items
                                 </Button>                                
@@ -121,10 +108,7 @@ const SellerDashboard = () => {
                         </div>
                     </div>
                     
-                    <AddItemModal
-                        isOpen={isAddItemModalOpen}
-                        onClose={closeAddItemModal}
-                    />
+                    <AddItemModal />
                 </section>
             </main>
         </div>

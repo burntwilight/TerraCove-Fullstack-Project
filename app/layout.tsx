@@ -5,7 +5,7 @@ import { ClerkProvider } from '@clerk/nextjs'
 
 import './globals.css'
 
-const inter = DM_Sans({ subsets: ['latin'] })
+const font = DM_Sans({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
   title: 'TerraCove',
@@ -21,13 +21,15 @@ export default function RootLayout({
 
   return (
     <ClerkProvider>
-      <html lang="en">
-        <body 
-          className={`${inter.className}`}
-        >
-          {children}
-        </body>
-      </html>
+      <PlanetScaleProvider>
+        <html lang="en">
+          <body 
+            className={`${font.className}`}
+          >
+            {children}
+          </body>
+        </html>
+      </PlanetScaleProvider>
     </ClerkProvider>  
   )
 }

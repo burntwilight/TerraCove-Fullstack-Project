@@ -10,11 +10,11 @@ import Card from '@/components/ui/Card'
 import { Progress } from "../shadcn-ui/progress";
 
 interface CarouselProps {
-    productPhotos: Array<{ imageUrl: string, productName: string }>,
+    productInformation: Array<{ imageUrl: string, productName: string, price?: number }>,
     children?: React.ReactNode
 }
 
-const Carousel: React.FC<CarouselProps> = ({ productPhotos }) => {
+const Carousel: React.FC<CarouselProps> = ({ productInformation }) => {
     // SLIDER BUTTONS/PROGRESS BAR
     
     const [progress, setProgress] = useState(0)
@@ -34,6 +34,8 @@ const Carousel: React.FC<CarouselProps> = ({ productPhotos }) => {
     // TODO ADD X SCROLL CAPABILITY
     // const { scrollX } = useScroll({ container: ref })
 
+    // RETRIEVE PRODUCT INFORMATION
+
     return (
         <motion.section
             className='mb-12 mx-12 overflow-x-hidden relative' 
@@ -49,11 +51,12 @@ const Carousel: React.FC<CarouselProps> = ({ productPhotos }) => {
                 className='w-[200%] flex' 
                 animate={controls}
             >
-                {productPhotos.map((photo, index) =>
+                {productInformation.map((photo, index) =>
                         <Card
                             key={index}
                             imageUrl={photo.imageUrl}
                             productName={photo.productName}
+                            price={index}
                         />
                 )}
             </motion.div>

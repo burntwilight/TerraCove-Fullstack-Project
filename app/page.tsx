@@ -7,20 +7,25 @@ import getProductImages from "@/actions/getProductImages";
 import VideoSection from "@/components/store-components/VideoSection";
 import TestimonialSection from "@/components/store-components/reviews-section/ReviewSection";
 import CartModal from '@/components/store-components/modals/CartModal'
+import { auth } from "@clerk/nextjs";
 
 
 
 export default function Home() {
 
   // THE FOLLOWING GETS AN ARRAY OF OBJECTS BASED ON THE PUBLIC/IMAGES/MODELS FOLDER
-  const productPhotos = getProductImages()
+  // Need to change this to get product information from Database
+  
+  const productInformation = getProductImages()
   const video = '/videos/winter-arial.mp4'
+  const {userId} = auth()
 
   return (
     <div>
       <Navbar 
         add='shop our best sellers' 
         redirect='/best-sellers'
+        userId={userId}
       />
       <main>
         <CartModal />
@@ -28,7 +33,7 @@ export default function Home() {
           imageUrl='/images/nature/hero-2.jpg'
         />
         <Carousel
-          productPhotos={productPhotos}
+          productInformation={productInformation}
         />
         <VideoSection
           video={video}

@@ -2,29 +2,18 @@
 
 import { useState } from 'react'
 import axios from 'axios'
-import { useItemModal } from '@/hooks/use-item-modal';
-import * as z from 'zod'
 
-interface AddItemModalProps {
-    isOpen: boolean,
-    onClose: () => void,
-    children?: React.ReactNode
-} 
 
-const AddItemModal: React.FC<AddItemModalProps> = ({
-    isOpen,
-    onClose,
-    children
-}) => {
-    // const itemModal = useItemModal()
 
-    const onChange = (open: boolean) => {if (!open) {onClose()}}
+const AddItemModal = () => {
+
+    const [isOpen, setIsOpen] = useState(false)
     const [loading, setLoading] = useState(false)
+
 
     const handleSubmit = async () => {
         try {
             setLoading(true)
-
             const response = await axios.post('/api/stores', )
         } catch (error) {
             console.log(error)
@@ -76,8 +65,7 @@ const AddItemModal: React.FC<AddItemModalProps> = ({
                             hover:text-gray-700 
                             transition-all 
                             duration-300
-                            " 
-                            onClick={onClose}
+                            "  
                         >
                             Cancel
                         </button>

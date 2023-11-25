@@ -1,4 +1,4 @@
-"use client"
+'use client'
 
 // @ts-ignore
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from "recharts"

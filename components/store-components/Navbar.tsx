@@ -5,28 +5,17 @@ import { RxHamburgerMenu } from "react-icons/rx";
 import { MdOutlineSpaceDashboard } from "react-icons/md";
 import { SignedOut, UserButton, auth } from "@clerk/nextjs";
 import Link from "next/link";
-import { useState } from 'react'
 
 
 interface NavbarProps {
     add: string;
     redirect: string;
+    userId: string | null;
 }
 
-const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
+const Navbar: React.FC<NavbarProps> = ({ add, redirect, userId }) => {
 
-    // const [isModalOpen, setIsModalOpen] = useState(false);
-
-    // const openModal = () => {
-    //   setIsModalOpen(true);
-    // };
-  
-    // const closeModal = () => {
-    //   setIsModalOpen(false);
-    // };
-
-    const user = auth()
-    // const user = false
+    const user = userId
 
     return (
         <header className="sticky h-[10vh] w-full top-0 bg-zinc-100 z-50">
@@ -45,10 +34,6 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
                 <div id="navbar-left" className="flex items-center">
                     
                 <a className="text-2xl text-black h-8" href="">
-                    {/* TODO ADD TREE IMAGE ON HOVER */}
-                    {/* <span className="hidden group-hover:inline-block">
-                        <img className="transition-all duration-300 ease-in-out" src="../icon.png" width={'16px'} alt="Tree Image" />
-                    </span> */}
                     TerraCove
                 </a>
                 </div>
@@ -57,44 +42,44 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
                         <li 
                             className=""
                         >
-                            <a className="group relative text-lg text-black p-6" href="/all">
+                            <a className="group relative text-lg text-black p-3 xl:p-6" href="/all">
                                 Shop
                                 <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-neutral-800" />
                             </a>
                             
                         </li>
                         <li className="">
-                            <a className="group relative text-lg text-black p-6" href="/best-sellers">
+                            <a className="group relative text-lg text-black p-3 xl:p-6" href="/best-sellers">
                                 Best Selling
                                 <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-black" />
                             </a>
                         </li>
                         <li>
-                            <a className="group relative text-lg text-black p-6" href="/winter">
+                            <a className="group relative text-lg text-black p-3 xl:p-6" href="/winter">
                                 Winter
                                 <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-black" />
                             </a>
                         </li>
                         <li>
-                            <a className="group relative text-lg text-black p-6" href="/spring">
+                            <a className="group relative text-lg text-black p-3 xl:p-6" href="/spring">
                                 Spring
                                 <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-black" />
                             </a>
                         </li>
                         <li>
-                            <a className="group relative text-lg text-black p-6" href="/summer">
+                            <a className="group relative text-lg text-black p-3 xl:p-6" href="/summer">
                                 Summer
                                 <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-black" />
                             </a>
                         </li>
                         <li>
-                            <a className="group relative text-lg text-black p-6" href="/fall">
+                            <a className="group relative text-lg text-black p-3 xl:p-6" href="/fall">
                                 Fall
                                 <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-black" />
                             </a>
                         </li>
                         <li>
-                            <a className="group relative text-lg text-black p-6" href="/sale">
+                            <a className="group relative text-lg text-black p-3 xl:p-6" href="/sale">
                                 Sale
                                 <span className="absolute bottom-4 left-0 h-[2px] w-0 group-hover:w-full transition-all ease-in-out duration-300 bg-black" />
                             </a>
@@ -102,13 +87,13 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
                     </ul>
                 </nav>
                 <nav id="navbar-right" className="max-lg:flex max-lg:flex-1 max-lg:justify-end">
-                    <ul className="flex justify-end items-center gap-2 sm:gap-3 md:gap-4 lg:gap-5 xl:gap-6">
-                        <li className="hidden lg:flex">
+                    <ul className="flex justify-end items-center gap-2 sm:gap-6 lg:gap-4 xl:gap-6 ml-2">
+                        <li className="flex">
                             <button className="text-black h-5 w-5">
                                 <FaMagnifyingGlass size={20} />
                             </button>
                         </li>
-                        <li className="flex justify-center items-center h-5 w-5">
+                        <li className="flex justify-center items-center h-5 w-5 ">
                             <button 
                                 className="text-black h-5 w-5 flex justify-center items-center"
                                 
@@ -127,8 +112,8 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
                                 </Link>
                             </li>
                         </SignedOut>
-                        { user.userId &&
-                            <li className="h-5 w-5 flex justify-center items-center p-2">
+                        { user &&
+                            <li className="hidden h-5 w-5 sm:flex justify-center items-center p-2">
                                 <Link
                                     href={'/seller/dashboard'}
                                 >
@@ -136,7 +121,7 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
                                 </Link>
                             </li>
                         }
-                        <li className="">
+                        <li className="hidden sm:flex">
                             <UserButton
                                 afterSignOutUrl='/'
                             />
