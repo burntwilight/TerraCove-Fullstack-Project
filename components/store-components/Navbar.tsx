@@ -1,5 +1,3 @@
-'use client'
-
 import { FaMagnifyingGlass } from "react-icons/fa6";
 import { IoBagOutline } from "react-icons/io5";
 import { BsFillPersonFill } from "react-icons/bs";
@@ -17,19 +15,18 @@ interface NavbarProps {
 
 const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
 
-    const [isModalOpen, setIsModalOpen] = useState(false);
+    // const [isModalOpen, setIsModalOpen] = useState(false);
 
-    const openModal = () => {
-      setIsModalOpen(true);
-    };
+    // const openModal = () => {
+    //   setIsModalOpen(true);
+    // };
   
-    const closeModal = () => {
-      setIsModalOpen(false);
-    };
+    // const closeModal = () => {
+    //   setIsModalOpen(false);
+    // };
 
-    // const user = auth()
-
-    // TODO MAKE CART TOGGLE BASED ON BAG BUTTON
+    const user = auth()
+    // const user = false
 
     return (
         <header className="sticky h-[10vh] w-full top-0 bg-zinc-100 z-50">
@@ -114,20 +111,23 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
                         <li className="flex justify-center items-center h-5 w-5">
                             <button 
                                 className="text-black h-5 w-5 flex justify-center items-center"
-                                // onClick={() => {}}
+                                
                             >
                                 <IoBagOutline size={22} />
                             </button>
                         </li>
                         <SignedOut>
-                            <li className="border flex justify-center items-center p-4">
-                                <Link className="leading-4 " href={'/sign-in'}>
-                                    {/* <BsFillPersonFill size={24}/> */}
-                                    Sign In
+                            <li className="border flex justify-center items-center">
+                                <Link className="flex justify-center items-center" href='/sign-in'>
+                                    <BsFillPersonFill
+                                        size={24}
+                                    />
+                                    <p className="hidden xl:block leading-4 ml-2">Login/Register</p>
+                                    
                                 </Link>
                             </li>
                         </SignedOut>
-                        {/* { user.userId &&
+                        { user.userId &&
                             <li className="h-5 w-5 flex justify-center items-center p-2">
                                 <Link
                                     href={'/seller/dashboard'}
@@ -135,7 +135,7 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect }) => {
                                     <MdOutlineSpaceDashboard size={20} />
                                 </Link>
                             </li>
-                        } */}
+                        }
                         <li className="">
                             <UserButton
                                 afterSignOutUrl='/'
