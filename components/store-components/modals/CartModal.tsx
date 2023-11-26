@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useState } from 'react'
 
 const CartModal = () => {
-    const [isOpen, setIsOpen] = useState(false)
+    const [isOpen, setIsOpen] = useState(true)
 
 
     const handleClose = () => {

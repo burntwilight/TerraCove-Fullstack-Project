@@ -4,11 +4,11 @@ import { motion } from 'framer-motion'
 
 interface CardProps {
     imageUrl: string,
-    productName: string,
+    itemName: string,
     price: number
 }
 
-const Card: React.FC<CardProps> = ({ imageUrl, productName, price }) => {
+const Card: React.FC<CardProps> = ({ imageUrl, itemName, price }) => {
     return (
         <div className="w-auto h-auto max-w-150 max-h-300 pr-4 ">
             <div className="flex flex-col items-center justify-center h-full ">
@@ -31,7 +31,7 @@ const Card: React.FC<CardProps> = ({ imageUrl, productName, price }) => {
                             width={450}
                             height={450}
                             src={imageUrl}
-                            alt={productName}
+                            alt={itemName}
                             className="
                                 w-full 
                                 h-full 
@@ -43,7 +43,7 @@ const Card: React.FC<CardProps> = ({ imageUrl, productName, price }) => {
                             "
                         />
                     </motion.div>
-                    <p id="product_name" className="pt-2">{productName}</p>
+                    <p id="item_name" className="pt-2">{itemName}</p>
                     <p id="price">{price}</p>
                 </a>
                 <Button 

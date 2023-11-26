@@ -23,14 +23,14 @@ export async function POST(request: Request) {
 
         const sellerItems = await prismadb.sellers.create({
             data: {
-                userId,
-                items
+                // userId,
+                // items
             }
         })
 
         return NextResponse.json(sellerItems)
     } catch (error: any) {
-        console.log('app api route POST ', error)
+        console.log('', error)
         return new NextResponse(`Internal error: ${error.message}`, { status: 500 })
     }
 }

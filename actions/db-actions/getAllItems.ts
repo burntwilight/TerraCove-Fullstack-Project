@@ -2,19 +2,20 @@ import { PrismaClient } from "@prisma/client"
 
 const prisma = new PrismaClient()
 
-const getAllProducts = async () => {
+const getAllItems = async () => {
     try {
-        const allProducts = await prisma.products.findMany()
-        console.log(allProducts)
+        const allItems = await prisma.items.findMany()
+        // console.log(allItems)
+        return allItems
     } catch (error) {
         console.error(error)
-        throw error
+        throw new Error('Error retrieving items from the database')
     } finally {
         await prisma.$disconnect()
     }
 }
 
-export default getAllProducts;
+export default getAllItems;
 
 
 

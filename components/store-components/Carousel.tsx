@@ -8,15 +8,16 @@ import { useState, useRef } from 'react'
 
 import Card from '@/components/ui/Card'
 import { Progress } from "../shadcn-ui/progress";
+import { Items } from '@prisma/client';
 
 interface CarouselProps {
-    productInformation: Array<{ imageUrl: string, productName: string, price?: number }>,
+    itemsInformation: Items[],
     children?: React.ReactNode
 }
 
-const Carousel: React.FC<CarouselProps> = ({ productInformation }) => {
+const Carousel: React.FC<CarouselProps> = ({ itemsInformation }) => {
     // SLIDER BUTTONS/PROGRESS BAR
-    
+    // console.log(itemsInformation)
     const [progress, setProgress] = useState(0)
     const controls = useAnimation();
     const handleSlide = (newProgress: number) => {
@@ -34,8 +35,6 @@ const Carousel: React.FC<CarouselProps> = ({ productInformation }) => {
     // TODO ADD X SCROLL CAPABILITY
     // const { scrollX } = useScroll({ container: ref })
 
-    // RETRIEVE PRODUCT INFORMATION
-
     return (
         <motion.section
             className='mb-12 mx-12 overflow-x-hidden relative' 
@@ -51,12 +50,12 @@ const Carousel: React.FC<CarouselProps> = ({ productInformation }) => {
                 className='w-[200%] flex' 
                 animate={controls}
             >
-                {productInformation.map((photo, index) =>
+                {itemsInformation.map((item, index) =>
                         <Card
                             key={index}
-                            imageUrl={photo.imageUrl}
-                            productName={photo.productName}
-                            price={index}
+                            imageUrl={`/${item.imageUrl}`}
+                            itemName={item.name}
+                            price={item.price}
                         />
                 )}
             </motion.div>
