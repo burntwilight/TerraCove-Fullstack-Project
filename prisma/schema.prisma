@@ -10,10 +10,15 @@ datasource db {
   relationMode = "prisma"
 }
 
+// SELLERS WILL BE MANUALLY ENTERED BY TEAM BASED ON 
+// REVIEW OF APPLICATION
+
 model Sellers {
   id       Int      @id @default(autoincrement())
   Orders   Orders[]
 }
+
+
 
 model Categories {
   id       Int        @id @default(autoincrement())
