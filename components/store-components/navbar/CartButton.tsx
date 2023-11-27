@@ -4,13 +4,13 @@ import { IoBagOutline } from "react-icons/io5";
 import { useState } from 'react'
 import CartModal from "../modals/CartModal";
 
+
 const CartButton = () => {
 
     const [cartIsOpen, setCartIsOpen] = useState(false)
 
     const handleClick = () => {
         setCartIsOpen(!cartIsOpen)
-        console.log(cartIsOpen)
     }
 
     return (

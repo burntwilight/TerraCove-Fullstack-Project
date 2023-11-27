@@ -1,12 +1,12 @@
 import { FaMagnifyingGlass } from "react-icons/fa6";
 import { BsFillPersonFill } from "react-icons/bs";
-import { RxHamburgerMenu } from "react-icons/rx";
 import { MdOutlineSpaceDashboard } from "react-icons/md";
 import { SignedOut, UserButton, auth } from "@clerk/nextjs";
 import Link from "next/link";
 
 import StoreNavbarMiddle from "./StoreNavbarMiddle";
 import CartButton from "./CartButton";
+import HamburgerButton from "./mobile-navbar/HamburgerButton";
 
 interface NavbarProps {
     add: string;
@@ -30,7 +30,9 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect, userId }) => {
             </section>
             <section id="navigation-section" className="w-full h-[75%] flex justify-between items-center px-12 mx-auto">
                 <div id="mobile-hamburger" className="lg:hidden flex flex-1 justify-start items-center pr-2">
-                    <RxHamburgerMenu size={20} />
+                    <HamburgerButton 
+                        
+                    />
                 </div>
                 <div id="navbar-left" className="flex items-center">
                     
@@ -63,7 +65,7 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect, userId }) => {
                             </li>
                         </SignedOut>
                         { user &&
-                            <li className="hidden h-5 w-5 sm:flex justify-center items-center p-2">
+                            <li className="hidden h-5 w-5 lg:flex justify-center items-center p-2">
                                 <Link
                                     href={'/seller/dashboard'}
                                 >
@@ -71,7 +73,7 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect, userId }) => {
                                 </Link>
                             </li>
                         }
-                        <li className="hidden sm:flex">
+                        <li className="hidden lg:flex">
                             <UserButton
                                 afterSignOutUrl='/'
                             />

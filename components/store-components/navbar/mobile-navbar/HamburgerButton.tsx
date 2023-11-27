@@ -1,0 +1,40 @@
+'use client'
+
+import { RxHamburgerMenu } from "react-icons/rx";
+import { useState } from 'react'
+import SideNavbar from "./SideNavbar";
+import { AnimatePresence, motion } from 'framer-motion'
+
+const HamburgerButton = () => {
+
+    const [hamburgerIsOpen, setHamburgerIsOpen] = useState(false)
+
+    const handleClick = () => {
+        setHamburgerIsOpen(!hamburgerIsOpen)
+    }
+
+    return (
+        <>
+            <button onClick={handleClick}>
+                <RxHamburgerMenu size={20} />
+            </button>
+            <AnimatePresence>
+                {hamburgerIsOpen && (<motion.div
+                    className="fixed top-0 left-0 h-screen w-[200px] overflow-hidden"
+                    initial={{ x: "-100%" }}
+                    animate={{ x: "0%"}}
+                    exit={{ x: "-100%" }}
+                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                >
+                    <SideNavbar 
+                        isOpen={hamburgerIsOpen}
+                        onClose={handleClick}
+                    />
+                </motion.div>
+                )}
+            </AnimatePresence>        
+        </>
+    );
+}
+ 
+export default HamburgerButton;

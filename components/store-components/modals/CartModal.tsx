@@ -2,7 +2,7 @@
 
 import axios from 'axios'
 import Image from 'next/image';
-import { useState } from 'react'
+
 
 interface CartModalProps {
     isOpen: boolean,
@@ -49,8 +49,8 @@ const CartModal: React.FC<CartModalProps> = ({ isOpen, onClose }) => {
                         <Image 
                             src='/images/nature/2.jpg'
                             className='rounded'
-                            height={48}
-                            width={48}
+                            height={100}
+                            width={100}
                             alt='Product image'
                         />
                     </li>
@@ -58,7 +58,7 @@ const CartModal: React.FC<CartModalProps> = ({ isOpen, onClose }) => {
                 <div className="mt-8 flex justify-between items-center">
                     <p className="text-lg font-bold">Total: $199.98</p>
                     <button 
-                        className="bg-indigo-500 text-white px-4 py-2 rounded-md"
+                        className="bg-orange-900 text-white px-4 py-2 rounded-md"
                         onClick={handleCheckout}
                     >
                         Checkout
