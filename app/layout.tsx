@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { DM_Sans } from 'next/font/google'
-import prisma from '@/lib/prismadb'
 import { ClerkProvider } from '@clerk/nextjs'
 
 import './globals.css'
@@ -21,7 +20,6 @@ export default function RootLayout({
 
   return (
     <ClerkProvider>
-      {/* <PlanetScaleProvider> */}
         <html lang="en">
           <body 
             className={`${font.className}`}
@@ -29,7 +27,6 @@ export default function RootLayout({
             {children}
           </body>
         </html>
-      {/* </PlanetScaleProvider> */}
     </ClerkProvider>  
   )
 }

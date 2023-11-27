@@ -19,8 +19,7 @@ const Footer = () => {
                                 <a href="#">Careers
                                 </a>
                             </li>
-                            <li><
-                                a href="#">Mission
+                            <li><a href="#">Mission
                                 </a>
                             </li>
                             <li>
@@ -104,10 +103,10 @@ const Footer = () => {
                         </ul>
                     </div>
                 </section>
-                <section className="flex flex-wrap justify-between items-center sm:items-end">
-                    <div className="pr-2 text-2xl">
+                <section className="flex flex-wrap justify-end items-center sm:items-end">
+                    {/* <div className="pr-2 text-2xl">
                         TerraCove
-                    </div>
+                    </div> */}
                     <div className="text-sm">
                         <a href="#">Terms of Use</a>
                         <a href="#"> | Privacy</a>

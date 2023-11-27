@@ -50,7 +50,6 @@ const StoreNavbarMiddle = () => {
                 </li>
             </ul>
         </nav>
-
     );
 }
  

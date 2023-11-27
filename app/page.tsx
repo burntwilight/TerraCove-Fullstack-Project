@@ -3,7 +3,6 @@ import Hero from "@/components/store-components/Hero";
 import Carousel from "@/components/store-components/Carousel";
 import Footer from "@/components/store-components/Footer";
 
-import getProductImages from "@/actions/getProductImages";
 import getAllItems from '@/actions/db-actions/getAllItems'
 import VideoSection from "@/components/store-components/VideoSection";
 import TestimonialSection from "@/components/store-components/reviews-section/ReviewSection";
@@ -14,13 +13,9 @@ import { auth } from "@clerk/nextjs";
 
 export default async function Home() {
 
-  // THE FOLLOWING GETS AN ARRAY OF OBJECTS BASED ON THE PUBLIC/IMAGES/MODELS FOLDER
-  // Need to change this to get product information from Database
-
   const itemsInformation = await getAllItems()
   const video = '/videos/winter-arial.mp4'
   const {userId} = auth()
-
 
 
   return (
@@ -31,7 +26,6 @@ export default async function Home() {
         userId={userId}
       />
       <main>
-        <CartModal />
         <Hero
           imageUrl='/images/nature/hero-2.jpg'
         />

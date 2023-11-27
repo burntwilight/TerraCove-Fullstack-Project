@@ -1,12 +1,12 @@
 import { FaMagnifyingGlass } from "react-icons/fa6";
-import { IoBagOutline } from "react-icons/io5";
 import { BsFillPersonFill } from "react-icons/bs";
 import { RxHamburgerMenu } from "react-icons/rx";
 import { MdOutlineSpaceDashboard } from "react-icons/md";
 import { SignedOut, UserButton, auth } from "@clerk/nextjs";
 import Link from "next/link";
-import StoreNavbarMiddle from "./StoreNavbarMiddle";
 
+import StoreNavbarMiddle from "./StoreNavbarMiddle";
+import CartButton from "./CartButton";
 
 interface NavbarProps {
     add: string;
@@ -49,12 +49,7 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect, userId }) => {
                             </button>
                         </li>
                         <li className="flex justify-center items-center h-5 w-5 ">
-                            <button 
-                                className="text-black h-5 w-5 flex justify-center items-center"
-                                
-                            >
-                                <IoBagOutline size={22} />
-                            </button>
+                            <CartButton />
                         </li>
                         <SignedOut>
                             <li className="flex justify-center items-center">

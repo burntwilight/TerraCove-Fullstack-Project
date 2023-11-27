@@ -4,14 +4,16 @@ import axios from 'axios'
 import Image from 'next/image';
 import { useState } from 'react'
 
-const CartModal = () => {
-    const [isOpen, setIsOpen] = useState(true)
+interface CartModalProps {
+    isOpen: boolean,
+    onClose: () => void
+}
 
+const CartModal: React.FC<CartModalProps> = ({ isOpen, onClose }) => {
 
     const handleClose = () => {
-        setIsOpen(!isOpen)
+        onClose()
     }
-
 
     const handleCheckout = async (e: any) => {
         e.preventDefault()
@@ -41,7 +43,6 @@ const CartModal = () => {
                     </button>
                 </div>
                 <h2 className="text-2xl font-bold mb-4">Your Cart</h2>
-                {/* Replace the following with your actual list of items */}
                 <ul>
                     <li className="flex items-center justify-between mb-4">
                         {/* ... */}
@@ -53,7 +54,6 @@ const CartModal = () => {
                             alt='Product image'
                         />
                     </li>
-                    {/* Repeat the above structure for each item */}
                 </ul>
                 <div className="mt-8 flex justify-between items-center">
                     <p className="text-lg font-bold">Total: $199.98</p>
