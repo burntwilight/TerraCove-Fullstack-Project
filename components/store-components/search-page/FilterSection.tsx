@@ -5,6 +5,8 @@ import { useEffect, useState } from 'react';
 interface FilterSectionProps {
     onSearchChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
     onFilterChange: (category: string) => void;
+    // onPriceFilterChange put here for error
+    onPriceFilterChange?: any
 }
 
 const FilterSection: React.FC<FilterSectionProps> = ({ onSearchChange, onFilterChange, onPriceFilterChange }) => {

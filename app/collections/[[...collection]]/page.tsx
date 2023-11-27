@@ -3,9 +3,9 @@ import { auth } from '@clerk/nextjs';
 import Navbar from '@/components/store-components/navbar/Navbar';
 import SearchPage from '@/components/store-components/search-page/SearchPage';
 
-const CollectionsPage = () => {
+const CollectionsPage = (context: any) => {
     const {userId} = auth()
-
+    
     return (
         <div>
             <Navbar 
@@ -13,7 +13,9 @@ const CollectionsPage = () => {
                 redirect='/best-sellers'
                 userId={userId}
             />
-            <SearchPage />
+            <SearchPage 
+                initialSearch={context.params.collection[0]}
+            />
         </div>
     );
 };
