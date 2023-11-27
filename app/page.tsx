@@ -20,7 +20,7 @@ export default async function Home() {
   const itemsInformation = await getAllItems()
   const video = '/videos/winter-arial.mp4'
   const {userId} = auth()
-  console.log(itemsInformation)
+
 
 
   return (

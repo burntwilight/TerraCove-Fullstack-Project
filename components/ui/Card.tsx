@@ -39,7 +39,6 @@ const Card: React.FC<CardProps> = ({ imageUrl, itemName, price }) => {
                                 z-0 
                                 transition-transform 
                                 duration-200
-                                
                             "
                         />
                     </motion.div>

@@ -53,7 +53,7 @@ const Carousel: React.FC<CarouselProps> = ({ itemsInformation }) => {
                 {itemsInformation.map((item, index) =>
                         <Card
                             key={index}
-                            imageUrl={`/${item.imageUrl}`}
+                            imageUrl={item.imageUrl}
                             itemName={item.name}
                             price={item.price}
                         />

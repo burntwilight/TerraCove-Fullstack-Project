@@ -57,7 +57,7 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect, userId }) => {
                             </button>
                         </li>
                         <SignedOut>
-                            <li className="border flex justify-center items-center">
+                            <li className="flex justify-center items-center">
                                 <Link className="flex justify-center items-center" href='/sign-in'>
                                     <BsFillPersonFill
                                         size={24}
