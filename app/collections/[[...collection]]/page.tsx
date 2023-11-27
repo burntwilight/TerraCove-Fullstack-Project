@@ -1,9 +1,21 @@
-const All = () => {
+import { auth } from '@clerk/nextjs';
+
+import Navbar from '@/components/store-components/navbar/Navbar';
+import SearchPage from '@/components/store-components/search-page/SearchPage';
+
+const CollectionsPage = () => {
+    const {userId} = auth()
+
     return (
         <div>
-            <h1>Collections, all page</h1>
+            <Navbar 
+                add='shop our best sellers' 
+                redirect='/best-sellers'
+                userId={userId}
+            />
+            <SearchPage />
         </div>
     );
-}
- 
-export default All;
+};
+
+export default CollectionsPage;

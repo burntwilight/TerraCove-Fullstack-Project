@@ -78,7 +78,9 @@ const Footer = () => {
                                     hover:text-white
                                     transition-all ease-in-out duration-300
                                     "
-                                    href="https://www.instagram.com/eco.terracove">
+                                    href="https://www.instagram.com/eco.terracove"
+                                    target="_blank"
+                                >
                                     <BsInstagram size={20} />
                                 </a>
                             </div>
@@ -95,8 +97,10 @@ const Footer = () => {
                                     hover:bg-black
                                     hover:text-white
                                     transition-all ease-in-out duration-300
-                                    "                            
-                                    href="https://www.facebook.com/profile.php?id=100087734389122">
+                                    "
+                                    href="https://www.facebook.com/profile.php?id=100087734389122"
+                                    target="_blank"
+                                >
                                     <BsFacebook size={20} />
                                 </a>
                             </div>

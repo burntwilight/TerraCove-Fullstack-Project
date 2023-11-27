@@ -7,7 +7,7 @@ import { useState, useRef } from 'react'
 
 
 import Card from '@/components/ui/Card'
-import { Progress } from "../shadcn-ui/progress";
+import { Progress } from "../../shadcn-ui/progress";
 import { Items } from '@prisma/client';
 
 interface CarouselProps {

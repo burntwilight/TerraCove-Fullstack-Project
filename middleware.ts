@@ -6,10 +6,10 @@ import { authMiddleware } from "@clerk/nextjs";
 export default authMiddleware({
 
     publicRoutes: ['/',
-      '/best-sellers',
       '/checkout',
       '/not-found',
-      '/api(.*)'
+      '/api(.*)',
+      '/collections/(.*)'
     ],
 });
 

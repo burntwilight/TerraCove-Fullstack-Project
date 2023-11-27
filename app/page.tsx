@@ -1,12 +1,11 @@
 import Navbar from "@/components/store-components/navbar/Navbar";
-import Hero from "@/components/store-components/Hero";
-import Carousel from "@/components/store-components/Carousel";
+import Hero from "@/components/store-components/home/Hero";
+import Carousel from "@/components/store-components/home/Carousel";
 import Footer from "@/components/store-components/Footer";
 
 import getAllItems from '@/actions/db-actions/getAllItems'
 import VideoSection from "@/components/store-components/VideoSection";
 import TestimonialSection from "@/components/store-components/reviews-section/ReviewSection";
-import CartModal from '@/components/store-components/modals/CartModal'
 import { auth } from "@clerk/nextjs";
 
 

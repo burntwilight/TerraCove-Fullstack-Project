@@ -21,30 +21,26 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect, userId }) => {
     return (
         <header className="sticky h-[10vh] w-full top-0 bg-zinc-100 z-50">
             <section id="promotion-slice" className="h-[25%] bg-orange-900  flex justify-center items-center">
-                <a 
+                <Link 
                     className="text-white capitalize text-xs"
                     href={redirect}
                 >
                     {add}
-                </a>
+                </Link>
             </section>
             <section id="navigation-section" className="w-full h-[75%] flex justify-between items-center px-12 mx-auto">
                 <div id="mobile-hamburger" className="lg:hidden flex flex-1 justify-start items-center pr-2">
-                    <HamburgerButton 
-                        
-                    />
+                    <HamburgerButton />
                 </div>
                 <div id="navbar-left" className="flex items-center">
                     
-                <a className="text-2xl text-black h-8" href="">
+                <Link className="text-2xl text-black h-8" href="/">
                     TerraCove
-                </a>
+                </Link>
                 </div>
-                <StoreNavbarMiddle 
-                    
-                />
+                <StoreNavbarMiddle />
                 <nav id="navbar-right" className="max-lg:flex max-lg:flex-1 max-lg:justify-end">
-                    <ul className="flex justify-end items-center gap-2 sm:gap-6 lg:gap-4 xl:gap-6 ml-2">
+                    <ul className="flex justify-end items-center gap-2 lg:gap-4 xl:gap-6 ml-2">
                         <li className="flex">
                             <button className="text-black h-5 w-5">
                                 <FaMagnifyingGlass size={20} />
@@ -54,7 +50,7 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect, userId }) => {
                             <CartButton />
                         </li>
                         <SignedOut>
-                            <li className="flex justify-center items-center">
+                            <li className="hidden lg:flex justify-center items-center">
                                 <Link className="flex justify-center items-center" href='/sign-in'>
                                     <BsFillPersonFill
                                         size={24}

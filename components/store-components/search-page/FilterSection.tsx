@@ -1,0 +1,70 @@
+'use client'
+
+import { useEffect, useState } from 'react';
+
+interface FilterSectionProps {
+    onSearchChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+    onFilterChange: (category: string) => void;
+}
+
+const FilterSection: React.FC<FilterSectionProps> = ({ onSearchChange, onFilterChange, onPriceFilterChange }) => {
+    const [categories, setCategories] = useState<string[]>([]);
+    const [priceRanges, setPriceRanges] = useState<string[]>(['$0 - $25', '$25 - $50', '$50 - $100', '$100+']);
+
+    useEffect(() => {
+        // Replace this with your actual data fetching logic from the database
+        // Example: fetch('your API endpoint').then(response => response.json()).then(data => setCategories(data.categories));
+        // For now, using a static array as a placeholder
+        const dummyCategories = ['All', 'Men', 'Women', 'Accessories', 'Shoes', 'Summer', 'Winter', 'Casual', 'Formal', 'Sportswear'];
+        setCategories(dummyCategories);
+    }, []);
+
+    return (
+        <div className="flex flex-col h-full p-4 bg-gray-100 rounded">
+            <h2 className="text-xl font-semibold mb-4">Refine Your Search</h2>
+            <div className="mb-4">
+                <label className="block text-md pb-2 font-medium text-black">Search</label>
+                <input
+                    type="text"
+                    placeholder="Search"
+                    onChange={onSearchChange}
+                    className="w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:border-amber-950"
+                />
+            </div>
+            <div className="flex-1 overflow-y-auto">
+                <label className="block text-md pb-2 font-medium text-black">Filter by Category</label>
+                <div className="flex flex-col space-y-2">
+                    {categories.map((category, index) => (
+                        <button
+                            key={index}
+                            onClick={() => onFilterChange(category.toLowerCase())}
+                            className="border border-gray-300 rounded-md p-2 focus:outline-none focus:border-amber-950 bg-white hover:bg-gray-200"
+                        >
+                            {category}
+                        </button>
+                    ))}
+                </div>
+
+                <div className="mt-4">
+                    <label className="block text-md pb-2 font-medium text-black">Shop by Price</label>
+                    <div className="flex flex-col space-y-2">
+                        {priceRanges.map((priceRange, index) => (
+                            <label key={index} className="flex items-center">
+                                <input
+                                    type="radio"
+                                    name="price"
+                                    value={priceRange.toLowerCase()}
+                                    onChange={() => onPriceFilterChange(priceRange.toLowerCase())}
+                                    className="mr-2"
+                                />
+                                {priceRange}
+                            </label>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default FilterSection;

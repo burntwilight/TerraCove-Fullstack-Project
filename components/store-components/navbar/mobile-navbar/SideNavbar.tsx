@@ -1,9 +1,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Dispatch, SetStateAction, useState } from "react";
-import { AiOutlineHome } from 'react-icons/ai'
-import { UserButton } from "@clerk/nextjs";
+import { SignedOut, UserButton } from "@clerk/nextjs";
 import SignOutButton from "@/components/seller-components/SignOutButton";
-import { BsListCheck, BsBook, BsGraphUpArrow } from "react-icons/bs";
+import { BsFillPersonFill } from "react-icons/bs";
 import Link from "next/link";
 
 interface SideNavbarProps {
@@ -21,12 +20,20 @@ const SideNavbar: React.FC<SideNavbarProps> = ({ isOpen, onClose }) => {
     return (
         <div className={`fixed top-0 left-0 h-screen w-[200px] bg-teal-100 py-2 px-6 flex flex-col ${isOpen ? 'block' : 'hidden'}`}>
             <button 
-                className="text-gray-500 hover:text-gray-700 absolute top-0 right-0 px-4" 
+                className="text-gray-500 hover:text-gray-700 absolute top-0 right-0 pr-3" 
                 onClick={handleClose}
             >
-                <span className="text-2xl">&times;</span>
-            </button>          
-            <header id="nav-header" className="flex flex-col items-center mb-4">
+              <span className="text-2xl">&times;</span>
+            </button>
+            <header id="nav-header" className="flex flex-col items-center mb-4 mt-4">
+                <SignedOut>
+                  <Link className="flex justify-center items-center space-x-2" href='/sign-in'>
+                    <BsFillPersonFill
+                        size={24}
+                    />
+                    <p className="leading-4">Login/Register</p>
+                  </Link>
+                </SignedOut>
                 <UserButton
                     afterSignOutUrl='/'
                 />
