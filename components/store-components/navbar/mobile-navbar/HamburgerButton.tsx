@@ -2,8 +2,11 @@
 
 import { RxHamburgerMenu } from "react-icons/rx";
 import { useState } from 'react'
-import SideNavbar from "./SideNavbar";
 import { AnimatePresence, motion } from 'framer-motion'
+
+import SideNavbar from "./SideNavbar";
+import Backdrop from "./Backdrop";
+
 
 const HamburgerButton = () => {
 
@@ -15,6 +18,9 @@ const HamburgerButton = () => {
 
     return (
         <>
+        <AnimatePresence>
+          {hamburgerIsOpen && <Backdrop onClick={handleClick} />}
+        </AnimatePresence>
             <button onClick={handleClick}>
                 <RxHamburgerMenu size={20} />
             </button>

@@ -22,8 +22,8 @@ const FilterSection: React.FC<FilterSectionProps> = ({ onSearchChange, onFilterC
     }, []);
 
     return (
-        <div className="flex flex-col h-full p-4 bg-gray-100 rounded">
-            <h2 className="text-xl font-semibold mb-4">Refine Your Search</h2>
+        <div className="flex flex-col h-full p-2 sm:p-4 bg-gray-100 rounded">
+            <h2 className="text-lg sm:text-xl font-semibold mb-4">Refine Your Search</h2>
             <div className="mb-4">
                 <label className="block text-md pb-2 font-medium text-black">Search</label>
                 <input
@@ -34,13 +34,13 @@ const FilterSection: React.FC<FilterSectionProps> = ({ onSearchChange, onFilterC
                 />
             </div>
             <div className="flex-1 overflow-y-auto">
-                <label className="block text-md pb-2 font-medium text-black">Filter by Category</label>
-                <div className="flex flex-col space-y-2">
+                <label className="block text-sm sm:text-md pb-2 font-medium text-black">Filter by Category</label>
+                <div className="sm:flex sm:flex-col space-y-2 text-sm sm:text-md">
                     {categories.map((category, index) => (
                         <button
                             key={index}
                             onClick={() => onFilterChange(category.toLowerCase())}
-                            className="border border-gray-300 rounded-md p-2 focus:outline-none focus:border-amber-950 bg-white hover:bg-gray-200"
+                            className="items-center border border-gray-300 rounded-md p-2 focus:outline-none focus:border-amber-950 bg-white hover:bg-gray-200 whitespace-normal"
                         >
                             {category}
                         </button>
@@ -48,8 +48,8 @@ const FilterSection: React.FC<FilterSectionProps> = ({ onSearchChange, onFilterC
                 </div>
 
                 <div className="mt-4">
-                    <label className="block text-md pb-2 font-medium text-black">Shop by Price</label>
-                    <div className="flex flex-col space-y-2">
+                    <label className="block text-sm sm:text-md pb-2 font-medium text-black">Shop by Price</label>
+                    <div className="flex flex-col space-y-2 text-sm sm:text-md">
                         {priceRanges.map((priceRange, index) => (
                             <label key={index} className="flex items-center">
                                 <input
