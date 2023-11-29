@@ -1,4 +1,3 @@
-import { FaMagnifyingGlass } from "react-icons/fa6";
 import { BsFillPersonFill } from "react-icons/bs";
 import { MdOutlineSpaceDashboard } from "react-icons/md";
 import { SignedOut, UserButton, auth } from "@clerk/nextjs";
@@ -7,6 +6,7 @@ import Link from "next/link";
 import StoreNavbarMiddle from "./StoreNavbarMiddle";
 import CartButton from "./CartButton";
 import HamburgerButton from "./mobile-navbar/HamburgerButton";
+import SearchBar from "./SearchBar";
 
 interface NavbarProps {
     add: string;
@@ -41,10 +41,8 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect, userId }) => {
                 <StoreNavbarMiddle />
                 <nav id="navbar-right" className="max-lg:flex max-lg:flex-1 max-lg:justify-end">
                     <ul className="flex justify-end items-center gap-2 lg:gap-4 xl:gap-6 ml-2">
-                        <li className="flex">
-                            <button className="text-black h-5 w-5">
-                                <FaMagnifyingGlass size={20} />
-                            </button>
+                        <li>
+                            <SearchBar />
                         </li>
                         <li className="flex justify-center items-center h-5 w-5 ">
                             <CartButton />

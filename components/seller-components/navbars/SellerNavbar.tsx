@@ -14,14 +14,15 @@ interface SellerNavBarProps {
 
 const SellerNavBar: React.FC<SellerNavBarProps> = ({ sellerName }) => {
     const [selected, setSelected] = useState(0);
-  
+    
     return (
-        <div className="h-screen w-[200px] bg-teal-100 py-2 px-6 flex flex-col">
+        <div className="h-screen w-[200px] bg-white py-2 px-6 flex flex-col">
           <header id="nav-header" className="flex flex-col items-center mb-4">
+              <Link href={'/'} className="text-xl mb-4">Home</Link>
               <UserButton
                   afterSignOutUrl='/'
               />
-              <a className="pl-2 text-xl text-neutral-800 mt-4" href="">
+              <a className="text-xl text-neutral-800 mt-4 text-center" href="">
                   {sellerName}
               </a>
           </header>
@@ -31,8 +32,6 @@ const SellerNavBar: React.FC<SellerNavBarProps> = ({ sellerName }) => {
                     <AiOutlineHome />
                     <h1 className="leading-5 flex ml-4">Home</h1>
                 </div>
-                
-                
             </NavItem>
             <NavItem selected={selected === 1} id={1} setSelected={setSelected}>
                 <div className="flex items-center">
@@ -53,10 +52,10 @@ const SellerNavBar: React.FC<SellerNavBarProps> = ({ sellerName }) => {
                 </div>
             </NavItem>
           </nav>
-          <div className="flex justify-start items-end">
-            <div className="w-full flex justify-evenly">
+          <div className="flex justify-center">
+            <div className="flex justify-center">
               <SignOutButton />
-              <Link href={'/'} className="leading-5 text-md pl-4">Home</Link>
+              <p className="leading-5 text-md ml-2">Sign out</p>
             </div>
           </div>
         </div>

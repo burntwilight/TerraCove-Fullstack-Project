@@ -54,7 +54,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialSearch }) => {
             ordersId: null,
         },
         {
-            id: 3,
+            id: 4,
             name: 'Smartphone',
             description: 'High-performance smartphone with advanced features.',
             price: 699.99,
@@ -63,7 +63,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialSearch }) => {
             ordersId: null,
         }, 
         {
-            id: 3,
+            id: 5,
             name: 'Smartphone',
             description: 'High-performance smartphone with advanced features.',
             price: 699.99,
@@ -82,9 +82,9 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialSearch }) => {
     }, []);
 
     return (
-        <div className="flex h-full">
+        <div className="flex flex-col sm:flex-row h-full w-full">
             {/* Left side with FilterSection */}
-            <div className="h-full w-1/4 max-w-400 bg-white z-20 shadow-md rounded-md">
+            <div className="w-full h-1/4 sm:h-full sm:w-1/4 max-w-400 bg-white z-20 shadow-md">
                 <FilterSection
                     onSearchChange={(e: React.ChangeEvent<HTMLInputElement>) => setSearchQuery(e.target.value)}
                     onFilterChange={(e: React.ChangeEvent<HTMLSelectElement>) => setFilterValue(e.target.value)}
@@ -98,7 +98,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialSearch }) => {
                     <p className={`hidden mb-2 ${searchQuery && 'block'}`}>Search: {searchQuery}</p>
                     <p className="capitalize">Filter: {filterValue}</p>                
                 </div>
-                <div className="text-gray-600 grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="text-gray-600 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                     {/* Add your logic to display results */}
                     {itemsInfo.map((item, index) => (
                         <div 

@@ -1,9 +1,13 @@
+import Construction from '@/components/Construction'
+
 const About = () => {
     return (
-        <div>
-            <h1>About page</h1>
-        </div>
+        <Construction
+            twLineHeight="leading-loose"
+            twBackground="bg-zinc-400"
+            imgUrl="/images/nature/7.jpg"        
+        />
     );
 }
- 
+
 export default About;

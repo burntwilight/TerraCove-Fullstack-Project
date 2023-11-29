@@ -2,7 +2,6 @@ import { Button } from "@/components/shadcn-ui/button";
 import Overview from '@/components/seller-components/Overview'
 import AddItemModal from "@/components/seller-components/modals/AddItemModal";
 import SellerNavBar from "@/components/seller-components/navbars/SellerNavbar";
-import SellerMobileNavbar from '@/components/seller-components/navbars/SellerMobileNavbar'
 import CardSection from "@/components/seller-components/CardSection";
 import { RecentSales } from "@/components/seller-components/RecentSales";
 
@@ -11,11 +10,6 @@ const SellerDashboard = () => {
 
     return (
         <div className="w-full h-screen flex overflow-hidden">
-            <div className="md:hidden">
-                <SellerMobileNavbar
-                    sellerName="Dakota's Fashion"
-                />
-            </div>
             <div className="hidden md:inline">
                 <SellerNavBar
                     sellerName="Dakota's Fashion"
@@ -24,7 +18,7 @@ const SellerDashboard = () => {
 
             <main className="relative flex-1 mx-4 overflow-y-scroll">
                 <header className="flex h-[10%] w-full p-2 justify-between">
-                    <a 
+                    <a
                         className="text-black capitalize text-lg sm:text-xl lg:text-3xl"
                     >
                         Good morning, Dakota

@@ -1,5 +1,4 @@
-
-const CutoutTextLoader = ({
+const Loader = ({
     twHeight,
     twLineHeight,
     twBackground,
@@ -11,7 +10,7 @@ const CutoutTextLoader = ({
     imgUrl: string;
   }) => {
     return (
-      <div className={`relative ${twHeight || 'h-full'}`}>
+      <div className={`block ${twHeight || 'h-full'}`}>
         <div
           className="absolute inset-0 z-0"
           style={{
@@ -38,4 +37,4 @@ const CutoutTextLoader = ({
     );
 };
   
-export default CutoutTextLoader;
+export default Loader;

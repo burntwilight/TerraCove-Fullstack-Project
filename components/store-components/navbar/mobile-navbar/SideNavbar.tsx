@@ -20,20 +20,19 @@ const SideNavbar: React.FC<SideNavbarProps> = ({ isOpen, onClose }) => {
 
     return (
       <div>
-        <div className={`fixed top-0 left-0 h-screen w-[200px] bg-teal-100 py-2 px-6 flex flex-col z-50 ${isOpen ? 'block' : 'hidden'}`}>
+        <div className={`fixed top-0 left-0 h-screen w-[200px] bg-white py-2 px-6 flex flex-col z-50 ${isOpen ? 'block' : 'hidden'}`}>
             <button 
                 className="
                   text-black 
-                  hover:text-gray-700 
+                  hover:text-gray-400
                   absolute 
                   top-2 
                   right-4
                   transition-all 
-                  duration-300
                 "
                 onClick={handleClose}
             >
-              <div className="flex items-center justify-center hover:bg-white rounded-full p-2 transition-all">
+              <div className="flex items-center justify-center hover:bg-gray-200 rounded-full p-2 transition-all">
                 <svg 
                   viewBox="0 0 24 24" 
                   width="18px" 
@@ -84,12 +83,12 @@ const SideNavbar: React.FC<SideNavbarProps> = ({ isOpen, onClose }) => {
                     <h1 className="leading-5 flex ml-4">Stats</h1>                </div>
             </NavItem>
           </nav>
-          <div className="flex justify-start items-end">
-                <div className="w-full flex justify-evenly">
-                    <SignOutButton />
-                    <Link href={'/'} className="leading-5 text-md pl-4">Home</Link>
+          <div className="flex justify-center">
+                <div className="flex justify-center">
+                  <SignOutButton />
+                  <p className="leading-5 text-md ml-2">Sign out</p>
                 </div>
-            </div>
+          </div>
         </div>
       </div>
     );
@@ -108,7 +107,7 @@ const NavItem = ({
 }) => {
   return (
     <motion.button
-      className="w-full p-3 text-xl bg-text hover:bg-gray-500 rounded-md transition-colors relative"
+      className="w-full p-3 text-xl bg-text hover:bg-gray-100 rounded-md transition-colors relative"
       onClick={() => setSelected(id)}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
@@ -117,7 +116,7 @@ const NavItem = ({
       <AnimatePresence>
         {selected && (
           <motion.span
-            className="absolute inset-0 rounded-md bg-white z-0"
+            className="absolute inset-0 rounded-md bg-gray-300 z-0"
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             exit={{ scale: 0 }}

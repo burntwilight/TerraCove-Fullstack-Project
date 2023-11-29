@@ -48,8 +48,9 @@ const Card: React.FC<CardProps> = ({ imageUrl, itemName, price }) => {
                         hover:border-black 
                         uppercase 
                         text-center 
-                        mt-2                   
+                        mt-2
                     "
+                    size={'sm'}
                 >
                     add to cart
                 </Button>

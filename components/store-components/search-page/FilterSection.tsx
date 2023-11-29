@@ -22,7 +22,7 @@ const FilterSection: React.FC<FilterSectionProps> = ({ onSearchChange, onFilterC
     }, []);
 
     return (
-        <div className="flex flex-col h-full p-2 sm:p-4 bg-gray-100 rounded">
+        <div className="flex flex-col h-full p-2 sm:p-4 bg-gray-100">
             <h2 className="text-lg sm:text-xl font-semibold mb-4">Refine Your Search</h2>
             <div className="mb-4">
                 <label className="block text-md pb-2 font-medium text-black">Search</label>
@@ -49,7 +49,7 @@ const FilterSection: React.FC<FilterSectionProps> = ({ onSearchChange, onFilterC
 
                 <div className="mt-4">
                     <label className="block text-sm sm:text-md pb-2 font-medium text-black">Shop by Price</label>
-                    <div className="flex flex-col space-y-2 text-sm sm:text-md">
+                    <div className="flex flex-col space-y-2 text-sm sm:text-md accent-black">
                         {priceRanges.map((priceRange, index) => (
                             <label key={index} className="flex items-center">
                                 <input

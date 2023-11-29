@@ -33,6 +33,7 @@ const HomePageHero: React.FC<HomePageHeroProps> = ({ imageUrl }) => {
                     Winter
                 </h1>
                 <Button className="bg-orange-900 border hover:bg-white hover:text-black hover:border-black uppercase text-center mt-2"
+                    size={'lg'}
                 >
                     shop now
                 </Button>
