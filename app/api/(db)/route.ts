@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import prismadb from "@/lib/prismadb";
+import prismadb from "@/lib/prisma";
 import getAllItems from "@/actions/db-actions/getAllItems";
 
 export async function GET(request: Request) {

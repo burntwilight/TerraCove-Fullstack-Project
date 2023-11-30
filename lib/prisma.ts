@@ -1,7 +1,8 @@
 import { PrismaClient } from '@prisma/client'
 import { withAccelerate } from '@prisma/extension-accelerate'
 
-const prismadb = new PrismaClient().$extends(withAccelerate())
+const prisma = new PrismaClient()
+    .$extends(withAccelerate())
 // declare global {
 //     var prisma: PrismaClient | undefined
 // };
@@ -14,4 +15,4 @@ const prismadb = new PrismaClient().$extends(withAccelerate())
 
 
 
-export default prismadb
+export default prisma

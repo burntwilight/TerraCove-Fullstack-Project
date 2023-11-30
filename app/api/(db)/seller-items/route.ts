@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs";
 
-import prismadb from "@/lib/prismadb";
+import prisma from "@/lib/prisma";
 
 export async function GET(request: Request) {
     return NextResponse.json({})
@@ -21,7 +21,7 @@ export async function POST(request: Request) {
             return new NextResponse('Items are required', { status: 400 })
         }
 
-        const sellerItems = await prismadb.sellers.create({
+        const sellerItems = await prisma.sellers.create({
             data: {
                 // userId,
                 // items

@@ -3,15 +3,17 @@
 import { useEffect, useState } from 'react';
 
 interface FilterSectionProps {
-    onSearchChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
-    onFilterChange: (category: string) => void;
-    // onPriceFilterChange put here for error
-    onPriceFilterChange?: any
+    onSearchChange: (event: React.ChangeEvent<HTMLInputElement>) => void,
+    onDefaultValueChange: any,
+    onFilterChange: (category: string) => void,
+    onPriceFilterChange?: (priceRange: number) => void,
 }
 
-const FilterSection: React.FC<FilterSectionProps> = ({ onSearchChange, onFilterChange, onPriceFilterChange }) => {
+const FilterSection: React.FC<FilterSectionProps> = ({ onSearchChange, onDefaultValueChange, onFilterChange, onPriceFilterChange }) => {
     const [categories, setCategories] = useState<string[]>([]);
-    const [priceRanges, setPriceRanges] = useState<string[]>(['$0 - $25', '$25 - $50', '$50 - $100', '$100+']);
+    
+    // TODO FILTER BY PRICE RANGE
+    // const [priceRanges, setPriceRanges] = useState<string[]>(['$0 - $25', '$25 - $50', '$50 - $100', '$100+']);
 
     useEffect(() => {
         // Replace this with your actual data fetching logic from the database
@@ -30,6 +32,7 @@ const FilterSection: React.FC<FilterSectionProps> = ({ onSearchChange, onFilterC
                     type="text"
                     placeholder="Search"
                     onChange={onSearchChange}
+                    defaultValue={onDefaultValueChange}
                     className="w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:border-amber-950"
                 />
             </div>
@@ -39,7 +42,7 @@ const FilterSection: React.FC<FilterSectionProps> = ({ onSearchChange, onFilterC
                     {categories.map((category, index) => (
                         <button
                             key={index}
-                            onClick={() => onFilterChange(category.toLowerCase())}
+                            onClick={() => onFilterChange(category)}
                             className="items-center border border-gray-300 rounded-md p-2 focus:outline-none focus:border-amber-950 bg-white hover:bg-gray-200 whitespace-normal"
                         >
                             {category}
@@ -47,7 +50,8 @@ const FilterSection: React.FC<FilterSectionProps> = ({ onSearchChange, onFilterC
                     ))}
                 </div>
 
-                <div className="mt-4">
+                {/* TODO FILTER BY PRICE RANGE */}
+                {/* <div className="mt-4">
                     <label className="block text-sm sm:text-md pb-2 font-medium text-black">Shop by Price</label>
                     <div className="flex flex-col space-y-2 text-sm sm:text-md accent-black">
                         {priceRanges.map((priceRange, index) => (
@@ -56,14 +60,15 @@ const FilterSection: React.FC<FilterSectionProps> = ({ onSearchChange, onFilterC
                                     type="radio"
                                     name="price"
                                     value={priceRange.toLowerCase()}
-                                    onChange={() => onPriceFilterChange(priceRange.toLowerCase())}
+                                    onChange={() => onPriceFilterChange(parseInt(priceRange.split(' - ')))}
                                     className="mr-2"
                                 />
                                 {priceRange}
                             </label>
                         ))}
                     </div>
-                </div>
+                </div> */}
+
             </div>
         </div>
     );

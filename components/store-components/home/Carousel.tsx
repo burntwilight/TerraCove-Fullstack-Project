@@ -17,7 +17,7 @@ interface CarouselProps {
 
 const Carousel: React.FC<CarouselProps> = ({ itemsInformation }) => {
     // SLIDER BUTTONS/PROGRESS BAR
-    // console.log(itemsInformation)
+
     const [progress, setProgress] = useState(0)
     const controls = useAnimation();
     const handleSlide = (newProgress: number) => {

@@ -3,7 +3,7 @@ import { auth } from '@clerk/nextjs';
 import Navbar from '@/components/store-components/navbar/Navbar';
 import SearchPage from '@/components/store-components/search-page/SearchPage';
 
-const CollectionsPage = (context: any) => {
+const CollectionsPage = async (context: any) => {
     const {userId} = auth()
     
     return (

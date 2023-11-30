@@ -1,11 +1,8 @@
-import { PrismaClient } from "@prisma/client"
-
-const prisma = new PrismaClient()
+import prisma from "@/lib/prisma"
 
 const getAllItems = async () => {
     try {
         const allItems = await prisma.items.findMany()
-        // console.log(allItems)
         return allItems
     } catch (error) {
         console.error(error)
