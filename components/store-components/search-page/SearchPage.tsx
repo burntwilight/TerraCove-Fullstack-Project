@@ -18,10 +18,10 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialSearch }) => {
     const { replace } = useRouter()
 
     // State to store search and filter values
-    const [searchQuery, setSearchQuery] = useState(initialSearch);
-    const [filterValue, setFilterValue] = useState(initialSearch);
+    const [searchQuery, setSearchQuery] = useState(null);
+    const [filterValue, setFilterValue] = useState('all');
     // const [priceFilterRange, setPriceFilterRange] = useState()
-    const [itemsInfo, setItemsInfo] = useState<any []>([]);
+    const [itemsInfo, setItemsInfo] = useState(null);
    
     // Function to handle search input change and update search url params
     
@@ -38,13 +38,15 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialSearch }) => {
 
     }, 500);
 
+    // Fetch data on searchChange
+
     useEffect(() => {
         const fetchData = async () => {
             try {
                 const response = await axios.get(`/api/search?query=${searchQuery}`)
                 setItemsInfo(response.data)
-            } catch (error) {
-                console.error('Error fetching data:', error);
+            } catch (error: any) {
+                console.error('Error fetching data based on search query:', error);
             }
         }
         fetchData()
@@ -52,8 +54,29 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialSearch }) => {
 
     // Function to handle filter select change
     const handleFilterChange = (e: string) => {
+        const newFilterValue = e.toLowerCase()
         setFilterValue(e.toLowerCase());
+        const params = new URLSearchParams(searchParams)
+        
+        params.set('filter', newFilterValue)
+        
+        replace(`${pathname}?${params.toString()}`)        
     };
+
+    // Fetch filter data on filterChange
+
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                console.log(filterValue)
+                const response = await axios.get(`/api/filter?${filterValue}`)
+                // console.log(response)
+            } catch (error: any) {
+                console.error('Error fetching data based on filter:', error);
+            }
+        }
+        fetchData()
+    }, [filterValue])
 
     // const handlePriceFilterChange =(e: number) => {
     //     console.log(e)

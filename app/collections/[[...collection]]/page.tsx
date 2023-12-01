@@ -13,7 +13,7 @@ const CollectionsPage = async (context: any) => {
                 redirect='/best-sellers'
                 userId={userId}
             />
-            <SearchPage 
+            <SearchPage
                 initialSearch={context.params.collection[0]}
             />
         </div>

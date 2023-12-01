@@ -1,19 +1,21 @@
 import { NextResponse } from "next/server";
-
-import prismadb from "@/lib/prisma";
-import getAllItems from "@/actions/db-actions/getAllItems";
+import getFilteredItems from "@/actions/db-actions/getFilteredItems";
 
 export async function GET(request: Request) {
-    return NextResponse.json({})
+    try {
+        
+        console.log(request)
+        const filter = request.data || ''
+        
+        const filterResults = await getFilteredItems(filter);
+
+        // return NextResponse.json(filterResults)
+    } catch (error: any) {
+        console.error('Error:', error)
+        return new NextResponse(`Internal error: ${error.message}`, { status: 500 })
+    }
 }
 
 export async function POST(request: Request) {
-    try {
-        const allItems = getAllItems()
-
-        return NextResponse.json(allItems)
-    } catch (error: any) {
-        console.log('app api route POST ', error)
-        return new NextResponse(`Internal error: ${error.message}`, { status: 500 })
-    }
+    return NextResponse.json({})
 }

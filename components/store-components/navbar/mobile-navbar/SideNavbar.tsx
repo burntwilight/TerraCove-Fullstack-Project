@@ -41,7 +41,7 @@ const SideNavbar: React.FC<SideNavbarProps> = ({ isOpen, onClose }) => {
                 >
                   <path 
                     stroke="currentColor" 
-                    stroke-width="1.5" 
+                    strokeWidth="1.5" 
                     d="M18.973 5.027L5.028 18.972M5.027 5.027l13.945 13.945">
                   </path>
                 </svg>
