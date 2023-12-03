@@ -1,33 +1,33 @@
 import { BsFillPersonFill } from "react-icons/bs";
 import { MdOutlineSpaceDashboard } from "react-icons/md";
-import { SignedOut, UserButton, auth } from "@clerk/nextjs";
+import { SignedIn, SignedOut, UserButton, auth } from "@clerk/nextjs";
 import Link from "next/link";
 
 import StoreNavbarMiddle from "./StoreNavbarMiddle";
 import CartButton from "./CartButton";
 import HamburgerButton from "./mobile-navbar/HamburgerButton";
 import SearchBar from "./SearchBar";
+import PromotionalSliceSlider from "./PromotionalSliceSlider";
 
-interface NavbarProps {
-    add: string;
-    redirect: string;
-    userId: string | null;
+interface Add {
+    title: string,
+    link: string
 }
 
-const Navbar: React.FC<NavbarProps> = ({ add, redirect, userId }) => {
+interface NavbarProps {
+    adds: Add[];
+    
+}
 
-    const user = userId
+const Navbar: React.FC<NavbarProps> = ({ adds }) => {
+
+
 
     return (
         <header className="sticky h-[10vh] w-full top-0 bg-zinc-100 z-50">
-            <section id="promotion-slice" className="h-[25%] bg-orange-900  flex justify-center items-center">
-                <Link 
-                    className="text-white capitalize text-xs"
-                    href={redirect}
-                >
-                    {add}
-                </Link>
-            </section>
+            <PromotionalSliceSlider 
+                adds={adds}
+            />
             <section id="navigation-section" className="w-full h-[75%] flex justify-between items-center px-12 mx-auto">
                 <div id="mobile-hamburger" className="lg:hidden flex flex-1 justify-start items-center pr-2">
                     <HamburgerButton />
@@ -58,7 +58,7 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect, userId }) => {
                                 </Link>
                             </li>
                         </SignedOut>
-                        { user &&
+                        <SignedIn>
                             <li className="hidden h-5 w-5 lg:flex justify-center items-center p-2">
                                 <Link
                                     href={'/seller/dashboard'}
@@ -66,7 +66,10 @@ const Navbar: React.FC<NavbarProps> = ({ add, redirect, userId }) => {
                                     <MdOutlineSpaceDashboard size={20} />
                                 </Link>
                             </li>
-                        }
+                        </SignedIn>
+                        {/* { user &&
+
+                        } */}
                         <li className="hidden lg:flex">
                             <UserButton
                                 afterSignOutUrl='/'

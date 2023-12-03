@@ -15,6 +15,7 @@ datasource db {
 
 model Sellers {
   id       Int      @id @default(autoincrement())
+  name     String
   Orders   Orders[]
 }
 
@@ -23,7 +24,7 @@ model Sellers {
 model Categories {
   id       Int        @id @default(autoincrement())
   name     String
-  Items Items[]
+  Items    Items[]
 }
 
 model Items {
@@ -47,7 +48,7 @@ model Orders {
   createdAt  DateTime     @default(now())
   user       Sellers        @relation(fields: [userId], references: [id])
   userId     Int
-  items   Items[]
+  items      Items[]
   OrderItems OrderItems[]
 
   @@index([userId])
