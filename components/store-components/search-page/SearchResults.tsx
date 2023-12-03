@@ -6,7 +6,7 @@ interface SearchResultsProps {
     itemsInfo: any,
 }
 
-const SearchResults: React.FC<SearchResultsProps> = async ({ itemsInfo }) => {
+const SearchResults: React.FC<SearchResultsProps> = ({ itemsInfo }) => {
     
     if (!Array.isArray(itemsInfo)) {
         return null
