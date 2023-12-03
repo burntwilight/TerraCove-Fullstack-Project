@@ -1,4 +1,4 @@
-import Loader from '@/components/Loader'
+import Loader from '@/components/loading-page/Loader'
 
 const Loading = () => {
     return (
