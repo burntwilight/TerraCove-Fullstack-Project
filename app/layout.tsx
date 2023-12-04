@@ -21,7 +21,7 @@ export default function RootLayout({
   const adds = [
     { title: 'shop our best sellers', link: '/collections/best-sellers' },
     { title: 'free deliveries on orders over $60', link: '/api/payment' },
-  ]  
+  ]
 
   return (
     <ClerkProvider>
@@ -34,8 +34,8 @@ export default function RootLayout({
 
           />
             {children}
-          </body>
-        </html>
+        </body>
+      </html>
     </ClerkProvider>  
   )
 }

@@ -16,11 +16,11 @@ const Card: React.FC<CardProps> = ({ imageUrl, itemName, price }) => {
                     <motion.div 
                         className="
                             w-[200px] 
-                            h-[250px] 
+                            h-[225px] 
                             md:w-[250px] 
                             md:h-[300px] 
                             lg:w-[300px] 
-                            lg:h-[400px] 
+                            lg:h-[350px] 
                             xl:w-[500px] 
                             xl:h-[600px]
                             

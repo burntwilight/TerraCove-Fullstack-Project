@@ -29,7 +29,7 @@ const Construction = ({
         <div className="absolute inset-0 z-20 flex items-center justify-center">
             <div className="text-center">
             <h1 className={`font-black text-4xl sm:text-6xl md:text-8xl lg:text-9xl xl:text-10xl text-white bg-clip-text text-transparent ${twLineHeight}`}>
-                Site Under Construction
+                Page Under Construction
             </h1>
             <p className="text-white mt-4">We are working on something awesome. Stay tuned!</p>
             </div>
