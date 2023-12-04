@@ -13,7 +13,7 @@ const ReviewSection = () => {
             ref={ref}
             className='flex items-center justify-center h-full mb-12 overflow-hidden'
         >
-            <div className='bg-slate-400 w-full mx-12 h-80'>
+            <div className='bg-slate-100 w-full mx-12 h-80'>
                 <motion.div
                     className='flex flex-col justify-center items-center pt-4'
                     style={{

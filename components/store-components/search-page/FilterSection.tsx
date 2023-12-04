@@ -38,7 +38,7 @@ const FilterSection: React.FC<FilterSectionProps> = ({ onSearchChange, onDefault
             </div>
             <div className="flex-1 overflow-y-auto">
                 <label className="block text-sm sm:text-md pb-2 font-medium text-black">Filter by Category</label>
-                <div className="sm:flex sm:flex-col space-y-2 text-sm sm:text-md">
+                <div className="space-y-2 text-sm sm:text-md">
                     {categories.map((category, index) => (
                         <button
                             key={index}

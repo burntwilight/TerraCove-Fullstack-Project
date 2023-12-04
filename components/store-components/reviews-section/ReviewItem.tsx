@@ -13,7 +13,9 @@ const ReviewItem: React.FC<ReviewItemsProps> = ({ isInView, imgUrl }) => {
                 src={imgUrl}
                 alt="Image"
             />
-            <AvatarFallback>RI</AvatarFallback>
+            <AvatarFallback
+                className="bg-white"
+            >RI</AvatarFallback>
             </Avatar>
             <h2 
                 className='text-xl text-black pt-2'

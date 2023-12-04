@@ -4,7 +4,7 @@ import { BsFacebook, BsInstagram, BsTiktok } from "react-icons/bs";
 const Footer = () => {
     return (
         <footer className="pb-6">
-            <div id="footer-container" className="flex flex-col mx-12 pt-12 border-t border-t-black">
+            <div id="footer-container" className="flex flex-col mx-12 mt-12 pt-12 border-t border-t-black">
                 <section className="flex flex-wrap justify-between pb-6">
                     <div>
                         <h1 className="text-xl pb-4">
@@ -12,18 +12,18 @@ const Footer = () => {
                         </h1>
                         <ul className="text-md">
                             <li>
-                                <a href="#">News
+                                <a href="/news">News
                                 </a>
                             </li>
                             <li>
-                                <a href="#">Careers
+                                <a href="/contact">Careers
                                 </a>
                             </li>
-                            <li><a href="#">Mission
+                            <li><a href="/about">About
                                 </a>
                             </li>
                             <li>
-                                <a href="#">Sustainability
+                                <a href="/mission">Mission
                                 </a>
                             </li>
                         </ul>

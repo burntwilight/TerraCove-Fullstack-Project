@@ -4,6 +4,7 @@ import { ClerkProvider, auth } from '@clerk/nextjs'
 
 import './globals.css'
 import Navbar from '@/components/store-components/navbar/Navbar'
+import Footer from '@/components/store-components/Footer'
 
 const font = DM_Sans({ subsets: ['latin'] })
 
@@ -34,6 +35,7 @@ export default function RootLayout({
 
           />
             {children}
+          <Footer />
         </body>
       </html>
     </ClerkProvider>  

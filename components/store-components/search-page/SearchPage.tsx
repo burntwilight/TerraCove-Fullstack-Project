@@ -98,9 +98,9 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialSearch }) => {
     // }, [handleSearchChange]);
 
     return (
-        <div className="flex flex-col sm:flex-row h-full w-full">
+        <div className="flex flex-col h-full w-full">
             {/* Left side with FilterSection */}
-            <div className="w-full h-1/4 sm:h-full sm:w-1/4 max-w-400 bg-white z-20 shadow-md">
+            <div className="w-full h-1/4 max-w-400 bg-white z-20 shadow-md">
                 <FilterSection
                     onSearchChange={handleSearchChange}
                     onDefaultValueChange={searchParams.get('query')?.toString()}

@@ -29,7 +29,6 @@ export default async function Home() {
         />
         <TestimonialSection />
         <FeaturesSlice />
-        <Footer />
       </main>
     </div>
   )

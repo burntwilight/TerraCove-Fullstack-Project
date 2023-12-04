@@ -37,8 +37,8 @@ const Card: React.FC<CardProps> = ({ imageUrl, itemName, price }) => {
                             "
                         />
                     </motion.div>
-                    <p id="item_name" className="text-sm sm: md pt-2 line-clamp-1">{itemName}</p>
-                    <p id="price">{price}</p>
+                    <p id="item_name" className="text-md md:text-lg pt-2 line-clamp-1">{itemName}</p>
+                    <p id="price" className="text-md md:text-lg line-clamp-1">{price}</p>
                 </a>
                 <Button 
                     className="
