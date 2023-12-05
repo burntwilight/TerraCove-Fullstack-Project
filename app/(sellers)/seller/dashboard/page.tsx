@@ -22,7 +22,6 @@ const SellerDashboard = () => {
                         className="text-black capitalize text-lg sm:text-xl lg:text-3xl"
                     >
                         Good morning, Dakota
-                        {/* {userId} */}
                     </a>
                     <p 
                         className="hidden md:flex text-black capitalize text-lg sm:text-xl lg:text-3xl"

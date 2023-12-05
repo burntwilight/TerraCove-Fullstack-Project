@@ -7,13 +7,11 @@ import VideoSection from "@/components/store-components/home/VideoSection";
 import TestimonialSection from "@/components/store-components/reviews-section/ReviewSection";
 import FeaturesSlice from "@/components/store-components/home/FeaturesSlice";
 import Navbar from "@/components/store-components/navbar/Navbar";
-import { auth } from "@clerk/nextjs";
+
 import { adds } from '@/adds/addsData';
 
 
 export default async function Home() {
-
-  const { userId } = auth()
   const itemsInformation = await getFirst50Items()
   const video = '/videos/winter-arial.mp4'
 
@@ -21,8 +19,7 @@ export default async function Home() {
   return (
     <div>
       <Navbar 
-        adds={adds}
-        userId={userId}      
+        adds={adds}  
       />
       <main>
         <Hero

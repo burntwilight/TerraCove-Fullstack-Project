@@ -16,13 +16,9 @@ interface Add {
 
 interface NavbarProps {
     adds: Add[];
-    
 }
 
 const Navbar: React.FC<NavbarProps> = ({ adds }) => {
-
-
-
     return (
         <header className="sticky h-[10vh] w-full top-0 bg-zinc-100 z-50 border-b">
             <PromotionalSliceSlider 
@@ -67,9 +63,6 @@ const Navbar: React.FC<NavbarProps> = ({ adds }) => {
                                 </Link>
                             </li>
                         </SignedIn>
-                        {/* { user &&
-
-                        } */}
                         <li className="hidden lg:flex">
                             <UserButton
                                 afterSignOutUrl='/'
@@ -80,6 +73,6 @@ const Navbar: React.FC<NavbarProps> = ({ adds }) => {
             </section>
         </header>
     );
-}
+};
  
 export default Navbar;

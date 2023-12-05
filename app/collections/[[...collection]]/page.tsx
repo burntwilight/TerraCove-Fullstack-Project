@@ -11,7 +11,6 @@ const CollectionsPage = (context: any) => {
         <div>
             <Navbar 
                 adds={adds}
-                userId={userId}
             />
             <SearchPage
                 initialFilter={context.params.collection[0]}

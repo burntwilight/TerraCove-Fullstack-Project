@@ -19,7 +19,6 @@ const ItemsPage = async (context: any) => {
         <div>
             <Navbar 
                 adds={adds}
-                userId={userId}
             />
             {item ? 
                     <div>
