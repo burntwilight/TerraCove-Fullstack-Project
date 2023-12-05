@@ -22,6 +22,6 @@
       "@/*": ["./*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "app/checkout/page.js", "app/construction.tsx"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "app/checkout/page.js", "app/construction.tsx", "app/(sellers)/layout.tsx", "adds/addsData.js"],
   "exclude": ["node_modules"]
 }

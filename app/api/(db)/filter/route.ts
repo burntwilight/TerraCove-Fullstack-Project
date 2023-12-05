@@ -1,11 +1,17 @@
 import { NextResponse } from "next/server";
 import getFilteredItems from "@/actions/db-actions/getFilteredItems";
+import getFirst50Items from "@/actions/db-actions/getFirst50Items";
 
 export async function GET(request: Request) {
     try {
-        const filter = request.filter || ''
+        const filterParams = new URL(request.url).searchParams
+
+        const filterTerm = filterParams.keys().next().value || ''        
+        // console.log(filterTerm)
         
-        const filterResults = await getFilteredItems(filter);
+        const filterResults = filterTerm === 'all' 
+            ? await getFirst50Items 
+            : await getFilteredItems(filterTerm);
 
         return NextResponse.json(filterResults)
     } catch (error: any) {

@@ -33,10 +33,10 @@ const Construction = ({
             </h1>
             <p className="text-white mt-4">We are working on something awesome. Stay tuned!</p>
             </div>
-        </div>
         <Button className='absolute inset-0 z-30'>
             <Link href={'/'}>Return to Site</Link>
         </Button>
+        </div>
     </div>
   );
 };

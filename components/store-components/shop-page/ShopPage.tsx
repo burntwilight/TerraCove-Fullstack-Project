@@ -4,22 +4,23 @@ import { useEffect, useState } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import axios from 'axios'
 
-import FilterSection from '@/components/store-components/search-page/FilterSection';
+import FilterSection from '@/components/store-components/shop-page/FilterSection';
 import SearchResults from './SearchResults';
 import { useDebouncedCallback } from 'use-debounce'
+import ItemModal from '../modals/ItemModal';
 
 interface SearchPageProps {
-    initialSearch: string,
+    initialFilter: string,
 }
 
-const SearchPage: React.FC<SearchPageProps> = ({ initialSearch }) => {
+const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
     const searchParams = useSearchParams()
     const pathname = usePathname()
     const { replace } = useRouter()
 
     // State to store search and filter values
-    const [searchQuery, setSearchQuery] = useState(null);
-    const [filterValue, setFilterValue] = useState('all');
+    const [searchQuery, setSearchQuery] = useState('');
+    const [filterValue, setFilterValue] = useState(initialFilter);
     // const [priceFilterRange, setPriceFilterRange] = useState()
     const [itemsInfo, setItemsInfo] = useState(null);
    
@@ -68,9 +69,10 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialSearch }) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                console.log(filterValue)
+                
                 const response = await axios.get(`/api/filter?${filterValue}`)
-                // console.log(response)
+                // console.log(response.data)
+                setItemsInfo(response.data)
             } catch (error: any) {
                 console.error('Error fetching data based on filter:', error);
             }
@@ -99,7 +101,8 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialSearch }) => {
 
     return (
         <div className="flex flex-col h-full w-full">
-            {/* Left side with FilterSection */}
+
+            {/* Top FilterSection */}
             <div className="w-full h-1/4 max-w-400 bg-white z-20 shadow-md">
                 <FilterSection
                     onSearchChange={handleSearchChange}
@@ -109,7 +112,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialSearch }) => {
                 />
             </div>
 
-            {/* Right side with filter/search results */}
+            {/* Bottom filter/search results */}
             <div className="flex-1 p-6 bg-white rounded-md z-10">
                 <div className='mb-6'>
                     <h1 className="text-2xl font-bold mb-4 capitalize">Collections</h1>

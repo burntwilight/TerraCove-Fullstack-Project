@@ -9,17 +9,13 @@ interface CardProps {
 }
 
 const Card: React.FC<CardProps> = ({ imageUrl, itemName, price }) => {
+ 
     return (
-        <div>
-            <div className="flex flex-col items-center justify-center h-full">
-                <a href="/" className="flex flex-col items-center justify-center h-full ">
-                    <motion.div 
-                        className="
-                            max-w-[100px]
-                            md:max-w-[200px] 
-                            lg:max-w-[250px] 
-                            xl:max-w-[400px] 
-                        "
+            <div className="flex flex-col items-center justify-center h-full mb-12">
+                <button 
+                    className="flex flex-col items-center justify-end h-full"
+                >
+                    <motion.div
                         whileHover={{ filter: 'brightness(70%)' }}
                     >
                         <Image
@@ -37,9 +33,13 @@ const Card: React.FC<CardProps> = ({ imageUrl, itemName, price }) => {
                             "
                         />
                     </motion.div>
-                    <p id="item_name" className="text-md md:text-lg pt-2 line-clamp-1">{itemName}</p>
-                    <p id="price" className="text-md md:text-lg line-clamp-1">{price}</p>
-                </a>
+                    <div
+                        className="flex flex-col justify-center items-center"
+                    >
+                        <p id="item_name" className="text-md md:text-lg pt-2 line-clamp-1">{itemName}</p>
+                        <p id="price" className="text-md md:text-lg line-clamp-1">{price}</p>
+                    </div>
+                </button>
                 <Button 
                     className="
                         bg-amber-950 border 
@@ -55,7 +55,6 @@ const Card: React.FC<CardProps> = ({ imageUrl, itemName, price }) => {
                     add to cart
                 </Button>
             </div>
-        </div>
     );
 }
  

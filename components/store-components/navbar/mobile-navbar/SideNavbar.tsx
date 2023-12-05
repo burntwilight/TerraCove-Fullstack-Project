@@ -4,7 +4,7 @@ import { SignedOut, UserButton } from "@clerk/nextjs";
 import SignOutButton from "@/components/seller-components/SignOutButton";
 import { BsFillPersonFill } from "react-icons/bs";
 import Link from "next/link";
-import Backdrop from "./Backdrop";
+
 
 interface SideNavbarProps {
     isOpen: boolean,
@@ -63,24 +63,18 @@ const SideNavbar: React.FC<SideNavbarProps> = ({ isOpen, onClose }) => {
           <nav id="nav-vertical" className="h-fit w-full flex flex-col justify items-start gap-6 mb-auto">
             <NavItem selected={selected === 0} id={0} setSelected={setSelected}>
                 <div className="flex items-center">
-                    
-                    <h1 className="leading-5 flex ml-4">Home</h1>
+                  <h1 className="leading-5 flex ml-4">Home</h1>
                 </div>
             </NavItem>
             <NavItem selected={selected === 1} id={1} setSelected={setSelected}>
                 <div className="flex items-center">
-                 
-                    <h1 className="leading-5 flex ml-4">Listings</h1>                </div>
+                  <h1 className="leading-5 flex ml-4">Shop</h1>
+                </div>
             </NavItem>
             <NavItem selected={selected === 2} id={2} setSelected={setSelected}>
                 <div className="flex items-center">
-                 
-                    <h1 className="leading-5 flex ml-4">Orders</h1>                </div>
-            </NavItem>
-            <NavItem selected={selected === 3} id={3} setSelected={setSelected}>
-                <div className="flex items-center">
-                
-                    <h1 className="leading-5 flex ml-4">Stats</h1>                </div>
+                  <h1 className="leading-5 flex ml-4">Sellers</h1>
+                </div>
             </NavItem>
           </nav>
           <div className="flex justify-center">

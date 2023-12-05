@@ -43,7 +43,7 @@ const FilterSection: React.FC<FilterSectionProps> = ({ onSearchChange, onDefault
                         <button
                             key={index}
                             onClick={() => onFilterChange(category)}
-                            className="items-center border border-gray-300 rounded-md p-2 focus:outline-none focus:border-amber-950 bg-white hover:bg-gray-200 whitespace-normal"
+                            className="me-2 items-center border border-gray-300 rounded-md p-2 focus:outline-none focus:border-amber-950 bg-white hover:bg-gray-200 whitespace-normal"
                         >
                             {category}
                         </button>
