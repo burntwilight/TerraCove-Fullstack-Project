@@ -7,7 +7,6 @@ export async function GET(request: Request) {
         const filterParams = new URL(request.url).searchParams
 
         const filterTerm = filterParams.keys().next().value || ''        
-        // console.log(filterTerm)
         
         const filterResults = filterTerm === 'all' 
             ? await getFirst50Items 
