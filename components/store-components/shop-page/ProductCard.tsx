@@ -1,18 +1,21 @@
 import Image from "next/image";
 import { Button } from "../../shadcn-ui/button";
 import { motion } from 'framer-motion'
+import Link from "next/link";
 
 interface CardProps {
     imageUrl: string,
     itemName: string,
-    price: number
+    price: number, 
+    id: number
 }
 
-const Card: React.FC<CardProps> = ({ imageUrl, itemName, price }) => {
+const Card: React.FC<CardProps> = ({ imageUrl, itemName, price, id }) => {
  
     return (
             <div className="flex flex-col items-center justify-center h-full mb-12">
-                <button 
+                <Link
+                    href={`/collections/item/${id}`}
                     className="flex flex-col items-center justify-end h-full"
                 >
                     <motion.div
@@ -39,7 +42,7 @@ const Card: React.FC<CardProps> = ({ imageUrl, itemName, price }) => {
                         <p id="item_name" className="text-md md:text-lg pt-2 line-clamp-1">{itemName}</p>
                         <p id="price" className="text-md md:text-lg line-clamp-1">{price}</p>
                     </div>
-                </button>
+                </Link>
                 <Button 
                     className="
                         bg-amber-950 border 

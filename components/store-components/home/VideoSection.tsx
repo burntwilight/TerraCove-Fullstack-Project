@@ -1,6 +1,7 @@
 'use client'
 
 import { Button } from "@/components/shadcn-ui/button";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 
 interface VideoSectionProps {
@@ -67,7 +68,11 @@ const VideoSection: React.FC<VideoSectionProps> = ({ video }) => {
             <Button className="bg-orange-900 border hover:bg-white hover:text-black hover:border-black uppercase text-center mt-2"
                 size={'lg'}
             >
+            <Link
+                href={'/collections/winter'}
+            >
                 shop now
+            </Link>
             </Button>
         </div>
         </section>

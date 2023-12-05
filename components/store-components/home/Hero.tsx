@@ -1,5 +1,6 @@
 import { Button } from "@/components/shadcn-ui/button";
 import Image from "next/image";
+import Link from "next/link";
 
 interface HomePageHeroProps {
     imageUrl: string,
@@ -35,7 +36,9 @@ const HomePageHero: React.FC<HomePageHeroProps> = ({ imageUrl }) => {
                 <Button className="bg-orange-900 border hover:bg-white hover:text-black hover:border-black uppercase text-center mt-2"
                     size={'lg'}
                 >
-                    shop now
+                    <Link
+                        href={'/collections/winter'}
+                    >shop now</Link>
                 </Button>
             </div>
 

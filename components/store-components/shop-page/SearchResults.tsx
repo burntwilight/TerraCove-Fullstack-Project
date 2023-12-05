@@ -11,18 +11,19 @@ const SearchResults: React.FC<SearchResultsProps> = ({ itemsInfo }) => {
     if (!Array.isArray(itemsInfo)) {
         return null
     }
+    console.log(itemsInfo)
     
     
     return (
-        itemsInfo.map((item: any, index: number) => (
+        itemsInfo.map((item: any) => (
             <div 
-                key={index}
-
+                key={item.id}
             >
                 <ProductCard
                     imageUrl={item.imageUrl}
                     itemName={item.name}
                     price={item.price}
+                    id={item.id}
                 />
             </div>
         ))

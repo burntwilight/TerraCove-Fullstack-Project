@@ -50,9 +50,10 @@ const Carousel: React.FC<CarouselProps> = ({ itemsInformation }) => {
                 className='w-[200%] flex' 
                 animate={controls}
             >
-                {itemsInformation.map((item, index) =>
+                {itemsInformation.map((item) =>
                         <Card
-                            key={index}
+                            id={item.id}
+                            key={item.id}
                             imageUrl={item.imageUrl}
                             itemName={item.name}
                             price={item.price}

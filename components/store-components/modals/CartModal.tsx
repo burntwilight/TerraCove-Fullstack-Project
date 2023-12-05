@@ -2,6 +2,7 @@
 
 import axios from 'axios'
 import Image from 'next/image';
+import Backdrop from '../navbar/mobile-navbar/Backdrop';
 
 
 interface CartModalProps {
@@ -32,8 +33,13 @@ const CartModal: React.FC<CartModalProps> = ({ isOpen, onClose }) => {
 
 
     return (
-        <div className={`fixed top-0 left-0 w-full h-full flex items-center justify-center z-50 bg-black bg-opacity-50 ${isOpen ? 'block' : 'hidden'}`}>
-            <div className="bg-white p-8 rounded-lg shadow-lg w-96">
+        <div 
+            className={`fixed top-0 left-0 w-full h-full flex items-center justify-center z-0 ${isOpen ? 'block' : 'hidden'}`}
+        >
+            <Backdrop
+                onClick={handleClose}
+            />
+            <div className="bg-white p-8 rounded-lg shadow-lg w-96 z-10">
                 <div className="flex justify-end">
                     <button 
                         className="text-gray-500 hover:text-gray-700" 
@@ -45,7 +51,6 @@ const CartModal: React.FC<CartModalProps> = ({ isOpen, onClose }) => {
                 <h2 className="text-2xl font-bold mb-4">Your Cart</h2>
                 <ul>
                     <li className="flex items-center justify-between mb-4">
-                        {/* ... */}
                         <Image 
                             src='/images/nature/2.jpg'
                             className='rounded'
