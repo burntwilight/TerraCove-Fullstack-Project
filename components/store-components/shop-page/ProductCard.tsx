@@ -33,6 +33,7 @@ const Card: React.FC<CardProps> = ({ imageUrl, itemName, price, id }) => {
                                 z-0 
                                 transition-transform 
                                 duration-200
+                                rounded-md
                             "
                         />
                     </motion.div>

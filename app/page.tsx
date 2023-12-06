@@ -9,6 +9,7 @@ import FeaturesSlice from "@/components/store-components/home/FeaturesSlice";
 import Navbar from "@/components/store-components/navbar/Navbar";
 
 import { adds } from '@/adds/addsData';
+import CommitmentSection from "@/components/store-components/home/CommitmentSection";
 
 
 export default async function Home() {
@@ -22,15 +23,16 @@ export default async function Home() {
         adds={adds}  
       />
       <main>
-        <Hero
+        {/* <Hero
           imageUrl='/images/nature/hero-2.jpg'
+        /> */}
+        <VideoSection
+          video={video}
         />
         <Carousel
           itemsInformation={itemsInformation}
         />
-        <VideoSection
-          video={video}
-        />
+        <CommitmentSection />
         <TestimonialSection />
         <FeaturesSlice />
         <Footer />

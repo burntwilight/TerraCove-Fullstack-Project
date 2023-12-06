@@ -12,7 +12,7 @@ interface CardProps {
 
 const Card: React.FC<CardProps> = ({ imageUrl, itemName, price, id }) => {
     return (
-        <div className="w-auto h-auto max-w-150 max-h-300 pr-4 ">
+        <div className="w-auto h-auto pr-4">
             <div className="flex flex-col items-center justify-center h-full ">
                 <Link href={`/collections/item/${id}`} className="flex flex-col items-center justify-center h-full ">
                     <motion.div 
@@ -25,7 +25,6 @@ const Card: React.FC<CardProps> = ({ imageUrl, itemName, price, id }) => {
                             lg:h-[350px] 
                             xl:w-[500px] 
                             xl:h-[600px]
-                            
                         "
                         whileHover={{ filter: 'brightness(70%)' }}
                     >
@@ -41,6 +40,7 @@ const Card: React.FC<CardProps> = ({ imageUrl, itemName, price, id }) => {
                                 z-0 
                                 transition-transform 
                                 duration-200
+                                rounded-md
                             "
                         />
                     </motion.div>

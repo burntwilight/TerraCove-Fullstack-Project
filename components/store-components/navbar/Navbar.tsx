@@ -6,7 +6,7 @@ import Link from "next/link";
 import StoreNavbarMiddle from "./StoreNavbarMiddle";
 import CartButton from "./CartButton";
 import HamburgerButton from "./mobile-navbar/HamburgerButton";
-import SearchBar from "./SearchBar";
+import Search from "./Search";
 import PromotionalSliceSlider from "./PromotionalSliceSlider";
 
 interface Add {
@@ -38,7 +38,7 @@ const Navbar: React.FC<NavbarProps> = ({ adds }) => {
                 <nav id="navbar-right" className="max-lg:flex max-lg:flex-1 max-lg:justify-end">
                     <ul className="flex justify-end items-center gap-2 lg:gap-4 xl:gap-6 ml-2">
                         <li>
-                            <SearchBar />
+                            <Search />
                         </li>
                         <li className="flex justify-center items-center h-5 w-5 ">
                             <CartButton />

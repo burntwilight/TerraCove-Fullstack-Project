@@ -25,10 +25,9 @@ const SideNavbar: React.FC<SideNavbarProps> = ({ isOpen, onClose }) => {
                 className="
                   text-black 
                   hover:text-gray-400
-                  absolute 
-                  top-2 
-                  right-4
-                  transition-all 
+                  flex
+                  justify-end
+                  transition-all
                 "
                 onClick={handleClose}
             >
