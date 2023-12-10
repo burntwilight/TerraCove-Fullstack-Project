@@ -36,7 +36,7 @@ const Footer = () => {
                         <ul className="text-md">
                             <li>
                                 <Link href="/support">
-                                    Get Help
+                                    Support
                                 </Link>
                             </li>
                             

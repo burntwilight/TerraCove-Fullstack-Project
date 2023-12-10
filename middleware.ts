@@ -14,7 +14,9 @@ export default authMiddleware({
       '/mission',
       '/privacy-policy',
       '/returns',
-      '/support'
+      '/support',
+      '/delivery-information',
+      '/eco-member'
     ],
 });
 

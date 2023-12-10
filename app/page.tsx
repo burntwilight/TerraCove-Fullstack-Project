@@ -16,7 +16,6 @@ export default async function Home() {
   const itemsInformation = await getFirst50Items()
   const video = '/videos/winter-arial.mp4'
 
-
   return (
     <div>
       <Navbar 
