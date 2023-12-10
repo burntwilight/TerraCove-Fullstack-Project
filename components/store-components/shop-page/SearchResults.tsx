@@ -11,8 +11,6 @@ const SearchResults: React.FC<SearchResultsProps> = ({ itemsInfo }) => {
     if (!Array.isArray(itemsInfo)) {
         return null
     }
-    console.log(itemsInfo)
-    
     
     return (
         itemsInfo.map((item: any) => (

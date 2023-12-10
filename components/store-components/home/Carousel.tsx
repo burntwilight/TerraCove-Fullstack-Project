@@ -48,7 +48,7 @@ const Carousel: React.FC<CarouselProps> = ({ itemsInformation }) => {
             <h1 className='uppercase text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-center mt-12 mb-6'>Most Popular</h1>
             <div className='group w-full z-0 mx-auto overflow-x-hidden relative flex flex-col justify-center'>
                 <button 
-                    className="h-32 group-hover:bg-gray-100/30 hover:bg-gray-100/60 transition-all duration-200 z-10 absolute left-0 cursor-pointer"
+                    className="h-32 group-hover:bg-gray-100/30 hover:bg-gray-100/60 transition-all duration-200 z-10 absolute left-0 -translate-y-12 cursor-pointer"
                     onClick={() => handleSlide(progress - 10)}
                 >
                     <div 
@@ -70,7 +70,7 @@ const Carousel: React.FC<CarouselProps> = ({ itemsInformation }) => {
                     </div>
                 </button>
                 <motion.div 
-                    className='w-[200%] flex' 
+                    className='w-[150%] flex' 
                     animate={controls}
                 >
                     {itemsInformation.map((item) =>
@@ -83,14 +83,8 @@ const Carousel: React.FC<CarouselProps> = ({ itemsInformation }) => {
                             />
                     )}
                 </motion.div>
-
-                {/* <Progress 
-                    className='w-full'
-                    value={progress} 
-                /> */}
-
                 <button
-                    className="h-32 group-hover:bg-gray-100/30 hover:bg-gray-100/60 transition-all duration-200 absolute z-10 right-0 cursor-pointer"
+                    className="h-32 group-hover:bg-gray-100/30 hover:bg-gray-100/60 transition-all duration-200 absolute z-10 right-0 -translate-y-12 cursor-pointer"
                     onClick={() => handleSlide(progress + 10)}
                 >
                     <div 
