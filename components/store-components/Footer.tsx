@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BsFacebook, BsInstagram, BsTiktok } from "react-icons/bs";
 
 
@@ -12,19 +13,19 @@ const Footer = () => {
                         </h1>
                         <ul className="text-md">
                             <li>
-                                <a href="/news">News
-                                </a>
+                                <Link href="/news">News
+                                </Link>
                             </li>
                             <li>
-                                <a href="/contact">Careers
-                                </a>
+                                <Link href="/contact">Careers
+                                </Link>
                             </li>
-                            <li><a href="/about">About
-                                </a>
+                            <li><Link href="/about">About
+                                </Link>
                             </li>
                             <li>
-                                <a href="/mission">Mission
-                                </a>
+                                <Link href="/mission">Mission
+                                </Link>
                             </li>
                         </ul>
                     </div>
@@ -34,9 +35,9 @@ const Footer = () => {
                         </h1>
                         <ul className="text-md">
                             <li>
-                                <a href="#">
+                                <Link href="/support">
                                     Get Help
-                                </a>
+                                </Link>
                             </li>
                             
                         </ul>
@@ -47,7 +48,7 @@ const Footer = () => {
                         </h1>
                         <ul className="text-md flex justify-center">
                             <div className="pr-2">
-                                <a className="
+                                <Link className="
                                     flex 
                                     justify-center 
                                     items-center 
@@ -63,10 +64,10 @@ const Footer = () => {
                                     target="_blank"
                                 >
                                     <BsTiktok size={20} />
-                                </a>
+                                </Link>
                             </div>
                             <div className="pr-2">
-                                <a  className="
+                                <Link  className="
                                     flex 
                                     justify-center 
                                     items-center 
@@ -82,10 +83,10 @@ const Footer = () => {
                                     target="_blank"
                                 >
                                     <BsInstagram size={20} />
-                                </a>
+                                </Link>
                             </div>
                             <div className="pr-2">
-                                <a 
+                                <Link 
                                     className="
                                     flex 
                                     justify-center 
@@ -102,7 +103,7 @@ const Footer = () => {
                                     target="_blank"
                                 >
                                     <BsFacebook size={20} />
-                                </a>
+                                </Link>
                             </div>
                         </ul>
                     </div>
@@ -112,10 +113,10 @@ const Footer = () => {
                         TerraCove
                     </div> */}
                     <div className="text-sm">
-                        <a href="#">Terms of Use</a>
-                        <a href="#"> | Privacy</a>
-                        <a href="#"> | Site Index</a>
-                        <a href="#"> | Ad Choices</a>
+                        {/* <Link href="#">Terms of Use</Link> */}
+                        {/* <Link href="#"> | Privacy</Link> */}
+                        {/* <Link href="#"> | Site Index</Link> */}
+                        {/* <Link href="#"> | Ad Choices</Link> */}
                         <strong className="">&nbsp;©{new Date().getFullYear()} TerraCove. All rights reserved</strong>
                     </div>
                 </section>

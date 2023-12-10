@@ -13,7 +13,8 @@ export default authMiddleware({
       '/contact',
       '/mission',
       '/privacy-policy',
-      '/returns'
+      '/returns',
+      '/support'
     ],
 });
 
