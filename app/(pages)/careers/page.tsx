@@ -1,6 +1,6 @@
 import Construction from "@/components/Construction";
 
-const Contact = () => {
+const Careers = () => {
     return ( 
         <Construction
         twLineHeight="leading-loose"
@@ -10,4 +10,4 @@ const Contact = () => {
     );
 }
  
-export default Contact;
+export default Careers;

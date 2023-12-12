@@ -10,13 +10,13 @@ export default authMiddleware({
       '/api(.*)',
       '/collections/(.*)',
       '/about',
-      '/contact',
+      '/careers',
       '/mission',
       '/privacy-policy',
       '/returns',
       '/support',
       '/delivery-information',
-      '/eco-member'
+      '/eco-member',
     ],
 });
 
