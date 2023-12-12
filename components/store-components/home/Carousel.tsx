@@ -24,16 +24,13 @@ const Carousel: React.FC<CarouselProps> = ({ itemsInformation }) => {
         const clampedProgress = Math.min(Math.max(newProgress, 0), 100);
         setProgress(clampedProgress);
         controls.start({ 
-            x: `-${clampedProgress * 3}%`, 
+            x: `-${clampedProgress * 5}%`, 
             transition: { type: 'spring', stiffness: 30, ease: 'easeIn'} });
     };
     
     // IN VIEW ANIMATION
     const ref = useRef(null)
     const isInView = useInView(ref, {once: true})
-
-    // TODO ADD X SCROLL CAPABILITY
-    // const { scrollX } = useScroll({ container: ref })
 
     return (
         <motion.section
