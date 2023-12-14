@@ -27,8 +27,8 @@ const SearchInput: React.FC<SearchInputProps> = ({ isOpen }) => {
             <motion.button 
                 className="bg-orange-900 text-white px-4 py-2 rounded-r-md hover:bg-amber-950"
                 onClick={()=>{}}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}                
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 1.0 }}                
             >
                 Search
             </motion.button>
