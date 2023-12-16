@@ -1,3 +1,5 @@
+'use client'
+
 import { BsFillPersonFill } from "react-icons/bs";
 import { MdOutlineSpaceDashboard } from "react-icons/md";
 import { SignedIn, SignedOut, UserButton, auth } from "@clerk/nextjs";
