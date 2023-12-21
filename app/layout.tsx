@@ -4,6 +4,7 @@ import { ClerkProvider } from '@clerk/nextjs'
 
 import './globals.css'
 import Footer from '@/components/store-components/Footer'
+import { ToastProvider } from '@/providers/toast-provider'
 
 const font = DM_Sans({ subsets: ['latin'] })
 
@@ -24,6 +25,8 @@ export default function RootLayout({
         <body 
           className={`${font.className}`}
         >
+          <ToastProvider />
+          {/* <ModalProvider /> */}
           {children}
         </body>
       </html>

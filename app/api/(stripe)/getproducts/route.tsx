@@ -7,7 +7,7 @@ export async function GET (request: any) {
         typescript: true
     })
     const prices = await stripe.prices.list({
-        limit: 4
+        limit: 0
     })
 
     return NextResponse.json(prices.data.reverse())

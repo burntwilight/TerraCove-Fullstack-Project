@@ -17,7 +17,7 @@ export default async function Home() {
   const video = '/videos/winter-arial.mp4'
 
   return (
-    <div>
+    <>
       <Navbar 
         adds={adds}  
       />
@@ -36,6 +36,6 @@ export default async function Home() {
         <FeaturesSlice />
         <Footer />
       </main>
-    </div>
+    </>
   )
 }

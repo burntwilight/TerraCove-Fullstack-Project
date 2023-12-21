@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Dispatch, SetStateAction, useState } from "react";
-import { SignedOut, UserButton } from "@clerk/nextjs";
+import { SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
 import SignOutButton from "@/components/seller-components/SignOutButton";
 import { BsFillPersonFill } from "react-icons/bs";
 import Link from "next/link";
@@ -46,7 +46,7 @@ const SideNavbar: React.FC<SideNavbarProps> = ({ isOpen, onClose }) => {
                 </svg>
               </div>
             </button>
-            <header id="nav-header" className="flex flex-col items-center mb-4 mt-4">
+            <header id="nav-header" className="flex flex-col items-center mb-8 mt-4">
                 <SignedOut>
                   <Link className="flex justify-center items-center space-x-2" href='/sign-in'>
                     <BsFillPersonFill
@@ -76,12 +76,14 @@ const SideNavbar: React.FC<SideNavbarProps> = ({ isOpen, onClose }) => {
                 </div>
             </NavItem>
           </nav>
-          <div className="flex justify-center">
-                <div className="flex justify-center">
-                  <SignOutButton />
-                  <p className="leading-5 text-md ml-2">Sign out</p>
-                </div>
-          </div>
+          <SignedIn>
+            <div className="flex justify-center">
+                  <div className="flex justify-center">
+                    <SignOutButton />
+                    <p className="leading-5 text-md ml-2">Sign out</p>
+                  </div>
+            </div>
+          </SignedIn>
         </div>
       </div>
     );

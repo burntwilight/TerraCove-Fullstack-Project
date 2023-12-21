@@ -3,14 +3,20 @@
 import { IoBagOutline } from "react-icons/io5";
 import { useState } from 'react'
 import CartModal from "../modals/CartModal";
+import { useRouter } from "next/navigation";
 
 
 const CartButton = () => {
+    const router = useRouter()
 
-    const [cartIsOpen, setCartIsOpen] = useState(false)
+    // const [cartIsOpen, setCartIsOpen] = useState(false)
+
+    // const handleClick = () => {
+    //     setCartIsOpen(!cartIsOpen)
+    // }
 
     const handleClick = () => {
-        setCartIsOpen(!cartIsOpen)
+        router.push('/cart')
     }
 
     const [itemCount, setItemCount] = useState(100)
@@ -29,10 +35,10 @@ const CartButton = () => {
                 )}
             </button>
 
-            <CartModal 
+            {/* <CartModal 
                 isOpen={cartIsOpen}
                 onClose={handleClick}
-            />
+            /> */}
         </>
     );
 }

@@ -3,7 +3,8 @@
 import axios from 'axios'
 import Image from 'next/image';
 import Backdrop from '../navbar/mobile-navbar/Backdrop';
-
+import useCart from "@/hooks/use-cart";
+import { toast } from "react-hot-toast";
 
 interface CartModalProps {
     isOpen: boolean,
@@ -11,22 +12,21 @@ interface CartModalProps {
 }
 
 const CartModal: React.FC<CartModalProps> = ({ isOpen, onClose }) => {
+    const cart = useCart()
+    const items = useCart((state) => state.items);
+    const removeAll = useCart((state) => state.removeAll);
 
     const handleClose = () => {
         onClose()
     }
 
+
     const handleCheckout = async (e: any) => {
         e.preventDefault()
         const { data } = await axios.post('/api/payment', 
         {
-            priceId: 'price_1ODyopHy9nDt08d7pP3hID1g'
+            priceId: items.map((item) => item.id)
         },
-        {
-            headers: {
-                'Content-Type': 'application/json'
-            },
-        }
         )
         window.location.assign(data)
     }
@@ -50,6 +50,7 @@ const CartModal: React.FC<CartModalProps> = ({ isOpen, onClose }) => {
                 </div>
                 <h2 className="text-2xl font-bold mb-4">Your Cart</h2>
                 <ul>
+                    {}
                     <li className="flex items-center justify-between mb-4">
                         <Image 
                             src='/images/nature/2.jpg'
