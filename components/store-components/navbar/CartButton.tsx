@@ -13,7 +13,7 @@ const CartButton = () => {
         setCartIsOpen(!cartIsOpen)
     }
 
-    const [itemCount, setItemCount] = useState(15)
+    const [itemCount, setItemCount] = useState(100)
 
     return (
         <>
@@ -23,7 +23,7 @@ const CartButton = () => {
             >
                 <IoBagOutline size={22} />
                 {itemCount > 0 && (
-                    <span className="w-5 h-5 rounded-full text-xs bg-black text-white font-bold flex items-center justify-center absolute bottom-[-40%] right-[-35%] overflow-hidden whitespace-nowrap">
+                    <span className="w-5 h-5 rounded-full text-[10px] bg-black text-white font-bold flex items-center justify-center absolute bottom-[-40%] right-[-40%] overflow-hidden whitespace-nowrap">
                         {itemCount < 100 ? itemCount : '99+'}
                     </span>
                 )}
