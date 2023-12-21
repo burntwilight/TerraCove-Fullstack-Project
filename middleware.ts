@@ -17,6 +17,7 @@ export default authMiddleware({
       '/support',
       '/delivery-information',
       '/eco-member',
+      '/news',
     ],
 });
 
