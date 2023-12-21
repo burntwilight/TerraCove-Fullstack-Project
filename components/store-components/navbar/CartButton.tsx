@@ -13,7 +13,7 @@ const CartButton = () => {
         setCartIsOpen(!cartIsOpen)
     }
 
-    const [itemCount, setItemCount] = useState(10)
+    const [itemCount, setItemCount] = useState(15)
 
     return (
         <>
@@ -22,8 +22,13 @@ const CartButton = () => {
                 onClick={handleClick}
             >
                 <IoBagOutline size={22} />
-                {itemCount && <span className="text-sm font-bold absolute bottom-[-35%] right-[-30%]">{itemCount}</span>}
+                {itemCount > 0 && (
+                    <span className="w-5 h-5 rounded-full text-xs bg-black text-white font-bold flex items-center justify-center absolute bottom-[-40%] right-[-35%] overflow-hidden whitespace-nowrap">
+                        {itemCount < 100 ? itemCount : '99+'}
+                    </span>
+                )}
             </button>
+
             <CartModal 
                 isOpen={cartIsOpen}
                 onClose={handleClick}

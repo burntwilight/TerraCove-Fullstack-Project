@@ -2,6 +2,9 @@ import Image from "next/image";
 import { Button } from "../shadcn-ui/button";
 import { motion } from 'framer-motion'
 import Link from "next/link";
+import axios from "axios";
+
+
 
 interface CardProps {
     imageUrl: string,
@@ -11,6 +14,16 @@ interface CardProps {
 }
 
 const Card: React.FC<CardProps> = ({ imageUrl, itemName, price, id }) => {
+
+    const handleAddToCart = async () => {
+        try {
+            await axios.post('/api/cart', { itemId: id})
+            console.log('Item added to cart successfully!')
+        } catch (error: any) {
+            console.log('Error adding item to cart:', error.message)
+        }
+    };
+    
     return (
         <div className="w-auto h-auto pr-4">
             <div className="flex flex-col items-center justify-center h-full ">
@@ -47,7 +60,8 @@ const Card: React.FC<CardProps> = ({ imageUrl, itemName, price, id }) => {
                     <p id="item_name" className="pt-2">{itemName}</p>
                     <p id="price">{price}</p>
                 </Link>
-                <Button 
+                <Button
+                    onClick={handleAddToCart}
                     className="
                         bg-amber-950 border 
                         hover:bg-white 
