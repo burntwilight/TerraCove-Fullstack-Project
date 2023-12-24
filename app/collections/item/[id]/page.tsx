@@ -1,6 +1,6 @@
 import Footer from '@/components/store-components/Footer';
 import Navbar from '@/components/store-components/navbar/Navbar';
-import { adds } from '@/adds/addsData';
+import { adds } from '@/constants/addsData';
 import getSingleItem from '@/actions/db-actions/getSingleItem';
 
 import ProductInformationCard from '@/components/store-components/item-information-page/ProductInformationCard';

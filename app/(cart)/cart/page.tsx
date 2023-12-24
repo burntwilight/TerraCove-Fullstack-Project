@@ -4,9 +4,11 @@ import { useEffect, useState } from 'react';
 
 import Container from '@/components/shadcn-ui/container';
 import useCart from '@/hooks/use-cart';
-
+import { adds } from '@/constants/addsData';
 import Summary from '@/components/store-components/cart/Summary'; 
 import CartItem from '@/components/store-components/cart/CartItem'; 
+import NextBreadcrumb from '@/components/ui/BreadCrumbs';
+import Navbar from '@/components/store-components/navbar/Navbar';
 
 export const revalidate = 0;
 
@@ -23,8 +25,18 @@ const CartPage = () => {
   }
 
   return (
-    <div className="bg-white">
+    <>
+      {/* <Navbar 
+        adds={adds}  
+      /> */}
       <Container>
+        <NextBreadcrumb 
+          homeElement={'Home'} 
+          separator={<span>|</span>}
+          containerClasses='flex px-4 py-5 sm:px-6 lg:px-8'
+          listClasses='hover:underline mx-2 font-bold'
+          capitalizeLinks
+        />
         <div className="px-4 py-16 sm:px-6 lg:px-8">
           <h1 className="text-3xl font-bold text-black">Shopping Cart</h1>
           <div className="mt-12 lg:grid lg:grid-cols-12 lg:items-start gap-x-12">
@@ -40,7 +52,7 @@ const CartPage = () => {
           </div>
         </div>
       </Container>
-    </div>
+    </>
   )
 };
 

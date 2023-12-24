@@ -4,7 +4,11 @@ import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import ReviewItem from './ReviewItem'
 
-const ReviewSection = () => {
+interface ReviewSectionProps {
+    reviews: any,
+}
+
+const ReviewSection: React.FC<ReviewSectionProps> = ({ reviews }) => {
     const ref = useRef(null)
     const isInView = useInView(ref, { once: true })
 
@@ -27,9 +31,11 @@ const ReviewSection = () => {
                     </h1>
                     <div className='scrollercontainer' data-animated={true}>
                         <ul className='scrollercontent' data-animated={true}>
-                            {[...Array(15)].map((_, index) => (
+                            {reviews.map((review: any, index: number) => (
                                 <li key={index}>
-                                    <ReviewItem 
+                                    <ReviewItem
+                                        review={review.review}
+                                        imgUrl={review.avatarImageUrl}
                                         isInView={isInView} 
                                     />
                                 </li>

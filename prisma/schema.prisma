@@ -10,16 +10,13 @@ datasource db {
   relationMode = "prisma"
 }
 
-// SELLERS WILL BE MANUALLY ENTERED BY TEAM BASED ON 
-// REVIEW OF APPLICATION
+// SELLERS WILL BE MANUALLY ENTERED BY TEAM BASED ON REVIEW OF APPLICATION
 
 model Sellers {
   id       Int      @id @default(autoincrement())
   name     String
   Orders   Orders[]
 }
-
-
 
 model Categories {
   id       Int        @id @default(autoincrement())
@@ -43,6 +40,16 @@ model Items {
   @@index([ordersId])
 }
 
+model ItemsCategories {
+  itemId      Int      @id @map("item_id")
+  categoryId  Int       @id @map("category_id")
+  item        Items     @relation(fields: [itemId], references: [id])
+  category    Categories @relation(fields: [categoryId], references: [id])
+
+  @@index([itemId])
+  @@index([categoryId])  
+}
+
 model Orders {
   id         Int          @id @default(autoincrement())
   createdAt  DateTime     @default(now())
@@ -64,4 +71,11 @@ model OrderItems {
 
   @@index([orderId])
   @@index([productId])
+}
+
+model Reviews {
+  id             Int       @id @default(autoincrement())
+  customerName   String
+  review         String
+  avatarImageUrl String
 }

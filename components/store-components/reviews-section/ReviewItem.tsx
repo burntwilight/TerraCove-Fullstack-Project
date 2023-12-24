@@ -2,10 +2,11 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/shadcn-ui/avat
 
 interface ReviewItemsProps {
     isInView: boolean, 
-    imgUrl?: string
+    imgUrl?: string,
+    review: string,
 }
 
-const ReviewItem: React.FC<ReviewItemsProps> = ({ isInView, imgUrl }) => {
+const ReviewItem: React.FC<ReviewItemsProps> = ({ isInView, imgUrl, review }) => {
     return (
         <div className='flex flex-col items-center px-8'>
             <Avatar className="h-24 w-24 sm:h-32 sm:w-32">
