@@ -4,21 +4,27 @@ import getFirst50Items from "@/actions/db-actions/getFirst50Items";
 
 export async function GET(request: Request) {
     try {
-        const filterParams = new URL(request.url).searchParams
+        const filterParams = new URL(request.url).searchParams;
 
-        const filterTerm = filterParams.keys().next().value || ''        
-        
-        const filterResults = filterTerm === 'all' 
-            ? await getFirst50Items 
-            : await getFilteredItems(filterTerm);
+        const filterTerm = filterParams.keys().next().value || "";
 
-        return NextResponse.json(filterResults)
+        let filterResults;
+
+        if (filterTerm === "all") {
+            filterResults = await getFirst50Items();
+        } else {
+            filterResults = await getFilteredItems(filterTerm);
+        }
+
+        return NextResponse.json(filterResults);
     } catch (error: any) {
-        console.error('Error:', error)
-        return new NextResponse(`Internal error: ${error.message}`, { status: 500 })
+        console.error("Error:", error);
+        return new NextResponse(`Internal error: ${error.message}`, {
+            status: 500,
+        });
     }
 }
 
 export async function POST(request: Request) {
-    return NextResponse.json({})
+    return NextResponse.json({});
 }

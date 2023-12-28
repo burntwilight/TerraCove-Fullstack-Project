@@ -5,7 +5,7 @@ const getFilteredItems = async (filterName: string) => {
 
         if (!filterName.trim()) {
             throw new Error("Category name cannot be empty.");
-        }        
+        }
         
         // Find the category by name to get its ID
         const category = await prisma.categories.findFirst({
