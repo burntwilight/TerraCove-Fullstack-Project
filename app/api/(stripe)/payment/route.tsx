@@ -5,6 +5,9 @@ export async function POST (request: any) {
     const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
 
     let data = await request.json()
+    console.log(data)
+    // the below needs {price: request.price, quantity: request.quantity}
+    // let items = data.
     let priceId = data.priceId
     const session = await stripe.checkout.sessions.create({
         line_items: [
