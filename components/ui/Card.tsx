@@ -10,7 +10,7 @@ interface CardProps {
     imageUrl: string,
     itemName: string,
     price: number,
-    id: number
+    id: number,
 }
 
 const Card: React.FC<CardProps> = ({ imageUrl, itemName, price, id }) => {
@@ -25,7 +25,7 @@ const Card: React.FC<CardProps> = ({ imageUrl, itemName, price, id }) => {
     };
     
     return (
-        <div className="w-auto h-auto pr-4">
+        <div key={id} className="w-auto h-auto pr-4">
             <div className="flex flex-col items-center justify-center h-full ">
                 <Link href={`/collections/item/${id}`} className="flex flex-col items-center justify-center h-full ">
                     <motion.div 
