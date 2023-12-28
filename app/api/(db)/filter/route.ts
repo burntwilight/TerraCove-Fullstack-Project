@@ -16,6 +16,10 @@ export async function GET(request: Request) {
             filterResults = await getFilteredItems(filterTerm);
         }
 
+        if (!filterResults || filterResults.length === 0) {
+            return NextResponse.json([]);
+        }
+
         return NextResponse.json(filterResults);
     } catch (error: any) {
         console.error("Error:", error);
