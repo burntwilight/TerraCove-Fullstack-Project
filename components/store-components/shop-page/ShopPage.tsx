@@ -1,42 +1,41 @@
-'use client'
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useSearchParams, useRouter, usePathname } from 'next/navigation';
-import axios from 'axios'
+import { useEffect, useState } from "react";
+import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import axios from "axios";
 
-import FilterSection from '@/components/store-components/shop-page/FilterSection';
-import SearchResults from './SearchResults';
-import { useDebouncedCallback } from 'use-debounce'
-import ItemModal from '../modals/ItemModal';
+import FilterSection from "@/components/store-components/shop-page/FilterSection";
+import SearchResults from "./SearchResults";
+import { useDebouncedCallback } from "use-debounce";
+import ItemModal from "../modals/ItemModal";
 
 interface SearchPageProps {
-    initialFilter: string,
+    initialFilter: string;
 }
 
 const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
-    const searchParams = useSearchParams()
-    const pathname = usePathname()
-    const { replace } = useRouter()
+    const searchParams = useSearchParams();
+    const pathname = usePathname();
+    const { replace } = useRouter();
 
     // State to store search and filter values
-    const [searchQuery, setSearchQuery] = useState('');
+    const [searchQuery, setSearchQuery] = useState("");
     const [filterValue, setFilterValue] = useState(initialFilter);
     // const [priceFilterRange, setPriceFilterRange] = useState()
     const [itemsInfo, setItemsInfo] = useState(null);
-   
-    // Function to handle search input change and update search url params
-    
-    const handleSearchChange = useDebouncedCallback( (e: any) => {
-        const userInput = e.target.value.toLowerCase()
-        setSearchQuery(userInput);
-        const params = new URLSearchParams(searchParams)
-        if (userInput) {
-            params.set('query', userInput)
-        } else {
-            params.delete('query')
-        }
-        replace(`${pathname}?${params.toString()}`)
 
+    // Function to handle search input change and update search url params
+
+    const handleSearchChange = useDebouncedCallback((e: any) => {
+        const userInput = e.target.value.toLowerCase();
+        setSearchQuery(userInput);
+        const params = new URLSearchParams(searchParams);
+        if (userInput) {
+            params.set("query", userInput);
+        } else {
+            params.delete("query");
+        }
+        replace(`${pathname}?${params.toString()}`);
     }, 500);
 
     // Fetch data on searchChange
@@ -44,24 +43,37 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get(`/api/search?query=${searchQuery}`)
-                setItemsInfo(response.data)
-            } catch (error: any) {
-                console.error('Error fetching data based on search query:', error);
+                const response = await fetch(
+                    `/api/search?query=${searchQuery}`
+                );
+                if (response.ok) {
+                    const data = await response.json();
+                    setItemsInfo(data);
+                } else {
+                    console.error(
+                        "Error fetching data based on search query:",
+                        response.statusText
+                    );
+                }
+            } catch (error) {
+                console.error(
+                    "Error fetching data based on search query:",
+                    error
+                );
             }
-        }
-        fetchData()
-    }, [searchQuery])
+        };
+        fetchData();
+    }, [searchQuery]);
 
     // Function to handle filter select change
     const handleFilterChange = (e: string) => {
-        const newFilterValue = e.toLowerCase()
+        const newFilterValue = e.toLowerCase();
         setFilterValue(e.toLowerCase());
-        const params = new URLSearchParams(searchParams)
-        
-        params.set('filter', newFilterValue)
-        
-        replace(`${pathname}?${params.toString()}`)        
+        const params = new URLSearchParams(searchParams);
+
+        params.set("filter", newFilterValue);
+
+        replace(`${pathname}?${params.toString()}`);
     };
 
     // Fetch filter data on filterChange
@@ -69,22 +81,30 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                
-                const response = await axios.get(`/api/filter?${filterValue}`)
-                // console.log(response.data)
-                setItemsInfo(response.data)
-            } catch (error: any) {
-                console.error('Error fetching data based on filter:', error);
+                const response = await fetch(`/api/filter?${filterValue}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    setItemsInfo(data);
+                } else {
+                    console.log(
+                        console.error(
+                            "Error fetching data based on filter:",
+                            response.statusText
+                        )
+                    );
+                }
+            } catch (error) {
+                console.error("Error fetching data based on filter:", error);
             }
-        }
-        fetchData()
-    }, [filterValue])
+        };
+        fetchData();
+    }, [filterValue]);
 
     // const handlePriceFilterChange =(e: number) => {
     //     console.log(e)
     //     setPriceFilterRange(e)
     // }
-    
+
     // Fetch data by search of name
     // useEffect(() => {
     //     const fetchData = async () => {
@@ -101,12 +121,11 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
 
     return (
         <div className="flex flex-col h-full w-full">
-
             {/* Top FilterSection */}
             <div className="w-full h-1/4 max-w-400 bg-white z-20 shadow-md">
                 <FilterSection
                     onSearchChange={handleSearchChange}
-                    onDefaultValueChange={searchParams.get('query')?.toString()}
+                    onDefaultValueChange={searchParams.get("query")?.toString()}
                     onFilterChange={handleFilterChange}
                     // onPriceFilterChange={handlePriceFilterChange}
                 />
@@ -114,15 +133,17 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
 
             {/* Bottom filter/search results */}
             <div className="flex-1 p-6 bg-white rounded-md z-10">
-                <div className='mb-6'>
-                    <h1 className="text-2xl font-bold mb-4 capitalize">Collections</h1>
-                    <p className={`hidden mb-2 ${searchQuery && 'block'}`}>Search: {searchQuery}</p>
-                    <p className="capitalize">Filter: {filterValue}</p>                
+                <div className="mb-6">
+                    <h1 className="text-2xl font-bold mb-4 capitalize">
+                        Collections
+                    </h1>
+                    <p className={`hidden mb-2 ${searchQuery && "block"}`}>
+                        Search: {searchQuery}
+                    </p>
+                    <p className="capitalize">Filter: {filterValue}</p>
                 </div>
                 <div className="text-gray-600 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                    <SearchResults 
-                        itemsInfo={itemsInfo}
-                    />
+                    <SearchResults itemsInfo={itemsInfo} />
                 </div>
             </div>
         </div>

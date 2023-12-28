@@ -12,16 +12,7 @@ import HamburgerButton from "./mobile-navbar/HamburgerButton";
 import PromotionalSliceSlider from "./PromotionalSliceSlider";
 import { useState } from "react";
 
-interface Add {
-    title: string,
-    link: string
-}
-
-interface NavbarProps {
-    adds: Add[];
-}
-
-const Navbar: React.FC<NavbarProps> = ({ adds }) => {
+const Navbar: React.FC = () => {
 
     const [searchBarOpen, setSearchBarOpen] = useState(false)
 
@@ -37,9 +28,7 @@ const Navbar: React.FC<NavbarProps> = ({ adds }) => {
 
     return (
         <header className="sticky h-[10vh] w-full top-0 bg-zinc-100 z-50 border-b">
-            <PromotionalSliceSlider 
-                adds={adds}
-            />
+            <PromotionalSliceSlider />
             <section id="navigation-section" className="w-full h-[75%] flex justify-between items-center px-12 mx-auto">
                 <div id="mobile-hamburger" className="lg:hidden flex flex-1 justify-start items-center pr-2">
                     <HamburgerButton />

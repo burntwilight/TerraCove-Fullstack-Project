@@ -8,7 +8,6 @@ import ReviewSection from "@/components/store-components/reviews-section/ReviewS
 import FeaturesSlice from "@/components/store-components/home/FeaturesSlice";
 import Navbar from "@/components/store-components/navbar/Navbar";
 
-import { adds } from '@/constants/addsData';
 import CommitmentSection from "@/components/store-components/home/CommitmentSection";
 import getReviews from "@/actions/db-actions/getReviews";
 
@@ -20,9 +19,7 @@ export default async function Home() {
 
   return (
     <>
-      <Navbar 
-        adds={adds}  
-      />
+      <Navbar />
       <main>
         {/* <Hero
           imageUrl='/images/nature/hero-2.jpg'
