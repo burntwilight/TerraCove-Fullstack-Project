@@ -95,7 +95,7 @@ const Navbar: React.FC = () => {
                         </SignedOut>
                         <SignedIn>
                             <li className='hidden h-5 w-5 lg:flex justify-center items-center p-2'>
-                                <Link href={'/seller/dashboard'}>
+                                <Link href={'/seller'}>
                                     <MdOutlineSpaceDashboard size={20} />
                                 </Link>
                             </li>

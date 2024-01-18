@@ -7,6 +7,7 @@ import { UserButton } from '@clerk/nextjs';
 import SignOutButton from '../SignOutButton';
 import { BsListCheck, BsBook, BsGraphUpArrow } from 'react-icons/bs';
 import Link from 'next/link';
+import NextBreadcrumb from '@/components/ui/BreadCrumbs';
 
 interface SellerNavBarProps {
     sellerName: string;
@@ -18,9 +19,13 @@ const SellerNavBar: React.FC<SellerNavBarProps> = ({ sellerName }) => {
     return (
         <div className='h-screen w-[200px] bg-white py-2 px-6 flex flex-col'>
             <header id='nav-header' className='flex flex-col items-center mb-4'>
-                <Link href={'/'} className='text-xl mb-4'>
-                    Home
-                </Link>
+                <NextBreadcrumb
+                    homeElement={'Home'}
+                    separator={<span>|</span>}
+                    containerClasses='flex px-4 py-5 sm:px-6 lg:px-8'
+                    listClasses='hover:underline mx-2 font-bold'
+                    capitalizeLinks
+                />
                 <UserButton afterSignOutUrl='/' />
                 <a
                     className='text-xl text-neutral-800 mt-4 text-center'
