@@ -1,36 +1,36 @@
-'use client'
+'use client';
 
-import { IoBagOutline } from "react-icons/io5";
-import { useState } from 'react'
-import CartModal from "../modals/CartModal";
-import { useRouter } from "next/navigation";
-
+import { IoBagOutline } from 'react-icons/io5';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import useCart from '@/hooks/use-cart';
+import CartModal from '../modals/CartModal';
 
 const CartButton = () => {
-    const router = useRouter()
-
     // const [cartIsOpen, setCartIsOpen] = useState(false)
 
     // const handleClick = () => {
     //     setCartIsOpen(!cartIsOpen)
     // }
 
-    const handleClick = () => {
-        router.push('/cart')
-    }
+    const router = useRouter();
 
-    const [itemCount, setItemCount] = useState(100)
+    const cart = useCart();
+
+    const handleClick = () => {
+        router.push('/cart');
+    };
 
     return (
         <>
-            <button 
-                className="text-black h-5 w-5 flex justify-center items-center relative"
+            <button
+                className='text-black h-5 w-5 flex justify-center items-center relative'
                 onClick={handleClick}
             >
                 <IoBagOutline size={22} />
-                {itemCount > 0 && (
-                    <span className="w-5 h-5 rounded-full text-[10px] bg-black text-white font-bold flex items-center justify-center absolute bottom-[-40%] right-[-40%] overflow-hidden whitespace-nowrap">
-                        {itemCount < 100 ? itemCount : '99+'}
+                {cart.items.length > 0 && (
+                    <span className='w-5 h-5 rounded-full text-[10px] bg-black text-white font-bold flex items-center justify-center absolute bottom-[-40%] right-[-40%] overflow-hidden whitespace-nowrap'>
+                        {cart.items.length < 100 ? cart.items.length : '99+'}
                     </span>
                 )}
             </button>
@@ -41,6 +41,6 @@ const CartButton = () => {
             /> */}
         </>
     );
-}
- 
+};
+
 export default CartButton;

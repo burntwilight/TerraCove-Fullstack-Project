@@ -17,10 +17,9 @@ const Card: React.FC<CardProps> = ({ imageUrl, itemName, price, id }) => {
 
     const handleAddToCart = async () => {
         try {
-            await axios.post('/api/cart', { itemId: id})
-            console.log('Item added to cart successfully!')
-        } catch (error: any) {
-            console.log('Error adding item to cart:', error.message)
+            
+        } catch (error) {
+            
         }
     };
     
