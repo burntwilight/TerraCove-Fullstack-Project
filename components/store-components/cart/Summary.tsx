@@ -30,12 +30,9 @@ const Summary = () => {
     }, 0);
 
     const handleCheckoutButtonClick = async () => {
-        const response = await axios.post(
-            `${process.env.NEXT_PUBLIC_API_URL}/api/payment`,
-            {
-                productIds: items.map((item) => item.id),
-            }
-        );
+        const response = await axios.post(`/api/payment`, {
+            itemIds: items.map((item) => item.id),
+        });
 
         window.location = response.data.url;
     };
