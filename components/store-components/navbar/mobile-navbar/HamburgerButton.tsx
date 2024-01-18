@@ -1,46 +1,49 @@
-'use client'
+'use client';
 
-import { RxHamburgerMenu } from "react-icons/rx";
-import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { RxHamburgerMenu } from 'react-icons/rx';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 
-import SideNavbar from "./SideNavbar";
-import Backdrop from "./Backdrop";
-
+import SideNavbar from './SideNavbar';
+import Backdrop from './Backdrop';
 
 const HamburgerButton = () => {
-
-    const [hamburgerIsOpen, setHamburgerIsOpen] = useState(false)
+    const [hamburgerIsOpen, setHamburgerIsOpen] = useState(false);
 
     const handleClick = () => {
-        setHamburgerIsOpen(!hamburgerIsOpen)
-    }
+        setHamburgerIsOpen(!hamburgerIsOpen);
+    };
 
     return (
         <>
-        <AnimatePresence>
-          {hamburgerIsOpen && <Backdrop onClick={handleClick} />}
-        </AnimatePresence>
+            <AnimatePresence>
+                {hamburgerIsOpen && <Backdrop onClick={handleClick} />}
+            </AnimatePresence>
             <button onClick={handleClick}>
                 <RxHamburgerMenu size={20} />
             </button>
             <AnimatePresence>
-                {hamburgerIsOpen && (<motion.div
-                    className="fixed top-0 left-0 h-screen w-[200px] overflow-hidden"
-                    initial={{ x: "-100%" }}
-                    animate={{ x: "0%"}}
-                    exit={{ x: "-100%" }}
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                >
-                    <SideNavbar 
-                        isOpen={hamburgerIsOpen}
-                        onClose={handleClick}
-                    />
-                </motion.div>
+                {hamburgerIsOpen && (
+                    <motion.div
+                        className='fixed top-0 left-0 h-screen w-[200px] overflow-hidden'
+                        initial={{ x: '-100%' }}
+                        animate={{ x: '0%' }}
+                        exit={{ x: '-100%' }}
+                        transition={{
+                            type: 'spring',
+                            stiffness: 300,
+                            damping: 30,
+                        }}
+                    >
+                        <SideNavbar
+                            isOpen={hamburgerIsOpen}
+                            onClose={handleClick}
+                        />
+                    </motion.div>
                 )}
-            </AnimatePresence>        
+            </AnimatePresence>
         </>
     );
-}
- 
+};
+
 export default HamburgerButton;
