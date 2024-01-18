@@ -29,7 +29,7 @@ const Summary = () => {
         return total + Number(item.price);
     }, 0);
 
-    const onCheckout = async () => {
+    const handleCheckoutButtonClick = async () => {
         const response = await axios.post(
             `${process.env.NEXT_PUBLIC_API_URL}/api/payment`,
             {
@@ -52,7 +52,7 @@ const Summary = () => {
                 </div>
             </div>
             <Button
-                onClick={onCheckout}
+                onClick={handleCheckoutButtonClick}
                 disabled={items.length === 0}
                 className='w-full mt-6'
             >

@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import axios from 'axios';
 
 import { Button } from '../shadcn-ui/button';
 import useCart from '@/hooks/use-cart';
