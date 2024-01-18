@@ -16,8 +16,6 @@ const CartPage = () => {
     const [isMounted, setIsMounted] = useState(false);
     const cart = useCart();
 
-    console.log(cart)
-
     useEffect(() => {
         setIsMounted(true);
     }, []);

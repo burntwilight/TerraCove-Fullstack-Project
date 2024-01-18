@@ -19,6 +19,8 @@ model Sellers {
   Orders Orders[]
 }
 
+// -------------------------------------------------------
+
 model Categories {
   id              Int               @id @default(autoincrement())
   name            String
@@ -29,11 +31,11 @@ model Categories {
 model Items {
   id              Int               @id @default(autoincrement())
   name            String
-  description     String
+  description     String?
   price           Float
   imageUrl        String
-  category        Categories        @relation(fields: [categoryId], references: [id])
-  categoryId      Int
+  category        Categories?        @relation(fields: [categoryId], references: [id])
+  categoryId      Int?
   orders          Orders[] // Orders containing this item
   orderItems      OrderItems[] // Order items associated with this item
   itemsCategories ItemsCategories[]
