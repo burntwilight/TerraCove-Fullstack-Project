@@ -1,17 +1,23 @@
-'use client'
+'use client';
 
+import { Button } from '@/components/shadcn-ui/button';
 import { useEffect, useState } from 'react';
 
 interface FilterSectionProps {
-    onSearchChange: (event: React.ChangeEvent<HTMLInputElement>) => void,
-    onDefaultValueChange: any,
-    onFilterChange: (category: string) => void,
-    onPriceFilterChange?: (priceRange: number) => void,
+    onSearchChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+    onDefaultValueChange: any;
+    onFilterChange: (category: string) => void;
+    onPriceFilterChange?: (priceRange: number) => void;
 }
 
-const FilterSection: React.FC<FilterSectionProps> = ({ onSearchChange, onDefaultValueChange, onFilterChange, onPriceFilterChange }) => {
+const FilterSection: React.FC<FilterSectionProps> = ({
+    onSearchChange,
+    onDefaultValueChange,
+    onFilterChange,
+    onPriceFilterChange,
+}) => {
     const [categories, setCategories] = useState<string[]>([]);
-    
+
     // TODO FILTER BY PRICE RANGE
     // const [priceRanges, setPriceRanges] = useState<string[]>(['$0 - $25', '$25 - $50', '$50 - $100', '$100+']);
 
@@ -19,34 +25,50 @@ const FilterSection: React.FC<FilterSectionProps> = ({ onSearchChange, onDefault
         // Replace this with your actual data fetching logic from the database
         // Example: fetch('your API endpoint').then(response => response.json()).then(data => setCategories(data.categories));
         // For now, using a static array as a placeholder
-        const dummyCategories = ['All', 'Men', 'Women', 'Accessories', 'Shoes', 'Summer', 'Winter', 'Casual', 'Formal', 'Sportswear'];
+        const dummyCategories = [
+            'All',
+            'Men',
+            'Women',
+            'Accessories',
+            'Shoes',
+            'Summer',
+            'Winter',
+            'Casual',
+            'Formal',
+            'Sportswear',
+        ];
         setCategories(dummyCategories);
     }, []);
 
     return (
-        <div className="flex flex-col h-full p-2 sm:p-4 bg-gray-100">
-            <h2 className="text-lg sm:text-xl font-semibold mb-4">Refine Your Search</h2>
-            <div className="mb-4">
-                <label className="block text-md pb-2 font-medium text-black">Search</label>
+        <div className='flex flex-col h-full p-2 sm:p-4 bg-background'>
+            <h2 className='text-lg sm:text-xl font-semibold mb-4'>
+                Refine Your Search
+            </h2>
+            <div className='mb-4'>
+                <label className='block text-md pb-2 font-medium'>Search</label>
                 <input
-                    type="text"
-                    placeholder="Search"
+                    type='text'
+                    placeholder='Search'
                     onChange={onSearchChange}
                     defaultValue={onDefaultValueChange}
-                    className="w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:border-amber-950"
+                    className='w-full border bg-background border-foreground rounded-md p-2 focus:outline-none focus:border-foreground'
                 />
             </div>
-            <div className="flex-1 overflow-y-auto">
-                <label className="block text-sm sm:text-md pb-2 font-medium text-black">Filter by Category</label>
-                <div className="space-y-2 text-sm sm:text-md">
+            <div className='flex-1 overflow-y-auto'>
+                <label className='block text-sm sm:text-md pb-2 font-medium'>
+                    Filter by Category
+                </label>
+                <div className='space-y-2 text-sm sm:text-md'>
                     {categories.map((category, index) => (
-                        <button
+                        <Button
                             key={index}
                             onClick={() => onFilterChange(category)}
-                            className="me-2 items-center border border-gray-300 rounded-md p-2 focus:outline-none focus:border-amber-950 bg-white hover:bg-gray-200 whitespace-normal"
+                            className='me-2 items-center border rounded-md p-2 whitespace-normal'
+                            variant={'ghost'}
                         >
                             {category}
-                        </button>
+                        </Button>
                     ))}
                 </div>
 
@@ -68,7 +90,6 @@ const FilterSection: React.FC<FilterSectionProps> = ({ onSearchChange, onDefault
                         ))}
                     </div>
                 </div> */}
-
             </div>
         </div>
     );

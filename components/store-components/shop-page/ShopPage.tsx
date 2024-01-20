@@ -122,7 +122,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
     return (
         <div className='flex flex-col h-full w-full'>
             {/* Top FilterSection */}
-            <div className='w-full h-1/4 max-w-400 bg-white z-20 shadow-md'>
+            <div className='w-full h-1/4 max-w-400 bg-background z-20 shadow-md'>
                 <FilterSection
                     onSearchChange={handleSearchChange}
                     onDefaultValueChange={searchParams.get('query')?.toString()}
@@ -132,7 +132,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
             </div>
 
             {/* Bottom filter/search results */}
-            <div className='flex-1 p-6 bg-white rounded-md z-10'>
+            <div className='flex-1 p-6 bg-background rounded-md z-10'>
                 <div className='mb-6'>
                     <h1 className='text-2xl font-bold mb-4 capitalize'>
                         Collections

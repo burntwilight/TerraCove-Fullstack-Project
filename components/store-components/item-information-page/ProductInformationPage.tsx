@@ -28,7 +28,7 @@ const ProductInformationPage: React.FC<ProductInformationPageProps> = ({
     };
 
     return (
-        <main className='w-full min-h-screen bg-gray-100 min-w-[300px] overflow-x-hidden'>
+        <main className='w-full min-h-screen bg-background min-w-[300px] overflow-x-hidden'>
             <div className='md:w-5/6 mx-auto flex flex-col md:flex-row p-6 lg:p-12'>
                 <Image
                     src={data.imageUrl}
@@ -39,15 +39,15 @@ const ProductInformationPage: React.FC<ProductInformationPageProps> = ({
                 />
                 <div className='flex flex-col justify-between flex-1 py-6 px-4 lg:px-8 xl:px-12'>
                     <div className='w-full mb-6'>
-                        <h1 className='text-black text-2xl md:text-3xl lg:text-4xl font-semibold'>
+                        <h1 className='text-2xl md:text-3xl lg:text-4xl font-semibold'>
                             {data.name}
                         </h1>
-                        <h2 className='text-black text-2xl md:text-3xl lg:text-4xl font-semibold'>
+                        <h2 className='text-2xl md:text-3xl lg:text-4xl font-semibold'>
                             ${data.price}
                         </h2>
                     </div>
                     <div className='w-full mb-6'>
-                        <p className='text-black text-base md:text-lg lg:text-xl'>
+                        <p className='text-base md:text-lg lg:text-xl'>
                             {data.description}
                         </p>
                         {data.sizes && (
@@ -59,7 +59,7 @@ const ProductInformationPage: React.FC<ProductInformationPageProps> = ({
                                     {data.sizes.map((size, index) => (
                                         <li
                                             key={index}
-                                            className='border border-black rounded-md px-2 py-1'
+                                            className='border border-foreground rounded-md px-2 py-1'
                                         >
                                             {size}
                                         </li>
