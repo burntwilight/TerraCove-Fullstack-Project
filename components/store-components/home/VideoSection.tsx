@@ -76,8 +76,9 @@ const VideoSection: React.FC<VideoSectionProps> = ({ video }) => {
                     Winter
                 </h1>
                 <Button
-                    className='bg-orange-900 border hover:bg-white hover:text-black hover:border-black uppercase text-center mt-2'
+                    className='border uppercase text-center mt-2'
                     size={'lg'}
+                    variant={'default'}
                 >
                     <Link href={'/collections/winter'}>shop now</Link>
                 </Button>

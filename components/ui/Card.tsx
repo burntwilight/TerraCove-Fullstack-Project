@@ -90,14 +90,11 @@ const Card: React.FC<CardProps> = ({ imageUrl, itemName, price, id }) => {
                 <Button
                     onClick={handleAddToCart}
                     className='
-                        bg-amber-950 border 
-                        hover:bg-white 
-                        hover:text-black 
-                        hover:border-black 
                         uppercase 
                         text-center 
                         mt-2
                     '
+                    variant={'default'}
                 >
                     add to cart
                 </Button>
