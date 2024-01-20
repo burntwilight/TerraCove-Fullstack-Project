@@ -2,7 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
+/* Original colors set by shadcn */
+/* @layer base {
   :root {
     --background: 0 0% 100%;
     --foreground: 0 0% 3.9%;
@@ -64,8 +65,73 @@
     --input: 0 0% 14.9%;
     --ring: 0 0% 83.1%;
   }
-}
+} */
+
+/* Custom color scheme */
+@layer base {
+  :root {
+    --background: 120 20% 95%; /* Light green background */
+    --foreground: 0 0% 3.9%; /* Almost black foreground */
+
+    --card: 120 20% 95%; /* Light green card background */
+    --card-foreground: 0 0% 3.9%; /* Almost black card foreground */
  
+    --popover: 120 20% 95%; /* Light green popover background */
+    --popover-foreground: 0 0% 3.9%; /* Almost black popover foreground */
+ 
+    --primary: 180 65% 40%; /* Turquoise primary color */
+    --primary-foreground: 0 0% 98%; /* White primary text */
+ 
+    --secondary: 120 10% 75%; /* Light green secondary color */
+    --secondary-foreground: 0 0% 9%; /* Almost black secondary text */
+ 
+    --muted: 120 10% 75%; /* Light green muted color */
+    --muted-foreground: 0 0% 45.1%; /* Dark gray muted text */
+ 
+    --accent: 120 10% 75%; /* Light green accent color */
+    --accent-foreground: 0 0% 9%; /* Almost black accent text */
+ 
+    --destructive: 20 80% 60%; /* Orange destructive color */
+    --destructive-foreground: 0 0% 98%; /* White destructive text */
+
+    --border: 120 5% 85%; /* Light green border color */
+    --input: 120 5% 85%; /* Light green input color */
+    --ring: 0 0% 3.9%; /* Almost black ring color */
+ 
+    --radius: 0.5rem;
+  }
+ 
+  .dark {
+    --background: 0 0% 3.9%; /* Almost black dark background */
+    --foreground: 0 0% 98%; /* White dark foreground */
+ 
+    --card: 0 0% 3.9%; /* Almost black dark card background */
+    --card-foreground: 0 0% 98%; /* White dark card foreground */
+ 
+    --popover: 0 0% 3.9%; /* Almost black dark popover background */
+    --popover-foreground: 0 0% 98%; /* White dark popover foreground */
+ 
+    --primary: 200 65% 40%; /* Light blue primary color */
+    --primary-foreground: 0 0% 9%; /* Almost black primary text */
+ 
+    --secondary: 200 10% 30%; /* Dark blue secondary color */
+    --secondary-foreground: 0 0% 98%; /* White secondary text */
+ 
+    --muted: 200 10% 30%; /* Dark blue muted color */
+    --muted-foreground: 0 0% 63.9%; /* Light gray muted text */
+ 
+    --accent: 200 10% 30%; /* Dark blue accent color */
+    --accent-foreground: 0 0% 98%; /* White accent text */
+ 
+    --destructive: 20 80% 60%; /* Orange destructive color */
+    --destructive-foreground: 0 0% 98%; /* White destructive text */
+
+    --border: 200 5% 50%; /* Dark blue border color */
+    --input: 200 5% 50%; /* Dark blue input color */
+    --ring: 0 0% 83.1%; /* Light gray ring color */
+  }
+}
+
 @layer base {
   * {
     @apply border-border;

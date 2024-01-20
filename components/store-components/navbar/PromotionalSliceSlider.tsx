@@ -29,7 +29,7 @@ const PromotionalSliceSlider: React.FC = () => {
             h-[25%] 
             max-w-full 
             overflow-x-hidden 
-            bg-orange-900 
+            bg-primary 
             flex 
             justify-center 
             items-center

@@ -29,11 +29,11 @@ const Navbar: React.FC = () => {
     };
 
     return (
-        <header className='sticky h-[10vh] w-full top-0 bg-zinc-100 z-50 border-b'>
+        <header className='sticky h-[10vh] w-full top-0 bg-background z-50 border-b'>
             <PromotionalSliceSlider />
             <section
                 id='navigation-section'
-                className='w-full h-[75%] flex justify-between items-center px-12 mx-auto'
+                className='w-full h-[75%] flex justify-between items-center px-12 mx-auto text-foreground'
             >
                 <div
                     id='mobile-hamburger'
@@ -42,7 +42,7 @@ const Navbar: React.FC = () => {
                     <HamburgerButton />
                 </div>
                 <div id='navbar-left' className='flex items-center'>
-                    <Link className='text-2xl text-black h-8' href='/'>
+                    <Link className='text-2xl h-8' href='/'>
                         TerraCove
                     </Link>
                 </div>
@@ -59,7 +59,7 @@ const Navbar: React.FC = () => {
                                     <button onClick={handleSearchButtonClick}>
                                         <svg
                                             aria-hidden='true'
-                                            className='text-black transition-all hover:text-gray-700'
+                                            className='transition-all hover:text-gray-700'
                                             focusable='false'
                                             viewBox='0 0 24 24'
                                             role='img'
