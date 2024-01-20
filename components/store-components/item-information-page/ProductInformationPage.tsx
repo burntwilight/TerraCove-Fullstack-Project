@@ -28,7 +28,7 @@ const ProductInformationPage: React.FC<ProductInformationPageProps> = ({
     };
 
     return (
-        <main className='w-full min-h-screen bg-gray-100'>
+        <main className='w-full min-h-screen bg-gray-100 min-w-[300px] overflow-x-hidden'>
             <div className='md:w-5/6 mx-auto flex flex-col md:flex-row p-6 lg:p-12'>
                 <Image
                     src={data.imageUrl}

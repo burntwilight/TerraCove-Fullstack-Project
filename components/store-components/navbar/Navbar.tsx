@@ -29,7 +29,7 @@ const Navbar: React.FC = () => {
     };
 
     return (
-        <header className='sticky h-[10vh] w-full top-0 bg-background z-50 border-b'>
+        <header className='sticky h-[10vh] w-full top-0 bg-background z-50 border-b min-w-[300px] overflow-x-hidden'>
             <PromotionalSliceSlider />
             <section
                 id='navigation-section'

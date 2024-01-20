@@ -19,7 +19,7 @@ export default async function Home() {
     return (
         <>
             <Navbar />
-            <main>
+            <main className='min-w-[300px] overflow-x-hidden'>
                 {/* <Hero imageUrl='/images/nature/hero-2.jpg'/> */}
                 <VideoSection video={video} />
                 <Carousel itemsInformation={itemsInformation} />
