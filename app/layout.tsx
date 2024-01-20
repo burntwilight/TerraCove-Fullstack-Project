@@ -23,7 +23,7 @@ export default function RootLayout({
     <ClerkProvider>
       <html lang="en">
         <body 
-          className={`${font.className} dark`}
+          className={`${font.className}`}
         >
           <ToastProvider />
           {/* <ModalProvider /> */}

@@ -32,21 +32,21 @@ const CartItem: React.FC<CartItemProps> = ({ data }) => {
             <div className='relative ml-4 flex flex-1 flex-col justify-between sm:ml-6'>
                 <div className='absolute z-10 right-0 top-0'>
                     <IconButton
-                        className='hover:bg-primary/50 hover:text-white'
+                        className='hover:bg-secondary hover:text-background'
                         onClick={onRemove}
                         icon={<X size={15} />}
                     />
                 </div>
                 <div className='relative pr-9 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:pr-0'>
                     <div className='flex justify-between'>
-                        <p className=' text-lg font-semibold text-black'>
+                        <p className=' text-lg font-semibold text-foreground'>
                             {data.name}
                         </p>
                     </div>
 
                     <div className='mt-1 flex text-sm'>
-                        <p className='text-gray-500'>{'Temporary'}</p>
-                        <p className='ml-4 border-l border-gray-200 pl-4 text-gray-500'>
+                        <p className=''>{'Temporary'}</p>
+                        <p className='ml-4 border-l border-foreground pl-4 '>
                             {'Temporary'}
                         </p>
                     </div>
