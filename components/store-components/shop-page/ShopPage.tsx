@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import { useSearchParams, useRouter, usePathname } from "next/navigation";
-import axios from "axios";
+import { useEffect, useState } from 'react';
+import { useSearchParams, useRouter, usePathname } from 'next/navigation';
+import axios from 'axios';
 
-import FilterSection from "@/components/store-components/shop-page/FilterSection";
-import SearchResults from "./SearchResults";
-import { useDebouncedCallback } from "use-debounce";
-import ItemModal from "../modals/ItemModal";
+import FilterSection from '@/components/store-components/shop-page/FilterSection';
+import SearchResults from './SearchResults';
+import { useDebouncedCallback } from 'use-debounce';
+import ItemModal from '../modals/ItemModal';
 
 interface SearchPageProps {
     initialFilter: string;
@@ -19,7 +19,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
     const { replace } = useRouter();
 
     // State to store search and filter values
-    const [searchQuery, setSearchQuery] = useState("");
+    const [searchQuery, setSearchQuery] = useState('');
     const [filterValue, setFilterValue] = useState(initialFilter);
     // const [priceFilterRange, setPriceFilterRange] = useState()
     const [itemsInfo, setItemsInfo] = useState(null);
@@ -31,9 +31,9 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
         setSearchQuery(userInput);
         const params = new URLSearchParams(searchParams);
         if (userInput) {
-            params.set("query", userInput);
+            params.set('query', userInput);
         } else {
-            params.delete("query");
+            params.delete('query');
         }
         replace(`${pathname}?${params.toString()}`);
     }, 500);
@@ -51,13 +51,13 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
                     setItemsInfo(data);
                 } else {
                     console.error(
-                        "Error fetching data based on search query:",
+                        'Error fetching data based on search query:',
                         response.statusText
                     );
                 }
             } catch (error) {
                 console.error(
-                    "Error fetching data based on search query:",
+                    'Error fetching data based on search query:',
                     error
                 );
             }
@@ -71,7 +71,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
         setFilterValue(e.toLowerCase());
         const params = new URLSearchParams(searchParams);
 
-        params.set("filter", newFilterValue);
+        params.set('filter', newFilterValue);
 
         replace(`${pathname}?${params.toString()}`);
     };
@@ -88,13 +88,13 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
                 } else {
                     console.log(
                         console.error(
-                            "Error fetching data based on filter:",
+                            'Error fetching data based on filter:',
                             response.statusText
                         )
                     );
                 }
             } catch (error) {
-                console.error("Error fetching data based on filter:", error);
+                console.error('Error fetching data based on filter:', error);
             }
         };
         fetchData();
@@ -120,29 +120,29 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
     // }, [handleSearchChange]);
 
     return (
-        <div className="flex flex-col h-full w-full">
+        <div className='flex flex-col h-full w-full'>
             {/* Top FilterSection */}
-            <div className="w-full h-1/4 max-w-400 bg-white z-20 shadow-md">
+            <div className='w-full h-1/4 max-w-400 bg-white z-20 shadow-md'>
                 <FilterSection
                     onSearchChange={handleSearchChange}
-                    onDefaultValueChange={searchParams.get("query")?.toString()}
+                    onDefaultValueChange={searchParams.get('query')?.toString()}
                     onFilterChange={handleFilterChange}
                     // onPriceFilterChange={handlePriceFilterChange}
                 />
             </div>
 
             {/* Bottom filter/search results */}
-            <div className="flex-1 p-6 bg-white rounded-md z-10">
-                <div className="mb-6">
-                    <h1 className="text-2xl font-bold mb-4 capitalize">
+            <div className='flex-1 p-6 bg-white rounded-md z-10'>
+                <div className='mb-6'>
+                    <h1 className='text-2xl font-bold mb-4 capitalize'>
                         Collections
                     </h1>
-                    <p className={`hidden mb-2 ${searchQuery && "block"}`}>
+                    <p className={`hidden mb-2 ${searchQuery && 'block'}`}>
                         Search: {searchQuery}
                     </p>
-                    <p className="capitalize">Filter: {filterValue}</p>
+                    <p className='capitalize'>Filter: {filterValue}</p>
                 </div>
-                <div className="text-gray-600 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                <div className='text-gray-600 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4'>
                     <SearchResults itemsInfo={itemsInfo} />
                 </div>
             </div>

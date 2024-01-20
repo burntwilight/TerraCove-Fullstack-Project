@@ -56,7 +56,7 @@ const Card: React.FC<CardProps> = ({ imageUrl, itemName, price, id }) => {
                             '
                     />
                 </motion.div>
-                <div className='flex flex-col justify-center items-center'>
+                <div className='flex flex-col justify-center items-center text-foreground'>
                     <p
                         id='item_name'
                         className='text-md md:text-lg pt-2 line-clamp-1'
@@ -70,15 +70,11 @@ const Card: React.FC<CardProps> = ({ imageUrl, itemName, price, id }) => {
             </Link>
             <Button
                 className='
-                        bg-amber-950 border 
-                        hover:bg-white 
-                        hover:text-black 
-                        hover:border-black 
                         uppercase 
                         text-center 
                         mt-2
                     '
-                size={'sm'}
+                variant={'default'}
                 onClick={handleAddToCart}
             >
                 add to cart
