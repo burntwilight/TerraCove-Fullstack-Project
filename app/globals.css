@@ -69,118 +69,127 @@
 
 /* Custom color scheme */
 @layer base {
-  :root {
-    --background: 120 20% 95%; /* Light green background */
-    --foreground: 0 0% 3.9%; /* Almost black foreground */
+    :root {
+        --background: 120 20% 95%; /* Light green background */
+        --foreground: 0 0% 3.9%; /* Almost black foreground */
 
-    --card: 120 20% 95%; /* Light green card background */
-    --card-foreground: 0 0% 3.9%; /* Almost black card foreground */
- 
-    --popover: 120 20% 95%; /* Light green popover background */
-    --popover-foreground: 0 0% 3.9%; /* Almost black popover foreground */
- 
-    --primary: 180 65% 40%; /* Turquoise primary color */
-    --primary-foreground: 0 0% 98%; /* White primary text */
- 
-    --secondary: 120 10% 75%; /* Light green secondary color */
-    --secondary-foreground: 0 0% 9%; /* Almost black secondary text */
- 
-    --muted: 120 10% 75%; /* Light green muted color */
-    --muted-foreground: 0 0% 45.1%; /* Dark gray muted text */
- 
-    --accent: 120 10% 75%; /* Light green accent color */
-    --accent-foreground: 0 0% 9%; /* Almost black accent text */
- 
-    --destructive: 20 80% 60%; /* Orange destructive color */
-    --destructive-foreground: 0 0% 98%; /* White destructive text */
+        --card: 120 20% 95%; /* Light green card background */
+        --card-foreground: 0 0% 3.9%; /* Almost black card foreground */
 
-    --border: 120 5% 85%; /* Light green border color */
-    --input: 120 5% 85%; /* Light green input color */
-    --ring: 0 0% 3.9%; /* Almost black ring color */
- 
-    --radius: 0.5rem;
-  }
- 
-  .dark {
-    --background: 0 0% 3.9%; /* Almost black dark background */
-    --foreground: 0 0% 98%; /* White dark foreground */
- 
-    --card: 0 0% 3.9%; /* Almost black dark card background */
-    --card-foreground: 0 0% 98%; /* White dark card foreground */
- 
-    --popover: 0 0% 3.9%; /* Almost black dark popover background */
-    --popover-foreground: 0 0% 98%; /* White dark popover foreground */
- 
-    --primary: 200 65% 40%; /* Light blue primary color */
-    --primary-foreground: 0 0% 9%; /* Almost black primary text */
- 
-    --secondary: 200 10% 30%; /* Dark blue secondary color */
-    --secondary-foreground: 0 0% 98%; /* White secondary text */
- 
-    --muted: 200 10% 30%; /* Dark blue muted color */
-    --muted-foreground: 0 0% 63.9%; /* Light gray muted text */
- 
-    --accent: 200 10% 30%; /* Dark blue accent color */
-    --accent-foreground: 0 0% 98%; /* White accent text */
- 
-    --destructive: 20 80% 60%; /* Orange destructive color */
-    --destructive-foreground: 0 0% 98%; /* White destructive text */
+        --popover: 120 20% 95%; /* Light green popover background */
+        --popover-foreground: 0 0% 3.9%; /* Almost black popover foreground */
 
-    --border: 200 5% 50%; /* Dark blue border color */
-    --input: 200 5% 50%; /* Dark blue input color */
-    --ring: 0 0% 83.1%; /* Light gray ring color */
-  }
+        --primary: 180 65% 40%; /* Turquoise primary color */
+        --primary-foreground: 0 0% 98%; /* White primary text */
+
+        --secondary: 120 10% 75%; /* Light green secondary color */
+        --secondary-foreground: 0 0% 9%; /* Almost black secondary text */
+
+        --muted: 120 10% 75%; /* Light green muted color */
+        --muted-foreground: 0 0% 45.1%; /* Dark gray muted text */
+
+        --accent: 120 10% 75%; /* Light green accent color */
+        --accent-foreground: 0 0% 9%; /* Almost black accent text */
+
+        --destructive: 20 80% 60%; /* Orange destructive color */
+        --destructive-foreground: 0 0% 98%; /* White destructive text */
+
+        --border: 120 5% 85%; /* Light green border color */
+        --input: 120 5% 85%; /* Light green input color */
+        --ring: 0 0% 3.9%; /* Almost black ring color */
+
+        --radius: 0.5rem;
+    }
+
+    .dark {
+        --background: 0 0% 3.9%; /* Almost black dark background */
+        --foreground: 0 0% 98%; /* White dark foreground */
+
+        --card: 0 0% 3.9%; /* Almost black dark card background */
+        --card-foreground: 0 0% 98%; /* White dark card foreground */
+
+        --popover: 0 0% 3.9%; /* Almost black dark popover background */
+        --popover-foreground: 0 0% 98%; /* White dark popover foreground */
+
+        --primary: 200 65% 40%; /* Light blue primary color */
+        --primary-foreground: 0 0% 9%; /* Almost black primary text */
+
+        --secondary: 200 10% 30%; /* Dark blue secondary color */
+        --secondary-foreground: 0 0% 98%; /* White secondary text */
+
+        --muted: 200 10% 30%; /* Dark blue muted color */
+        --muted-foreground: 0 0% 63.9%; /* Light gray muted text */
+
+        --accent: 200 10% 30%; /* Dark blue accent color */
+        --accent-foreground: 0 0% 98%; /* White accent text */
+
+        --destructive: 20 80% 60%; /* Orange destructive color */
+        --destructive-foreground: 0 0% 98%; /* White destructive text */
+
+        --border: 200 5% 50%; /* Dark blue border color */
+        --input: 200 5% 50%; /* Dark blue input color */
+        --ring: 0 0% 83.1%; /* Light gray ring color */
+    }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
 }
 
-html, body, :root {
-  -webkit-font-smoothing: antialiased;
-  scroll-behavior: smooth;
+html,
+body,
+:root {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
+    margin: 0;
+    padding: 0;
 }
 
-
-
-/* SCROLLING */
+/* Review section scrolling animation */
 /* TODO FIX REPEAT SKIPPING */
+
 .scrollercontainer {
-  max-width: 100%;
+    mask: linear-gradient(
+        90deg,
+        transparent 0%,
+        black 20%,
+        black 80%,
+        transparent 100%
+    );
 }
 
-.scrollercontent {
-  padding-block: 1rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
+.scrollercontainer[data-animated='true'] {
+    overflow: hidden;
 }
 
-.scrollercontainer[data-animated=true] {
-  overflow: hidden;
-
-  -webkit-mask: linear-gradient(90deg, transparent, white 10%, white 80%, transparent);
-
-  mask: linear-gradient(90deg, transparent, white);
-}
-
-.scrollercontainer[data-animated=true] .scrollercontent {
-  width: max-content;
-  flex-wrap: nowrap;
-  animation: scroll 20s linear infinite;
+.scrollercontainer[data-animated='true'] .scrollercontent {
+    width: max-content;
+    flex-wrap: nowrap;
+    animation: scroll 20s linear infinite;
 }
 
 @keyframes scroll {
-  to {
-    transform: translate(calc(-50% - 32px))
-  }
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+@-webkit-keyframes scroll {
+    from {
+        -webkit-transform: translateX(100%);
+    }
+    to {
+        -webkit-transform: translateX(-100%);
+    }
 }

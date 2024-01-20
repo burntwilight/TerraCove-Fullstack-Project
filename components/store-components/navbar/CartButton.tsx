@@ -27,9 +27,9 @@ const CartButton = () => {
                 className='text-black h-5 w-5 flex justify-center items-center relative'
                 onClick={handleClick}
             >
-                <IoBagOutline size={22} />
+                <IoBagOutline size={22} className='text-foreground' />
                 {cart.items.length > 0 && (
-                    <span className='w-5 h-5 rounded-full text-[10px] bg-black text-white font-bold flex items-center justify-center absolute bottom-[-40%] right-[-40%] overflow-hidden whitespace-nowrap'>
+                    <span className='w-5 h-5 rounded-full text-[10px] bg-background text-foreground font-bold flex items-center justify-center absolute bottom-[-40%] right-[-40%] overflow-hidden whitespace-nowrap'>
                         {cart.items.length < 100 ? cart.items.length : '99+'}
                     </span>
                 )}
