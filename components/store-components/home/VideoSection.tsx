@@ -5,86 +5,86 @@ import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 
 interface VideoSectionProps {
-    video: string;
+  video: string;
 }
 
 const VideoSection: React.FC<VideoSectionProps> = ({ video }) => {
-    const videoRef = useRef<HTMLVideoElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
-    useEffect(() => {
-        const options = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.5,
-        };
+  useEffect(() => {
+    const options = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.5,
+    };
 
-        const handleIntersection: IntersectionObserverCallback = (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    if (videoRef.current) {
-                        videoRef.current.play();
-                    }
-                } else {
-                    if (videoRef.current) {
-                        videoRef.current.pause();
-                    }
-                }
-            });
-        };
-
-        const observer = new IntersectionObserver(handleIntersection, options);
-
-        const videoSection = document.getElementById('video-section');
-        if (videoRef.current) {
-            observer.observe(videoRef.current);
+    const handleIntersection: IntersectionObserverCallback = (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          if (videoRef.current) {
+            videoRef.current.play();
+          }
+        } else {
+          if (videoRef.current) {
+            videoRef.current.pause();
+          }
         }
+      });
+    };
 
-        return () => {
-            observer.disconnect();
-        };
-    }, []);
+    const observer = new IntersectionObserver(handleIntersection, options);
 
-    // const handleVideoClick = (e: any) => {
-    //     console.log(videoRef.current?.paused)
-    // if (videoRef.current.paused) {
-    //     videoRef.current.play();
-    // } else {
-    //     videoRef.current.pause();
-    // }
-    // };
+    const videoSection = document.getElementById('video-section');
+    if (videoRef.current) {
+      observer.observe(videoRef.current);
+    }
 
-    return (
-        <section
-            id='video-section'
-            className='relative w-full max-h-[90vh] overflow-hidden mb-12'
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
+  // const handleVideoClick = (e: any) => {
+  //     console.log(videoRef.current?.paused)
+  // if (videoRef.current.paused) {
+  //     videoRef.current.play();
+  // } else {
+  //     videoRef.current.pause();
+  // }
+  // };
+
+  return (
+    <section
+      id='video-section'
+      className='relative w-full h-auto max-h-[75vh] overflow-hidden mb-12'
+    >
+      <div onClick={() => {}} className='block h-full w-full'>
+        <video
+          ref={videoRef}
+          className='w-full h-full object-cover inset-0 z-10 pointer-events-none select-none brightness-75'
+          src={video}
+          muted
+          loop
+        />
+      </div>
+
+      <div className='absolute left-1/2 -translate-x-1/2 sm:-translate-x-0 top-1/2 -translate-y-1/2 sm:translate-y-0 sm:top-1/4 sm:right-[10%] sm:transform-none z-10 uppercase whitespace-nowrap'>
+        <h2 className='text-sm sm:text-lg md:text-2xl lg:text-3xl text-white mb-2 sm:text-left text-center'>
+          now available
+        </h2>
+        <h1 className='text-4xl sm:text-7xl md:text-8xl lg:text-9xl text-white sm:text-left text-center'>
+          Winter
+        </h1>
+        <Button
+          className='border uppercase text-center mt-2'
+          size={'lg'}
+          variant={'default'}
         >
-            <div onClick={() => {}} className='block h-full w-full'>
-                <video
-                    ref={videoRef}
-                    className='w-full h-full object-cover inset-0 z-10 pointer-events-none select-none brightness-75'
-                    src={video}
-                    muted
-                    loop
-                />
-            </div>
-
-            <div className='absolute top-1/4 right-[10%] translate-y-50 z-10 uppercase line-clamp-3 whitespace-nowrap'>
-                <h2 className='text-sm sm:text-lg md:text-2xl lg:text-3xl text-white mb-2'>
-                    now available
-                </h2>
-                <h1 className='text-4xl sm:text-7xl md:text-8xl lg:text-9xl text-white'>
-                    Winter
-                </h1>
-                <Button
-                    className='border uppercase text-center mt-2'
-                    size={'lg'}
-                    variant={'default'}
-                >
-                    <Link href={'/collections/winter'}>shop now</Link>
-                </Button>
-            </div>
-        </section>
-    );
+          <Link href={'/collections/winter'}>shop now</Link>
+        </Button>
+      </div>
+    </section>
+  );
 };
 
 export default VideoSection;
