@@ -10,20 +10,26 @@ import StoreNavbarMiddle from './StoreNavbarMiddle';
 import CartButton from './CartButton';
 import HamburgerButton from './mobile-navbar/HamburgerButton';
 import PromotionalSliceSlider from './PromotionalSliceSlider';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 // TODO: Implement searchbar
 
 const Navbar: React.FC = () => {
     const [searchBarOpen, setSearchBarOpen] = useState(false);
-    const [searchInputContent, setSearchInputContent] = useState(null);
+    const [searchInputContent, setSearchInputContent] = useState('');
+
+    const handleSearchInputChange = (
+        e: React.ChangeEvent<HTMLInputElement>
+    ) => {
+        setSearchInputContent(e.target.value);
+    };
 
     const handleToggleSearchBar = () => {
         setSearchBarOpen(!searchBarOpen);
     };
 
     const handleSearchButtonClick = () => {
-        return;
+        console.log(searchInputContent);
     };
 
     const variants = {
@@ -131,7 +137,6 @@ const Navbar: React.FC = () => {
                         <div className='flex items-center w-full'>
                             <svg
                                 aria-hidden='true'
-                                className='transition-all'
                                 focusable='false'
                                 viewBox='0 0 24 24'
                                 role='img'
@@ -146,22 +151,33 @@ const Navbar: React.FC = () => {
                                 />
                             </svg>
                             <input
+                                id='search-input'
                                 type='text'
                                 placeholder='Search for products'
                                 className='px-4 py-2 focus:outline-none bg-background w-full'
+                                value={searchInputContent}
+                                onChange={handleSearchInputChange}
                             />
-                            <button className='pr-4'>
-                                <svg
-                                    xmlns='http://www.w3.org/2000/svg'
-                                    width='16'
-                                    height='16'
-                                    fill='currentColor'
-                                    className='bi bi-x-lg transition-all hover:text-muted-foreground'
-                                    viewBox='0 0 16 16'
+                            {/* X */}
+                            <div className='sm:mx-4 w-fit h-fit'>
+                                <button
+                                    id='x-button'
+                                    onClick={() => {
+                                        setSearchInputContent('');
+                                    }}
                                 >
-                                    <path d='M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z' />
-                                </svg>
-                            </button>
+                                    <svg
+                                        xmlns='http://www.w3.org/2000/svg'
+                                        width='16'
+                                        height='16'
+                                        fill='currentColor'
+                                        className='bi bi-x-lg transition-all hover:text-muted-foreground'
+                                        viewBox='0 0 16 16'
+                                    >
+                                        <path d='M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z' />
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
                         <motion.button
                             className='z-50 inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 w-full sm:w-auto'
