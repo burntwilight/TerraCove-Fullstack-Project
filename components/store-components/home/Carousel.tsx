@@ -52,18 +52,18 @@ const Carousel: React.FC<CarouselProps> = ({ itemsInformation }) => {
         >
           <div
             className='  
-                            transition-all 
-                            duration-200 
-                            p-2 
-                            sm:p-3 
-                            md:p-4 
-                            l:p-5 
-                            xl:p-6
-                            h-full
-                            flex
-                            flex-col
-                            justify-center
-                        '
+                transition-all 
+                duration-200 
+                p-2 
+                sm:p-3 
+                md:p-4 
+                l:p-5 
+                xl:p-6
+                h-full
+                flex
+                flex-col
+                justify-center
+            '
           >
             <FaArrowLeft size={16} />
           </div>
@@ -85,17 +85,17 @@ const Carousel: React.FC<CarouselProps> = ({ itemsInformation }) => {
         >
           <div
             className=' 
-                            transition-all 
-                            duration-200 
-                            p-2 
-                            md:p-4 
-                            l:p-5 
-                            xl:p-6
-                            h-full
-                            flex
-                            flex-col
-                            justify-center                            
-                        '
+                transition-all 
+                duration-200 
+                p-2 
+                md:p-4 
+                l:p-5 
+                xl:p-6
+                h-full
+                flex
+                flex-col
+                justify-center                            
+            '
           >
             <FaArrowRight size={16} />
           </div>
