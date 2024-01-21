@@ -49,7 +49,7 @@ const SideNavbar: React.FC<SideNavbarProps> = ({ isOpen, onClose }) => {
                         </svg>
                     </div>
                 </button>
-                <header
+                {/* <header
                     id='nav-header'
                     className='flex flex-col items-center mb-8 mt-4'
                 >
@@ -65,7 +65,7 @@ const SideNavbar: React.FC<SideNavbarProps> = ({ isOpen, onClose }) => {
                         </Link>
                     </SignedOut>
                     <UserButton afterSignOutUrl='/' />
-                </header>
+                </header> */}
                 <nav
                     id='nav-vertical'
                     className='h-fit w-full flex flex-col justify items-start gap-6 mb-auto'
@@ -107,7 +107,7 @@ const SideNavbar: React.FC<SideNavbarProps> = ({ isOpen, onClose }) => {
                         </div>
                     </NavItem>
                 </nav>
-                <SignedIn>
+                {/* <SignedIn>
                     <div className='flex justify-center'>
                         <div className='flex justify-center'>
                             <SignOutButton />
@@ -116,7 +116,7 @@ const SideNavbar: React.FC<SideNavbarProps> = ({ isOpen, onClose }) => {
                             </p>
                         </div>
                     </div>
-                </SignedIn>
+                </SignedIn> */}
             </div>
         </>
     );
