@@ -42,7 +42,7 @@ const Navbar: React.FC = () => {
           <HamburgerButton />
         </div>
         <div id='navbar-left' className='flex items-center'>
-          <Link className='text-2xl h-8' href='/'>
+          <Link className='text-2xl h-8 uppercase' href='/'>
             TerraCove
           </Link>
         </div>
@@ -59,7 +59,7 @@ const Navbar: React.FC = () => {
                   <button onClick={handleSearchButtonClick}>
                     <svg
                       aria-hidden='true'
-                      className='transition-all hover:text-gray-700'
+                      className='transition-all hover:text-muted-foreground'
                       focusable='false'
                       viewBox='0 0 24 24'
                       role='img'

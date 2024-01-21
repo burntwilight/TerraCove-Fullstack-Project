@@ -2,7 +2,7 @@ const CommitmentSection = () => {
     return (
         <section className='w-full h-full my-12 sm:my-24 text-center flex justify-center items-center'>
             <div className='max-w-screen-xl'>
-                <h1 className='capitalize text-4xl sm:text-5xl font-semibold pb-6 pt-12'>
+                <h1 className='uppercase text-4xl sm:text-5xl font-semibold pb-6 pt-12'>
                     TerraCove Eco Essentials
                 </h1>
                 <p className='text-md pb-24 px-12'>

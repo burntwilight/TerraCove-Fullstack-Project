@@ -69,12 +69,12 @@ const VideoSection: React.FC<VideoSectionProps> = ({ video }) => {
       </div>
 
       <div className='absolute left-1/2 -translate-x-1/2 sm:-translate-x-0 top-1/2 -translate-y-1/2 sm:translate-y-0 sm:top-1/4 sm:right-[10%] sm:transform-none z-10 uppercase whitespace-nowrap'>
-        <h2 className='text-sm sm:text-lg md:text-2xl lg:text-3xl text-white mb-2 sm:text-left text-center'>
+        <p className='text-sm sm:text-lg md:text-2xl lg:text-3xl text-white mb-2 sm:text-left text-center'>
           now available
-        </h2>
-        <h1 className='text-4xl sm:text-7xl md:text-8xl lg:text-9xl text-white sm:text-left text-center'>
+        </p>
+        <h2 className='text-4xl sm:text-7xl md:text-8xl lg:text-9xl text-white sm:text-left text-center mb-2'>
           Winter
-        </h1>
+        </h2>
         <Button
           className='border uppercase text-center mt-2'
           size={'lg'}
