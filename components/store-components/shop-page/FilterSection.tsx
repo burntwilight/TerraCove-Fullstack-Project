@@ -42,10 +42,13 @@ const FilterSection: React.FC<FilterSectionProps> = ({
 
   return (
     <div className='flex flex-col h-full p-2 sm:p-4 bg-background'>
-      <h2 className='text-lg sm:text-xl font-semibold mb-4'>
+      {/* TODO Refactor search to be in the search bar/popout 
+            instead of being in filter section
+        */}
+      {/* <h2 className='text-lg sm:text-xl font-semibold mb-4'>
         Refine Your Search
-      </h2>
-      <div className='mb-4'>
+      </h2> */}
+      {/* <div className='mb-4'>
         <label className='block text-md pb-2 font-medium'>Search</label>
         <input
           type='text'
@@ -54,7 +57,7 @@ const FilterSection: React.FC<FilterSectionProps> = ({
           defaultValue={onDefaultValueChange}
           className='w-full border bg-background border-foreground rounded-md p-2 focus:outline-none focus:border-foreground'
         />
-      </div>
+      </div> */}
       <div className='flex-1 overflow-y-auto'>
         <label className='block text-sm sm:text-md pb-2 font-medium'>
           Filter by Category

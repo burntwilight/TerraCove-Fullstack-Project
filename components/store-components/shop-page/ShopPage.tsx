@@ -12,7 +12,6 @@ import NextBreadcrumb from '@/components/ui/BreadCrumbs';
 
 interface SearchPageProps {
   initialFilter: string;
-  params: any;
 }
 
 const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
@@ -26,6 +25,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
   // const [priceFilterRange, setPriceFilterRange] = useState()
   const [itemsInfo, setItemsInfo] = useState(null);
   // Function to handle search input change and update search url params
+  const [searchResultCount, setSearchResultCount] = useState(0);
 
   const handleSearchChange = useDebouncedCallback((e: any) => {
     const userInput = e.target.value.toLowerCase();
@@ -81,6 +81,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
         if (response.ok) {
           const data = await response.json();
           setItemsInfo(data);
+          setSearchResultCount(data.length);
         } else {
           console.log(
             console.error(
@@ -132,12 +133,14 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
         <div className='mb-6 bread-remove-margin-first'>
           <NextBreadcrumb
             homeElement={'Home'}
-            separator={<span>|</span>}
-            containerClasses='flex pb-4'
-            listClasses='hover:underline mx-2 font-bold'
+            separator={<span className='text-foreground'>|</span>}
+            containerClasses='flex'
+            listClasses='hover:underline mx-2 text-foreground'
             capitalizeLinks
           />
-          <h1 className='text-2xl font-bold mb-4 capitalize'>Collections</h1>
+          <h2 className='text-2xl font-semibold mb-2 uppercase pt-2'>
+            {`Showing ${searchResultCount} out of ${searchResultCount} results`}
+          </h2>
           <p className={`hidden mb-2 ${searchQuery && 'block'}`}>
             Search: {searchQuery}
           </p>
