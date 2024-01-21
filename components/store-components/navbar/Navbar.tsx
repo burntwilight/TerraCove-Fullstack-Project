@@ -11,8 +11,6 @@ import CartButton from './CartButton';
 import HamburgerButton from './mobile-navbar/HamburgerButton';
 import PromotionalSliceSlider from './PromotionalSliceSlider';
 import { useState } from 'react';
-import SearchBar from './SearchBar';
-import Backdrop from './mobile-navbar/Backdrop';
 
 // TODO: Implement searchbar
 
@@ -45,7 +43,10 @@ const Navbar: React.FC = () => {
             id='mobile-hamburger'
             className='lg:hidden flex flex-1 justify-start items-center pr-2'
           >
-            <HamburgerButton />
+            <HamburgerButton
+              searchBarOpen={searchBarOpen}
+              setSearchBarOpen={setSearchBarOpen}
+            />
           </div>
           <div id='navbar-left' className='flex items-center'>
             <Link className='text-2xl h-8 uppercase' href='/'>
@@ -55,9 +56,9 @@ const Navbar: React.FC = () => {
           <StoreNavbarMiddle />
           <nav
             id='navbar-right'
-            className='max-lg:flex max-lg:flex-1 max-lg:justify-end'
+            className='max-lg:flex max-lg:flex-1 max-lg:justify-end z-0'
           >
-            <ul className='flex justify-end items-center gap-2 lg:gap-4 xl:gap-6 ml-2'>
+            <ul className='flex justify-end items-center gap-2 lg:gap-4 xl:gap-6 ml-2 '>
               {/* SEARCH BAR BUTTONS */}
               <li>
                 <div className='relative flex w-full'>
