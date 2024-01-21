@@ -126,7 +126,7 @@ const Navbar: React.FC = () => {
             <div className='flex items-center w-full'>
               <svg
                 aria-hidden='true'
-                className='transition-all hover:text-muted-foreground'
+                className='transition-all'
                 focusable='false'
                 viewBox='0 0 24 24'
                 role='img'
@@ -143,7 +143,7 @@ const Navbar: React.FC = () => {
               <input
                 type='text'
                 placeholder='Search for products'
-                className='z-50 px-4 py-2 focus:outline-none bg-background w-full'
+                className='px-4 py-2 focus:outline-none bg-background w-full'
               />
               <button className='pr-4'>
                 <svg

@@ -18,23 +18,23 @@ const SideNavbar: React.FC<SideNavbarProps> = ({ isOpen, onClose }) => {
     };
 
     return (
-        <div>
+        <>
             <div
-                className={`fixed top-0 left-0 h-screen w-[200px] bg-white py-2 px-6 flex flex-col z-50 ${
+                className={`fixed top-0 left-0 h-screen w-full bg-background text-foreground py-2 px-6 flex flex-col z-50 ${
                     isOpen ? 'block' : 'hidden'
                 }`}
             >
                 <button
                     className='
-                  text-black 
-                  hover:text-gray-400
+                  text-foreground 
+                  hover:text-accent-foreground
                   flex
                   justify-end
                   transition-all
                 '
                     onClick={handleClose}
                 >
-                    <div className='flex items-center justify-center hover:bg-gray-200 rounded-full p-2 transition-all'>
+                    <div className='flex items-center justify-center hover:bg-accent rounded-full p-2 transition-all'>
                         <svg
                             viewBox='0 0 24 24'
                             width='18px'
@@ -42,7 +42,7 @@ const SideNavbar: React.FC<SideNavbarProps> = ({ isOpen, onClose }) => {
                             fill='none'
                         >
                             <path
-                                stroke='currentColor'
+                                stroke='var(--accent-foreground)'
                                 strokeWidth='1.5'
                                 d='M18.973 5.027L5.028 18.972M5.027 5.027l13.945 13.945'
                             ></path>
@@ -59,7 +59,9 @@ const SideNavbar: React.FC<SideNavbarProps> = ({ isOpen, onClose }) => {
                             href='/sign-in'
                         >
                             <BsFillPersonFill size={24} />
-                            <p className='leading-4'>Login/Register</p>
+                            <p className='leading-4 text-secondary-foreground'>
+                                Login/Register
+                            </p>
                         </Link>
                     </SignedOut>
                     <UserButton afterSignOutUrl='/' />
@@ -75,7 +77,9 @@ const SideNavbar: React.FC<SideNavbarProps> = ({ isOpen, onClose }) => {
                         href={'/'}
                     >
                         <div className='flex items-center'>
-                            <h1 className='leading-5 flex ml-4'>Home</h1>
+                            <h1 className='leading-5 flex ml-4 text-primary-foreground'>
+                                Home
+                            </h1>
                         </div>
                     </NavItem>
                     <NavItem
@@ -85,7 +89,9 @@ const SideNavbar: React.FC<SideNavbarProps> = ({ isOpen, onClose }) => {
                         href={'/collections/all'}
                     >
                         <div className='flex items-center'>
-                            <h1 className='leading-5 flex ml-4'>Shop</h1>
+                            <h1 className='leading-5 flex ml-4 text-primary-foreground'>
+                                Shop
+                            </h1>
                         </div>
                     </NavItem>
                     <NavItem
@@ -95,7 +101,9 @@ const SideNavbar: React.FC<SideNavbarProps> = ({ isOpen, onClose }) => {
                         href={'/seller/dashboard'}
                     >
                         <div className='flex items-center'>
-                            <h1 className='leading-5 flex ml-4'>Sellers</h1>
+                            <h1 className='leading-5 flex ml-4 text-primary-foreground'>
+                                Sellers
+                            </h1>
                         </div>
                     </NavItem>
                 </nav>
@@ -103,12 +111,14 @@ const SideNavbar: React.FC<SideNavbarProps> = ({ isOpen, onClose }) => {
                     <div className='flex justify-center'>
                         <div className='flex justify-center'>
                             <SignOutButton />
-                            <p className='leading-5 text-md ml-2'>Sign out</p>
+                            <p className='leading-5 text-md ml-2 text-destructive-foreground'>
+                                Sign out
+                            </p>
                         </div>
                     </div>
                 </SignedIn>
             </div>
-        </div>
+        </>
     );
 };
 
@@ -127,7 +137,11 @@ const NavItem = ({
 }) => {
     return (
         <motion.a
-            className='w-full p-3 text-xl bg-text hover:bg-gray-100 rounded-md transition-colors relative'
+            className={`w-full p-3 text-xl ${
+                selected
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-secondary hover:bg-accent text-secondary-foreground'
+            } rounded-md transition-colors relative`}
             onClick={() => setSelected(id)}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
@@ -137,7 +151,7 @@ const NavItem = ({
             <AnimatePresence>
                 {selected && (
                     <motion.span
-                        className='absolute inset-0 rounded-md bg-gray-300 z-0'
+                        className='absolute inset-0 rounded-md z-0'
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
                         exit={{ scale: 0 }}
