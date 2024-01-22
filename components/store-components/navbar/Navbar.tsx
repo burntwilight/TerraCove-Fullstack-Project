@@ -10,9 +10,7 @@ import StoreNavbarMiddle from './StoreNavbarMiddle';
 import CartButton from './CartButton';
 import HamburgerButton from './mobile-navbar/HamburgerButton';
 import PromotionalSliceSlider from './PromotionalSliceSlider';
-import { useEffect, useState } from 'react';
-
-// TODO: Implement searchbar
+import { useState } from 'react';
 
 const Navbar: React.FC = () => {
     const [searchBarOpen, setSearchBarOpen] = useState(false);
@@ -28,8 +26,27 @@ const Navbar: React.FC = () => {
         setSearchBarOpen(!searchBarOpen);
     };
 
-    const handleSearchButtonClick = () => {
-        console.log(searchInputContent);
+    const handleSearchButtonClick = async () => {
+        if (searchInputContent.length === 0) {
+            return;
+        }
+        try {
+            const response = await fetch('/api/search', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ searchTerm: searchInputContent }),
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+
+            const result = await response.json();
+        } catch (error) {
+            console.error('Error:', error.message);
+        }
     };
 
     const variants = {
