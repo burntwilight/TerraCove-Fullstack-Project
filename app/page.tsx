@@ -18,7 +18,6 @@ export default async function Home() {
 
     return (
         <>
-            <Navbar />
             <main className='min-w-[300px] overflow-x-hidden'>
                 {/* <Hero imageUrl='/images/nature/hero-2.jpg'/> */}
                 <VideoSection video={video} />
@@ -26,7 +25,6 @@ export default async function Home() {
                 <CommitmentSection />
                 <ReviewSection reviews={reviews} />
                 <FeaturesSlice />
-                <Footer />
             </main>
         </>
     );

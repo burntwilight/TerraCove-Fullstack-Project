@@ -7,8 +7,6 @@ import useCart from '@/hooks/use-cart';
 import Summary from '@/components/store-components/cart/Summary';
 import CartItem from '@/components/store-components/cart/CartItem';
 import NextBreadcrumb from '@/components/ui/BreadCrumbs';
-import { adds } from '@/constants/addsData';
-import Navbar from '@/components/store-components/navbar/Navbar';
 
 export const revalidate = 0;
 
@@ -26,9 +24,6 @@ const CartPage = () => {
 
     return (
         <>
-            {/* <Navbar 
-            adds={adds}  
-            /> */}
             <Container>
                 <NextBreadcrumb
                     homeElement={'Home'}

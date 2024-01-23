@@ -13,7 +13,6 @@ const ItemsPage = async (context: any) => {
 
     return (
         <>
-            <Navbar />
             {data ? (
                 <ProductInformationPage data={data} />
             ) : (
@@ -24,7 +23,6 @@ const ItemsPage = async (context: any) => {
                     <p>Please retry your request</p>
                 </div>
             )}
-            <Footer />
         </>
     );
 };

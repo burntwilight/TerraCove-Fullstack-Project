@@ -31,31 +31,33 @@ export function V0MobileNavbar({ isOpen, onClose }: V0MobileNavbarProps) {
             <nav className='space-y-2'>
                 <Link
                     className='flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary hover:text-secondary-foreground focus:bg-primary focus:text-primary-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 dark:hover:bg-gray-800 dark:hover:text-gray-50 dark:focus:bg-gray-800 dark:focus:text-gray-50 dark:disabled:opacity-50'
-                    href='#'
+                    href='/'
                 >
                     <HomeIcon className='h-4 w-4' />
                     Home
                 </Link>
+                {/* <SignedIn>
+                    <Link
+                        className='flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary hover:text-secondary-foreground focus:bg-primary focus:text-primary-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 dark:hover:bg-gray-800 dark:hover:text-gray-50 dark:focus:bg-gray-800 dark:focus:text-gray-50 dark:disabled:opacity-50'
+                        href='/seller'
+                    >
+                        <BarChartIcon className='h-4 w-4' />
+                        Dashboard
+                    </Link>
+                </SignedIn> */}
                 <Link
                     className='flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary hover:text-secondary-foreground focus:bg-primary focus:text-primary-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 dark:hover:bg-gray-800 dark:hover:text-gray-50 dark:focus:bg-gray-800 dark:focus:text-gray-50 dark:disabled:opacity-50'
-                    href='#'
+                    href='/collections/all'
                 >
-                    <BarChartIcon className='h-4 w-4' />
-                    Dashboard
+                    {/* TODO: Put icon here */}
+                    Shop
                 </Link>
                 <Link
                     className='flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary hover:text-secondary-foreground focus:bg-primary focus:text-primary-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 dark:hover:bg-gray-800 dark:hover:text-gray-50 dark:focus:bg-gray-800 dark:focus:text-gray-50 dark:disabled:opacity-50'
-                    href='#'
+                    href='/collections/sale'
                 >
-                    <FileTextIcon className='h-4 w-4' />
-                    Reports
-                </Link>
-                <Link
-                    className='flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary hover:text-secondary-foreground focus:bg-primary focus:text-primary-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 dark:hover:bg-gray-800 dark:hover:text-gray-50 dark:focus:bg-gray-800 dark:focus:text-gray-50 dark:disabled:opacity-50'
-                    href='#'
-                >
-                    <SettingsIcon className='h-4 w-4' />
-                    Settings
+                    {/* TODO: Put icon here */}
+                    Sale
                 </Link>
                 <SignedIn>
                     <Link
