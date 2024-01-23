@@ -20,7 +20,7 @@ const ItemsPage = async (context: any) => {
                     <h1 className='text-3xl font-bold mb-6'>
                         No result for product
                     </h1>
-                    <p>Please retry your request</p>
+                    <p>Please try your request again.</p>
                 </div>
             )}
         </>

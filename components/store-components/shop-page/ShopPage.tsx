@@ -7,7 +7,6 @@ import axios from 'axios';
 import FilterSection from '@/components/store-components/shop-page/FilterSection';
 import SearchResults from './SearchResults';
 import { useDebouncedCallback } from 'use-debounce';
-import ItemModal from '../modals/ItemModal';
 import NextBreadcrumb from '@/components/ui/BreadCrumbs';
 
 interface SearchPageProps {
@@ -124,7 +123,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
     return (
         <div className='flex flex-col h-full w-full'>
             {/* Top FilterSection */}
-            <div className='w-full h-1/4 max-w-400 bg-background z-20 shadow-md'>
+            <div className='w-full h-1/4 max-w-400 bg-background z-10 shadow-md'>
                 <FilterSection
                     onSearchChange={handleSearchChange}
                     onDefaultValueChange={searchParams.get('query')?.toString()}
