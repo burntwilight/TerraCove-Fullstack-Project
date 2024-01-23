@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 
 import SideNavbar from './SideNavbar';
 import Backdrop from './Backdrop';
+import { V0MobileNavbar } from './V0MobileNavbar';
 
 const HamburgerButton = ({ searchBarOpen, setSearchBarOpen }: any) => {
     const [hamburgerIsOpen, setHamburgerIsOpen] = useState(false);
@@ -28,7 +29,7 @@ const HamburgerButton = ({ searchBarOpen, setSearchBarOpen }: any) => {
             <AnimatePresence>
                 {hamburgerIsOpen && (
                     <motion.div
-                        className='z-20 fixed top-0 left-0 h-screen w-[45%] overflow-hidden'
+                        className='z-20 fixed top-0 left-0 h-screen w-fit overflow-hidden'
                         initial={{ x: '-100%' }}
                         animate={{ x: '0%' }}
                         exit={{ x: '-100%' }}
@@ -38,9 +39,13 @@ const HamburgerButton = ({ searchBarOpen, setSearchBarOpen }: any) => {
                             damping: 30,
                         }}
                     >
-                        <SideNavbar
+                        {/* <SideNavbar
                             isOpen={hamburgerIsOpen}
                             onClose={handleClick}
+                        /> */}
+                        <V0MobileNavbar 
+                            isOpen={hamburgerIsOpen}
+                            onClose={handleClick}                        
                         />
                     </motion.div>
                 )}

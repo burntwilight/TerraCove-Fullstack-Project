@@ -44,7 +44,7 @@ const Navbar: React.FC = () => {
             }
 
             const result = await response.json();
-        } catch (error) {
+        } catch (error: any) {
             console.error('Error:', error.message);
         }
     };
@@ -61,7 +61,7 @@ const Navbar: React.FC = () => {
 
     return (
         <div className='relative'>
-            <header className='sticky h-[10vh] w-full top-0 bg-background z-50 border-b min-w-[300px] overflow-x-hidden'>
+            <header className='sticky h-[10vh] w-full top-0 bg-background border-b min-w-[300px] overflow-x-hidden z-30'>
                 <PromotionalSliceSlider />
                 <section
                     id='navigation-section'
@@ -145,7 +145,7 @@ const Navbar: React.FC = () => {
                 {searchBarOpen && (
                     <motion.div
                         id='search-bar-container'
-                        className='px-12 mx-auto text-foreground flex sm:flex-row flex-col items-center justify-center absolute top-[10vh] h-[125%] max-h-[90vh] w-full bg-background z-50 min-w-[300px] border-b shadow-md'
+                        className='px-12 mx-auto text-foreground flex sm:flex-row flex-col items-center justify-center absolute top-[10vh] h-[125%] max-h-[90vh] w-full bg-background z-20 min-w-[300px] border-b shadow-md'
                         initial='initial'
                         animate='animate'
                         exit='exit'

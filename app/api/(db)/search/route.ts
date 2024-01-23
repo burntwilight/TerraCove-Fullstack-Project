@@ -39,7 +39,7 @@ export async function POST(request: Request) {
         const searchResults = await getSearchResults(searchTerm);
 
         return NextResponse.json(searchResults);
-    } catch (error) {
+    } catch (error: any) {
         console.error('Error:', error);
         return new NextResponse(`Internal error: ${error.message}`, {
             status: 500,
