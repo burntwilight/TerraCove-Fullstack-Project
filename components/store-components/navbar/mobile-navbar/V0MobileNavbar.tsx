@@ -51,7 +51,7 @@ export function V0MobileNavbar({ isOpen, onClose }: V0MobileNavbarProps) {
                     href='/collections/all'
                     onClick={handleClose}
                 >
-                    {/* TODO: Put icon here */}
+                    <ShopIcon className='h-4 w-4' />
                     Shop
                 </Link>
                 <Link
@@ -59,7 +59,7 @@ export function V0MobileNavbar({ isOpen, onClose }: V0MobileNavbarProps) {
                     href='/collections/sale'
                     onClick={handleClose}
                 >
-                    {/* TODO: Put icon here */}
+                    <SaleIcon className='h-4 w-4' />
                     Sale
                 </Link>
                 <SignedIn>
@@ -171,22 +171,17 @@ function FileTextIcon(props: any) {
     );
 }
 
-function SettingsIcon(props: any) {
+function SaleIcon(props: any) {
     return (
         <svg
-            {...props}
             xmlns='http://www.w3.org/2000/svg'
-            width='24'
-            height='24'
-            viewBox='0 0 24 24'
-            fill='none'
-            stroke='currentColor'
-            strokeWidth='2'
-            strokeLinecap='round'
-            strokeLinejoin='round'
+            width='16'
+            height='16'
+            fill='currentColor'
+            {...props}
+            viewBox='0 0 16 16'
         >
-            <path d='M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z' />
-            <circle cx='12' cy='12' r='3' />
+            <path d='M13.442 2.558a.625.625 0 0 1 0 .884l-10 10a.625.625 0 1 1-.884-.884l10-10a.625.625 0 0 1 .884 0M4.5 6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m0 1a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5m7 6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m0 1a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5' />
         </svg>
     );
 }
@@ -212,45 +207,17 @@ function LogOutIcon(props: any) {
     );
 }
 
-function CalendarIcon(props: any) {
+function ShopIcon(props: any) {
     return (
         <svg
-            {...props}
             xmlns='http://www.w3.org/2000/svg'
-            width='24'
-            height='24'
-            viewBox='0 0 24 24'
-            fill='none'
-            stroke='currentColor'
-            strokeWidth='2'
-            strokeLinecap='round'
-            strokeLinejoin='round'
-        >
-            <rect width='18' height='18' x='3' y='4' rx='2' ry='2' />
-            <line x1='16' x2='16' y1='2' y2='6' />
-            <line x1='8' x2='8' y1='2' y2='6' />
-            <line x1='3' x2='21' y1='10' y2='10' />
-        </svg>
-    );
-}
-
-function DownloadIcon(props: any) {
-    return (
-        <svg
+            width='16'
+            height='16'
+            fill='currentColor'
             {...props}
-            xmlns='http://www.w3.org/2000/svg'
-            width='24'
-            height='24'
-            viewBox='0 0 24 24'
-            fill='none'
-            stroke='currentColor'
-            strokeWidth='2'
-            strokeLinecap='round'
-            strokeLinejoin='round'
+            viewBox='0 0 16 16'
         >
-            <path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4' />
-            <polyline points='7 10 12 15 17 10' />
-            <line x1='12' x2='12' y1='15' y2='3' />
+            <path d='M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2' />
         </svg>
     );
 }
