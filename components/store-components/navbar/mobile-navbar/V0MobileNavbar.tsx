@@ -20,10 +20,10 @@ interface V0MobileNavbarProps {
 }
 
 export function V0MobileNavbar({ isOpen, onClose }: V0MobileNavbarProps) {
-    const [selected, setSelected] = useState(0);
-
     const handleClose = () => {
-        onClose();
+        setTimeout(() => {
+            onClose();
+        }, 500);
     };
 
     return (
@@ -32,6 +32,7 @@ export function V0MobileNavbar({ isOpen, onClose }: V0MobileNavbarProps) {
                 <Link
                     className='flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary hover:text-secondary-foreground focus:bg-primary focus:text-primary-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 dark:hover:bg-gray-800 dark:hover:text-gray-50 dark:focus:bg-gray-800 dark:focus:text-gray-50 dark:disabled:opacity-50'
                     href='/'
+                    onClick={handleClose}
                 >
                     <HomeIcon className='h-4 w-4' />
                     Home
@@ -48,6 +49,7 @@ export function V0MobileNavbar({ isOpen, onClose }: V0MobileNavbarProps) {
                 <Link
                     className='flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary hover:text-secondary-foreground focus:bg-primary focus:text-primary-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 dark:hover:bg-gray-800 dark:hover:text-gray-50 dark:focus:bg-gray-800 dark:focus:text-gray-50 dark:disabled:opacity-50'
                     href='/collections/all'
+                    onClick={handleClose}
                 >
                     {/* TODO: Put icon here */}
                     Shop
@@ -55,6 +57,7 @@ export function V0MobileNavbar({ isOpen, onClose }: V0MobileNavbarProps) {
                 <Link
                     className='flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary hover:text-secondary-foreground focus:bg-primary focus:text-primary-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 dark:hover:bg-gray-800 dark:hover:text-gray-50 dark:focus:bg-gray-800 dark:focus:text-gray-50 dark:disabled:opacity-50'
                     href='/collections/sale'
+                    onClick={handleClose}
                 >
                     {/* TODO: Put icon here */}
                     Sale

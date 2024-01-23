@@ -23,16 +23,18 @@ const CartPage = () => {
     }
 
     return (
-        <>
-            <Container>
-                <NextBreadcrumb
-                    homeElement={'Home'}
-                    separator={<span>|</span>}
-                    containerClasses='flex px-4 py-5 sm:px-6 lg:px-8'
-                    listClasses='hover:underline mx-2 font-bold'
-                    capitalizeLinks
-                />
-                <div className='px-4 py-16 sm:px-6 lg:px-8'>
+        <Container>
+            <div className='p-6 '>
+                <div className='bread-remove-margin-first'>
+                    <NextBreadcrumb
+                        homeElement={'Home'}
+                        separator={<span className='text-foreground'>|</span>}
+                        containerClasses='flex'
+                        listClasses='hover:underline mx-2 text-foreground'
+                        capitalizeLinks
+                    />
+                </div>
+                <div className='py-16 '>
                     <h1 className='text-3xl font-bold text-foreground'>
                         Shopping Cart
                     </h1>
@@ -52,8 +54,8 @@ const CartPage = () => {
                         <Summary />
                     </div>
                 </div>
-            </Container>
-        </>
+            </div>
+        </Container>
     );
 };
 
