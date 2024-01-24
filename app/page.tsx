@@ -11,14 +11,13 @@ import getReviews from '@/actions/db-actions/getReviews';
 
 export default async function Home() {
     const itemsInformation = await getFirst50Items();
-    const video = '/videos/winter-arial.mp4';
     const reviews = await getReviews();
 
     return (
         <>
             <main className='min-w-[300px] overflow-x-hidden'>
                 {/* <Hero imageUrl='/images/nature/hero-2.jpg'/> */}
-                <VideoSection video={video} />
+                <VideoSection />
                 <Carousel itemsInformation={itemsInformation} />
                 <CommitmentSection />
                 <ReviewSection reviews={reviews} />

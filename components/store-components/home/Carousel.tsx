@@ -47,23 +47,23 @@ const Carousel: React.FC<CarouselProps> = ({ itemsInformation }) => {
             </h2>
             <div className='group w-full z-0 mx-auto overflow-x-hidden relative flex flex-col justify-center'>
                 <button
-                    className='h-32 group-hover:bg-gray-100/30 hover:bg-gray-100/60 transition-all duration-200 z-10 absolute left-0 -translate-y-12 cursor-pointer'
+                    className='h-32 w-12 sm:w-auto group-hover:bg-gray-100/30 hover:bg-gray-100/60 transition-all duration-200 z-10 absolute left-0 -translate-y-12 cursor-pointer'
                     onClick={() => handleSlide(progress - 10)}
                 >
                     <div
                         className='  
-                transition-all 
-                duration-200 
-                p-2 
-                sm:p-3 
-                md:p-4 
-                l:p-5 
-                xl:p-6
-                h-full
-                flex
-                flex-col
-                justify-center
-            '
+                            transition-all 
+                            duration-200 
+                            p-2 
+                            sm:p-3 
+                            md:p-4 
+                            l:p-5 
+                            xl:p-6
+                            h-full
+                            flex
+                            flex-col
+                            justify-center
+                        '
                     >
                         <FaArrowLeft size={16} />
                     </div>
@@ -80,7 +80,7 @@ const Carousel: React.FC<CarouselProps> = ({ itemsInformation }) => {
                     ))}
                 </motion.div>
                 <button
-                    className='h-32 group-hover:bg-gray-100/30 hover:bg-gray-100/60 transition-all duration-200 absolute z-10 right-0 -translate-y-12 cursor-pointer'
+                    className='h-32 w-12 sm:w-auto group-hover:bg-gray-100/30 hover:bg-gray-100/60 transition-all duration-200 absolute z-10 right-0 -translate-y-12 cursor-pointer'
                     onClick={() => handleSlide(progress + 10)}
                 >
                     <div

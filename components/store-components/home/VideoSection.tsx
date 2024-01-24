@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 
 interface VideoSectionProps {
-    video: string;
+    video?: string | null;
 }
 
 const VideoSection: React.FC<VideoSectionProps> = ({ video }) => {
@@ -34,7 +34,6 @@ const VideoSection: React.FC<VideoSectionProps> = ({ video }) => {
 
         const observer = new IntersectionObserver(handleIntersection, options);
 
-        const videoSection = document.getElementById('video-section');
         if (videoRef.current) {
             observer.observe(videoRef.current);
         }
@@ -44,27 +43,20 @@ const VideoSection: React.FC<VideoSectionProps> = ({ video }) => {
         };
     }, []);
 
-    // const handleVideoClick = (e: any) => {
-    //     console.log(videoRef.current?.paused)
-    // if (videoRef.current.paused) {
-    //     videoRef.current.play();
-    // } else {
-    //     videoRef.current.pause();
-    // }
-    // };
-
     return (
         <section
             id='video-section'
             className='relative w-full h-auto max-h-[75vh] overflow-hidden mb-12'
         >
-            <div onClick={() => {}} className='block h-full w-full'>
+            <div className='block h-full w-full'>
                 <video
                     ref={videoRef}
                     className='w-full h-full object-cover inset-0 z-10 pointer-events-none select-none brightness-75'
-                    src={video}
+                    src={'/videos/winter-arial.mp4'}
                     muted
                     loop
+                    playsInline
+                    preload='auto'
                 />
             </div>
 

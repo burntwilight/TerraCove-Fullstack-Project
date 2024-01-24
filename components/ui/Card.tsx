@@ -76,13 +76,18 @@ const Card: React.FC<CardProps> = ({ imageUrl, itemName, price, id }) => {
                                 h-full 
                                 inset-0 
                                 z-0 
+                                aspect-square 
                                 transition-transform 
                                 duration-200
-                                rounded-md
+                                rounded-md 
+                                object-cover
                             '
                         />
                     </motion.div>
-                    <p id='item_name' className='pt-2'>
+                    <p
+                        id='item_name'
+                        className='pt-2 whitespace-nowrap overflow-hidden '
+                    >
                         {itemName}
                     </p>
                     <p id='price'>{price}</p>
