@@ -17,11 +17,14 @@ const ReviewItem: React.FC<ReviewItemsProps> = ({
     imgUrl,
     review,
 }) => {
+    const splitName = customerName.split(' ');
     return (
         <div className='flex flex-col items-center px-8'>
             <Avatar className='h-24 w-24 sm:h-32 sm:w-32'>
                 <AvatarImage src={imgUrl} alt='Image' />
-                <AvatarFallback className='bg-white'>RI</AvatarFallback>
+                <AvatarFallback className='bg-white'>
+                    {splitName[0][0] + splitName[splitName.length - 1][0]}
+                </AvatarFallback>
             </Avatar>
             <h2
                 className='text-xl text-center pt-2'
