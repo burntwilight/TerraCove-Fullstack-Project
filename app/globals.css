@@ -161,8 +161,8 @@ body,
     mask: linear-gradient(
         90deg,
         transparent 10%,
-        black 60%,
-        black 60%,
+        black 25%,
+        black 75%,
         transparent 90%
     );
 }
