@@ -188,14 +188,12 @@ const Navbar: React.FC = () => {
                                 </button>
                             </div>
                         </div>
-                        <motion.button
+                        <button
                             className='z-50 inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 w-full sm:w-auto'
                             onClick={handleSearchButtonClick}
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 1.0 }}
                         >
                             Search
-                        </motion.button>
+                        </button>
 
                         <button
                             className='sm:pl-4 mb-2 sm:mb-0 pt-1 hover:text-muted-foreground transition-colors'
