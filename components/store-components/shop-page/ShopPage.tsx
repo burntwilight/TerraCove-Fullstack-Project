@@ -1,12 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
-import axios from 'axios';
 
 import FilterSection from '@/components/store-components/shop-page/FilterSection';
 import SearchResults from './SearchResults';
-import { useDebouncedCallback } from 'use-debounce';
 import NextBreadcrumb from '@/components/ui/BreadCrumbs';
 
 interface SearchPageProps {
@@ -14,134 +12,85 @@ interface SearchPageProps {
 }
 
 const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
+    const router = useRouter();
     const searchParams = useSearchParams();
     const pathname = usePathname();
-    const { replace } = useRouter();
 
-    // State to store search and filter values
-    const [searchQuery, setSearchQuery] = useState('');
-    const [filterValue, setFilterValue] = useState(initialFilter);
-    // const [priceFilterRange, setPriceFilterRange] = useState()
-    const [itemsInfo, setItemsInfo] = useState(null);
-    // Function to handle search input change and update search url params
-    const [searchResultCount, setSearchResultCount] = useState(0);
+    const [searchQuery, setSearchQuery] = useState<string>(
+        searchParams.get('query') || ''
+    );
+    const [filterValue, setFilterValue] = useState<string>(initialFilter);
+    const [itemsInfo, setItemsInfo] = useState<any>(null);
+    const [searchResultCount, setSearchResultCount] = useState<number>(0);
 
-    const handleSearchChange = useDebouncedCallback((e: any) => {
-        const userInput = e.target.value.toLowerCase();
-        setSearchQuery(userInput);
-        const params = new URLSearchParams(searchParams);
-        if (userInput) {
-            params.set('query', userInput);
-        } else {
-            params.delete('query');
-        }
-        replace(`${pathname}?${params.toString()}`);
-    }, 500);
-
-    // Fetch data on searchChange
-
-    useEffect(() => {
-        const fetchData = async () => {
+    const fetchData = useCallback(
+        async (url: string, callback: (data: any) => void) => {
             try {
-                const response = await fetch(
-                    `/api/search?query=${searchQuery}`
-                );
+                const response = await fetch(url);
                 if (response.ok) {
                     const data = await response.json();
-                    setItemsInfo(data);
+                    callback(data);
                 } else {
-                    console.error(
-                        'Error fetching data based on search query:',
-                        response.statusText
-                    );
+                    console.error('Error fetching data:', response.statusText);
                 }
             } catch (error) {
-                console.error(
-                    'Error fetching data based on search query:',
-                    error
-                );
+                console.error('Error fetching data:', error);
             }
-        };
-        fetchData();
-    }, [searchQuery]);
+        },
+        []
+    );
 
-    // Function to handle filter select change
-    const handleFilterChange = (e: string) => {
+    const handleFilterChange = useCallback((e: string) => {
         const newFilterValue = e.toLowerCase();
-        setFilterValue(e.toLowerCase());
+        setFilterValue(newFilterValue);
         const params = new URLSearchParams(searchParams);
-
         params.set('filter', newFilterValue);
-
-        replace(`${pathname}?${params.toString()}`);
-    };
-
-    // Fetch filter data on filterChange
+        router.replace(`${pathname}?${params.toString()}`);
+    }, []);
 
     useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const response = await fetch(`/api/filter?${filterValue}`);
-                if (response.ok) {
-                    const data = await response.json();
-                    setItemsInfo(data);
-                    setSearchResultCount(data.length);
-                } else {
-                    console.log(
-                        console.error(
-                            'Error fetching data based on filter:',
-                            response.statusText
-                        )
-                    );
-                }
-            } catch (error) {
-                console.error('Error fetching data based on filter:', error);
-            }
-        };
-        fetchData();
+        fetchData(`/api/filter?${filterValue}`, (data) => {
+            setItemsInfo(data);
+            setSearchResultCount(data.length);
+        });
     }, [filterValue]);
 
-    // const handlePriceFilterChange =(e: number) => {
-    //     console.log(e)
-    //     setPriceFilterRange(e)
-    // }
+    useEffect(() => {
+        if (searchParams.get('query')) {
+            setSearchQuery(searchParams.get('query') || '');
+        }
+    }, [searchParams]);
 
-    // Fetch data by search of name
-    // useEffect(() => {
-    //     const fetchData = async () => {
-    //         try {
-    //             const response = await axios.get(`/api/search?query=${searchQuery}`)
-    //             console.log(response)
-    //             setItemsInfo(response.data)
-    //         } catch (error) {
-    //             console.error('Error fetching data:', error);
-    //         }
-    //     }
-    //     fetchData()
-    // }, [handleSearchChange]);
+    useEffect(() => {
+        if (searchQuery.length > 0) {
+            fetchData(`/api/search?query=${searchQuery}`, (data) => {
+                setItemsInfo(data);
+                setSearchResultCount(data.length);
+            });
+        }
+    }, [searchQuery]);
 
     return (
         <div className='flex flex-col h-full w-full'>
             {/* Top FilterSection */}
             <div className='w-full h-1/4 max-w-400 bg-background z-10 shadow-md'>
-                <FilterSection
-                    onSearchChange={handleSearchChange}
-                    onDefaultValueChange={searchParams.get('query')?.toString()}
-                    onFilterChange={handleFilterChange}
-                    // onPriceFilterChange={handlePriceFilterChange}
-                />
+                <FilterSection onFilterChange={handleFilterChange} />
             </div>
 
             {/* Bottom filter/search results */}
             <div className='flex-1 p-6 bg-background rounded-md z-10'>
                 <div className='mb-6 bread-remove-margin-first'>
-                    <NextBreadcrumb
-                        homeElement={'Home'}
-                        separator={<span className='text-foreground'>|</span>}
-                        containerClasses='flex'
-                        listClasses='hover:underline mx-2 text-foreground'
-                        capitalizeLinks
-                    />
+                    <>
+                        <NextBreadcrumb
+                            homeElement={'Home'}
+                            separator={
+                                <span className='text-foreground'>|</span>
+                            }
+                            containerClasses='flex'
+                            listClasses='hover:underline mx-2 text-foreground'
+                            capitalizeLinks
+                        />
+                    </>
                     <h2 className='text-2xl font-semibold mb-2 uppercase pt-2'>
                         {`Showing ${searchResultCount} out of ${searchResultCount} results`}
                     </h2>
@@ -151,11 +100,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
                     <p className='capitalize'>Filter: {filterValue}</p>
                 </div>
                 <div className='text-gray-600 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4'>
-                    {itemsInfo ? (
-                        <SearchResults itemsInfo={itemsInfo} />
-                    ) : (
-                        <div>Loading...</div>
-                    )}
+                    <SearchResults itemsInfo={itemsInfo} />
                 </div>
             </div>
         </div>

@@ -11,8 +11,10 @@ import CartButton from './CartButton';
 import HamburgerButton from './mobile-navbar/HamburgerButton';
 import PromotionalSliceSlider from './PromotionalSliceSlider';
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 const Navbar: React.FC = () => {
+    const router = useRouter();
     const [searchBarOpen, setSearchBarOpen] = useState(false);
     const [searchInputContent, setSearchInputContent] = useState('');
 
@@ -31,19 +33,9 @@ const Navbar: React.FC = () => {
             return;
         }
         try {
-            const response = await fetch('/api/search', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ searchTerm: searchInputContent }),
-            });
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! Status: ${response.status}`);
-            }
-
-            const result = await response.json();
+            setSearchInputContent('');
+            setSearchBarOpen(false);
+            router.push(`/collections/all/?query=${searchInputContent}`);
         } catch (error: any) {
             console.error('Error:', error.message);
         }
