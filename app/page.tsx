@@ -1,12 +1,10 @@
 import Hero from '@/components/store-components/home/Hero';
 import Carousel from '@/components/store-components/home/Carousel';
-import Footer from '@/components/store-components/Footer';
 
 import getFirst50Items from '@/actions/db-actions/getFirst50Items';
 import VideoSection from '@/components/store-components/home/VideoSection';
 import ReviewSection from '@/components/store-components/home/reviews-section/ReviewSection';
 import FeaturesSlice from '@/components/store-components/home/FeaturesSlice';
-import Navbar from '@/components/store-components/navbar/Navbar';
 
 import CommitmentSection from '@/components/store-components/home/CommitmentSection';
 import getReviews from '@/actions/db-actions/getReviews';
