@@ -46,14 +46,14 @@ const Card: React.FC<CardProps> = ({ imageUrl, itemName, price, id }) => {
                         src={imageUrl}
                         alt={itemName}
                         className='
-                                w-full 
-                                h-full 
-                                inset-0 
-                                z-0 
-                                transition-transform 
-                                duration-200
-                                rounded-md
-                            '
+                            w-full 
+                            h-full 
+                            inset-0 
+                            z-0 
+                            transition-transform 
+                            duration-200
+                            rounded-md
+                        '
                     />
                 </motion.div>
                 <div className='flex flex-col justify-center items-center text-foreground'>

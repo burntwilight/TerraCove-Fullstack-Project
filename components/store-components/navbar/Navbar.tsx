@@ -1,6 +1,6 @@
 'use client';
 
-import { BsFillPersonFill } from 'react-icons/bs';
+import { BsPerson } from 'react-icons/bs';
 import { MdOutlineSpaceDashboard } from 'react-icons/md';
 import { SignedIn, SignedOut, UserButton } from '@clerk/nextjs';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -108,13 +108,13 @@ const Navbar: React.FC = () => {
                             <SignedOut>
                                 <li className='hidden lg:flex justify-center items-center'>
                                     <Link
-                                        className='flex justify-center items-center'
+                                        className='flex justify-center items-center text-foreground'
                                         href='/sign-in'
                                     >
-                                        <BsFillPersonFill size={24} />
-                                        <p className='hidden xl:block leading-4 ml-2'>
+                                        <BsPerson size={24} />
+                                        {/* <p className='hidden xl:block leading-4 ml-2'>
                                             Login/Register
-                                        </p>
+                                        </p> */}
                                     </Link>
                                 </li>
                             </SignedOut>

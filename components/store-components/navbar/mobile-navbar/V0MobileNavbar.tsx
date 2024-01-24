@@ -6,7 +6,7 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { SignedIn, SignedOut } from '@clerk/nextjs';
+import { SignedIn, SignedOut, UserButton, useClerk } from '@clerk/nextjs';
 
 import {
     AvatarImage,
@@ -20,6 +20,7 @@ interface V0MobileNavbarProps {
 }
 
 export function V0MobileNavbar({ isOpen, onClose }: V0MobileNavbarProps) {
+    const { user } = useClerk();
     const handleClose = () => {
         setTimeout(() => {
             onClose();
@@ -62,26 +63,32 @@ export function V0MobileNavbar({ isOpen, onClose }: V0MobileNavbarProps) {
                     <SaleIcon className='h-4 w-4' />
                     Sale
                 </Link>
-                <SignedIn>
+                {/* <SignedIn>
                     <Link
                         className='flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary hover:text-secondary-foreground focus:bg-primary focus:text-primary-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 dark:hover:bg-gray-800 dark:hover:text-gray-50 dark:focus:bg-gray-800 dark:focus:text-gray-50 dark:disabled:opacity-50'
-                        href='#'
+                        onClick={() => {signOut}}
+                        href={'/'}
                     >
                         <LogOutIcon className='h-4 w-4' />
                         Logout
                     </Link>
-                </SignedIn>
+                </SignedIn> */}
             </nav>
             <SignedIn>
                 <div className='flex items-center gap-2'>
-                    <Avatar>
+                    {/* <Avatar>
                         <AvatarImage
                             alt='@shadcn'
                             src='/placeholder-avatar.jpg'
                         />
                         <AvatarFallback>JP</AvatarFallback>
-                    </Avatar>
-                    <div className='text-sm font-medium'>John Doe</div>
+                    </Avatar> */}
+                    <UserButton afterSignOutUrl='/' />
+                    {user && (
+                        <div className='text-sm font-medium'>
+                            {user.username}
+                        </div>
+                    )}
                 </div>
             </SignedIn>
         </aside>
