@@ -8,6 +8,7 @@ import FeaturesSlice from '@/components/store-components/home/FeaturesSlice';
 
 import CommitmentSection from '@/components/store-components/home/CommitmentSection';
 import getReviews from '@/actions/db-actions/getReviews';
+import { InfiniteMovingCards } from '@/components/store-components/home/reviews-section/InfiniteMovingCards';
 
 export default async function Home() {
     const itemsInformation = await getFirst50Items();
@@ -22,6 +23,7 @@ export default async function Home() {
                 <CommitmentSection />
                 <ReviewSection reviews={reviews} />
                 <FeaturesSlice />
+                {/* <InfiniteMovingCards items={[{ quote: 'string', name: 'string', title: 'string', }]} /> */}
             </main>
         </>
     );
