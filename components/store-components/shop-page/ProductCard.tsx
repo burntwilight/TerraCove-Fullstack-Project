@@ -41,8 +41,8 @@ const Card: React.FC<CardProps> = ({ imageUrl, itemName, price, id }) => {
             >
                 <motion.div whileHover={{ filter: 'brightness(70%)' }}>
                     <Image
-                        width={450}
-                        height={450}
+                        width={400}
+                        height={600}
                         src={imageUrl}
                         alt={itemName}
                         className='
