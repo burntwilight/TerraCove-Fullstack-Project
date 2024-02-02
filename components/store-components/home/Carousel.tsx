@@ -8,6 +8,7 @@ import { useState, useRef } from 'react';
 import Card from '@/components/ui/Card';
 import { Progress } from '../../shadcn-ui/progress';
 import { Items } from '@prisma/client';
+import LOCALMODELIMAGES from '@/constants/localModelImages'
 
 interface CarouselProps {
     itemsInformation: Items[];
@@ -20,7 +21,7 @@ const Carousel: React.FC<CarouselProps> = ({ itemsInformation }) => {
     const [progress, setProgress] = useState(0);
     const controls = useAnimation();
     const handleSlide = (newProgress: number) => {
-        const clampedProgress = Math.max(0, Math.min(newProgress, 100));
+        const clampedProgress = Math.max(0, Math.min(newProgress, 90));
         setProgress(clampedProgress);
         controls.start({
             x: `-${clampedProgress}%`,
@@ -69,11 +70,11 @@ const Carousel: React.FC<CarouselProps> = ({ itemsInformation }) => {
                     </div>
                 </button>
                 <motion.div className='w-fit flex' animate={controls}>
-                    {itemsInformation.map((item) => (
+                    {itemsInformation.map((item, idx) => (
                         <Card
                             key={item.id}
                             id={item.id}
-                            imageUrl={item.imageUrl}
+                            imageUrl={LOCALMODELIMAGES[idx]}
                             itemName={item.name}
                             price={item.price}
                         />

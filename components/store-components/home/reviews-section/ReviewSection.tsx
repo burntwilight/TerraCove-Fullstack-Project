@@ -3,6 +3,7 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import ReviewItem from './ReviewItem';
+import LOCALAVATARIMAGES from '@/constants/localAvatarImages';
 
 interface ReviewSectionProps {
     reviews: any;
@@ -42,7 +43,7 @@ const ReviewSection: React.FC<ReviewSectionProps> = ({ reviews }) => {
                                     <ReviewItem
                                         customerName={review.customerName}
                                         review={review.review}
-                                        imgUrl={review.avatarImageUrl}
+                                        imgUrl={LOCALAVATARIMAGES[index]}
                                         isInView={isInView}
                                     />
                                 </li>

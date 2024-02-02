@@ -52,6 +52,7 @@ model ItemsCategories {
 
   @@index([itemId])
   @@index([categoryId])
+  @@unique([itemId, categoryId])
 }
 
 model Orders {

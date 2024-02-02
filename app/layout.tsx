@@ -30,7 +30,6 @@ export default function RootLayout({
         <body className={font.className}>
           <Navbar />
           <ToastProvider />
-          {/* <ModalProvider /> */}
           {children}
           <Footer />
         </body>
