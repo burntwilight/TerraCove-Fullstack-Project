@@ -21,14 +21,14 @@ export async function POST(request: Request) {
             return new NextResponse('Items are required', { status: 400 })
         }
 
-        const sellerItems = await prisma.sellers.create({
-            data: {
-                // userId,
-                // items
-            }
-        })
-
-        return NextResponse.json(sellerItems)
+        // const sellerItems = await prisma.sellers.create({
+        //     data: {
+        //         // userId,
+        //         // items
+        //     }
+        // })
+        return
+        // return NextResponse.json(sellerItems)
     } catch (error: any) {
         console.log('', error)
         return new NextResponse(`Internal error: ${error.message}`, { status: 500 })
