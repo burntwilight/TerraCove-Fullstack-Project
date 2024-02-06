@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { toast } from 'react-hot-toast';
 import { X } from 'lucide-react';
 
 import IconButton from '@/components/shadcn-ui/icon-button';
@@ -16,7 +15,7 @@ const CartItem: React.FC<CartItemProps> = ({ data }) => {
     const cart = useCart();
 
     const onRemove = () => {
-        cart.removeItem(data.id);
+        cart.removeItem(data.id.toString());
     };
 
     return (
