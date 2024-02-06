@@ -26,7 +26,7 @@ const ProductInformationPage: React.FC<ProductInformationPageProps> = ({
             toast.error('Failed to add to cart.');
         }
     };
-
+    // TODO: ADD SIZES
     return (
         <main className='w-full min-h-screen bg-background min-w-[300px] overflow-x-hidden'>
             <div className='md:w-5/6 mx-auto flex flex-col md:flex-row p-6 lg:p-12'>
@@ -50,7 +50,7 @@ const ProductInformationPage: React.FC<ProductInformationPageProps> = ({
                         <p className='text-base md:text-lg lg:text-xl'>
                             {data.description}
                         </p>
-                        {data.sizes && (
+                        {/* {data.sizes && (
                             <div>
                                 <p className='font-semibold mb-2'>
                                     In US sizes
@@ -66,7 +66,7 @@ const ProductInformationPage: React.FC<ProductInformationPageProps> = ({
                                     ))}
                                 </ul>
                             </div>
-                        )}
+                        )} */}
                     </div>
                     <Button
                         onClick={handleAddToCart}
