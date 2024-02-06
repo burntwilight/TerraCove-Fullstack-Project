@@ -71,8 +71,8 @@ export async function POST(request: Request) {
         },
 
         // TODO: WILL NEED TO CHANGE THESE URLS
-        success_url: 'http://localhost:3000/cart?success=1',
-        cancel_url: 'http://localhost:3000/cart?canceled=1',
+        success_url: `${process.env.NEXT_PUBLIC_APP_URL}/cart?success=1`,
+        cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}/cart?canceled=1`,
         // metadata: {
         //     orderId: order.id,
         // }

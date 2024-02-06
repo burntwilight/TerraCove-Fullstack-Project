@@ -31,7 +31,7 @@ const getFilteredItems = async (filterName: string) => {
     } catch (error: any) {
         console.error(error);
         throw new Error(
-            `Error retrieving items from the database: ${error.message}`
+            `Error retrieving filter items from the database: ${error.message}`
         );
     } finally {
         await prisma.$disconnect();
