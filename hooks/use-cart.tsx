@@ -30,7 +30,8 @@ const useCart = create(
             },
             removeItem: (id: string) => {
                 set({
-                    items: [...get().items.filter((item) => item.id)],
+                    // @ts-ignore
+                    items: [...get().items.filter((item) => item.id !== id)],
                 });
                 toast.success('Item removed from cart.');
             },
