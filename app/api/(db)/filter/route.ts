@@ -1,16 +1,16 @@
-import { NextResponse } from "next/server";
-import getFilteredItems from "@/actions/db-actions/getFilteredItems";
-import getFirst50Items from "@/actions/db-actions/getFirst50Items";
+import { NextResponse } from 'next/server';
+import getFilteredItems from '@/actions/db-actions/getFilteredItems';
+import getFirst50Items from '@/actions/db-actions/getFirst50Items';
 
 export async function GET(request: Request) {
     try {
         const filterParams = new URL(request.url).searchParams;
 
-        const filterTerm = filterParams.keys().next().value || "";
+        const filterTerm = filterParams.keys().next().value || 'all';
 
         let filterResults;
 
-        if (filterTerm === "all") {
+        if (filterTerm === 'all') {
             filterResults = await getFirst50Items();
         } else {
             filterResults = await getFilteredItems(filterTerm);
@@ -22,7 +22,7 @@ export async function GET(request: Request) {
 
         return NextResponse.json(filterResults);
     } catch (error: any) {
-        console.error("Error:", error);
+        console.error('Error:', error);
         return new NextResponse(`Internal error: ${error.message}`, {
             status: 500,
         });
