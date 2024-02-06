@@ -9,7 +9,7 @@ export async function GET(request: Request) {
         // ERROR SEEMS TO BE OCCURING HERE. FILTERPARAMS.KEYS.NEXT.VALUE ISN'T BEING SET SO IT DEFAFULTS TO ALL
         const filterTerm = filterParams.keys().next().value || 'all';
 
-        console.log('Filter term: ', filterTerm);
+        console.log('Filter term: ', filterParams.keys().next().value);
 
         let filterResults;
 
