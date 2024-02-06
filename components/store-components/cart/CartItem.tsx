@@ -15,7 +15,8 @@ const CartItem: React.FC<CartItemProps> = ({ data }) => {
     const cart = useCart();
 
     const onRemove = () => {
-        cart.removeItem(data.id.toString());
+        // @ts-ignore
+        cart.removeItem(data.id);
     };
 
     return (
