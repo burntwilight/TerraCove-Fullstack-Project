@@ -6,7 +6,10 @@ export async function GET(request: Request) {
     try {
         const filterParams = new URL(request.url).searchParams;
 
+        // ERROR SEEMS TO BE OCCURING HERE. FILTERPARAMS.KEYS.NEXT.VALUE ISN'T BEING SET SO IT DEFAFULTS TO ALL
         const filterTerm = filterParams.keys().next().value || 'all';
+
+        console.log('Filter term: ', filterTerm);
 
         let filterResults;
 
@@ -29,6 +32,6 @@ export async function GET(request: Request) {
     }
 }
 
-export async function POST(request: Request) {
-    return NextResponse.json({});
-}
+// export async function POST(request: Request) {
+//     return NextResponse.json({});
+// }
