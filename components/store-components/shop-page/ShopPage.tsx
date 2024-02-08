@@ -7,53 +7,16 @@ import FilterSection from '@/components/store-components/shop-page/FilterSection
 import SearchResults from './SearchResults';
 import NextBreadcrumb from '@/components/ui/BreadCrumbs';
 
-interface SearchPageProps {
-    initialFilter: string;
-}
-
-const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
-    const router = useRouter();
+const ShopPage = ({ filterValueInUrl }: any) => {
     const searchParams = useSearchParams();
-    const pathname = usePathname();
 
     const [searchQuery, setSearchQuery] = useState<string>(
         searchParams.get('query') || ''
     );
-    const [filterValue, setFilterValue] = useState<string>(initialFilter);
+
+    const [filterValue, setFilterValue] = useState<string>(filterValueInUrl);
     const [itemsInfo, setItemsInfo] = useState<any>(null);
     const [searchResultCount, setSearchResultCount] = useState<number>(0);
-
-    const fetchData = useCallback(
-        async (url: string, callback: (data: any) => void) => {
-            try {
-                const response = await fetch(url);
-                if (response.ok) {
-                    const data = await response.json();
-                    callback(data);
-                } else {
-                    console.error('Error fetching data:', response.statusText);
-                }
-            } catch (error) {
-                console.error('Error fetching data:', error);
-            }
-        },
-        []
-    );
-
-    const handleFilterChange = useCallback((e: string) => {
-        const newFilterValue = e.toLowerCase();
-        setFilterValue(newFilterValue);
-        const params = new URLSearchParams(searchParams);
-        params.set('filter', newFilterValue);
-        router.replace(`${pathname}?${params.toString()}`);
-    }, []);
-
-    useEffect(() => {
-        fetchData(`/api/filter?${filterValue}`, (data) => {
-            setItemsInfo(data);
-            setSearchResultCount(data.length);
-        });
-    }, [filterValue]);
 
     useEffect(() => {
         if (searchParams.get('query')) {
@@ -62,19 +25,57 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
     }, [searchParams]);
 
     useEffect(() => {
-        if (searchQuery.length > 0) {
-            fetchData(`/api/search?query=${searchQuery}`, (data) => {
+        const fetchData = async () => {
+            try {
+                if (searchQuery.length > 0) {
+                    const response = await fetch(
+                        `/api/search?query=${searchQuery}`
+                    );
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    const data = await response.json();
+                    setItemsInfo(data);
+                    setSearchResultCount(data.length);
+                }
+            } catch (error) {
+                console.error('Error fetching data:', error);
+            }
+        };
+
+        fetchData();
+    }, [searchQuery]);
+
+    useEffect(() => {
+        setFilterValue(filterValueInUrl);
+        const fetchData = async () => {
+            try {
+                const response = await fetch(`/api/filter`, {
+                    method: 'POST',
+                    headers: {
+                        'Contet-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ filterValue: filterValue }),
+                });
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                const data = await response.json();
                 setItemsInfo(data);
                 setSearchResultCount(data.length);
-            });
-        }
-    }, [searchQuery]);
+            } catch (error) {
+                console.error('Error fetching data:', error);
+            }
+        };
+
+        fetchData();
+    }, [filterValueInUrl]);
 
     return (
         <div className='flex flex-col h-full w-full'>
             {/* Top FilterSection */}
             <div className='w-full h-1/4 max-w-400 bg-background z-10 shadow-md'>
-                <FilterSection onFilterChange={handleFilterChange} />
+                <FilterSection />
             </div>
 
             {/* Bottom filter/search results */}
@@ -107,4 +108,4 @@ const SearchPage: React.FC<SearchPageProps> = ({ initialFilter }) => {
     );
 };
 
-export default SearchPage;
+export default ShopPage;

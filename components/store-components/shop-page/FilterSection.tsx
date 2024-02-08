@@ -1,33 +1,34 @@
 'use client';
 
 import { Button } from '@/components/shadcn-ui/button';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-interface FilterSectionProps {
-    onFilterChange: (category: string) => void;
-}
+interface FilterSectionProps {}
 
-const FilterSection: React.FC<FilterSectionProps> = ({ onFilterChange }) => {
-    const [categories, setCategories] = useState<string[]>([]);
+const FilterSection: React.FC<FilterSectionProps> = () => {
+    const router = useRouter();
+    const dummyCategories = [
+        'All',
+        'Men',
+        'Women',
+        'Accessories',
+        'Shoes',
+        'Summer',
+        'Winter',
+        'Casual',
+        'Formal',
+        'Sportswear',
+    ];
 
-    useEffect(() => {
-        // Replace this with your actual data fetching logic from the database
-        // Example: fetch('your API endpoint').then(response => response.json()).then(data => setCategories(data.categories));
-        // For now, using a static array as a placeholder
-        const dummyCategories = [
-            'All',
-            'Men',
-            'Women',
-            'Accessories',
-            'Shoes',
-            'Summer',
-            'Winter',
-            'Casual',
-            'Formal',
-            'Sportswear',
-        ];
-        setCategories(dummyCategories);
-    }, []);
+    const handleFilterClick = (e: any) => {
+        router.push(
+            `${
+                process.env.NEXT_PUBLIC_APP_URL
+            }/collections/${e.target.innerText.toLowerCase()}`
+        );
+    };
 
     return (
         <div className='flex flex-col h-full p-2 sm:p-4 bg-background'>
@@ -36,11 +37,13 @@ const FilterSection: React.FC<FilterSectionProps> = ({ onFilterChange }) => {
                     Filter by Category
                 </label>
                 <div className='space-y-2 text-sm sm:text-md'>
-                    {categories.map((category, index) => (
+                    {dummyCategories.map((category, index) => (
                         <Button
                             key={index}
-                            onClick={() => onFilterChange(category)}
-                            className='me-2 items-center border rounded-md hover:shadow-inner whitespace-normal'
+                            onClick={handleFilterClick}
+                            className='
+                                me-2 items-center border rounded-md hover:shadow-inner whitespace-normal
+                            '
                             variant={'ghost'}
                         >
                             {category}

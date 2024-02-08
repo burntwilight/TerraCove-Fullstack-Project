@@ -2,19 +2,11 @@ import { NextResponse, type NextRequest } from 'next/server';
 import getFilteredItems from '@/actions/db-actions/getFilteredItems';
 import getFirst50Items from '@/actions/db-actions/getFirst50Items';
 
-export async function GET(request: NextRequest) {
+export async function POST(request: NextRequest, response: NextResponse) {
     try {
-        const filterParams = request.nextUrl.searchParams;
-        console.log('filterParams ', filterParams)
-        const filterTermIterator = filterParams.keys();
-        console.log('filterTermIterator ',filterParams)
-        // ERROR SEEMS TO BE OCCURING HERE. FILTERPARAMS.KEYS.NEXT.VALUE ISN'T BEING SET SO IT DEFAFULTS TO ALL
-        const filterTerm = filterTermIterator.next().value || 'all';
-        console.log('filterTerm ',filterTerm)
-        
-        // This is returning undefined in production
-        // console.log('Filter term: ', filterParams.keys().next().value);
+        const body = await request.json();
 
+        const filterTerm = body.filterValue;
 
         let filterResults;
         if (filterTerm === 'all') {
