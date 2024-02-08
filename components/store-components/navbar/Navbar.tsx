@@ -108,7 +108,7 @@ const Navbar: React.FC = () => {
                             <SignedOut>
                                 <li className='hidden lg:flex justify-center items-center'>
                                     <Link
-                                        className='flex justify-center items-center text-foreground'
+                                        className='flex justify-center items-center text-foreground transition-all hover:text-muted-foreground'
                                         href='/sign-in'
                                     >
                                         <BsPerson size={24} />
@@ -125,7 +125,7 @@ const Navbar: React.FC = () => {
                                     </Link>
                                 </li>
                             </SignedIn>
-                            <li className='hidden lg:flex'>
+                            <li className='hidden lg:flex '>
                                 <UserButton afterSignOutUrl='/' />
                             </li>
                         </ul>
