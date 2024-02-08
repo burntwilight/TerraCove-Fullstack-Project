@@ -72,7 +72,12 @@ const VideoSection: React.FC<VideoSectionProps> = ({ video }) => {
                     size={'lg'}
                     variant={'default'}
                 >
-                    <Link href={'/collections/winter'}>shop now</Link>
+                    <Link
+                        className='w-full h-full flex justify-center items-center'
+                        href={'/collections/winter'}
+                    >
+                        shop now
+                    </Link>
                 </Button>
             </div>
         </section>
