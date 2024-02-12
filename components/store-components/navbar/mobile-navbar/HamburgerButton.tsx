@@ -24,7 +24,9 @@ const HamburgerButton = ({ searchBarOpen, setSearchBarOpen }: any) => {
                 {hamburgerIsOpen && <Backdrop onClick={handleClick} />}
             </AnimatePresence>
             <button onClick={handleClick}>
-                <RxHamburgerMenu size={20} />
+                <div className='w-fit h-fit transition-all hover:text-muted-foreground'>
+                    <RxHamburgerMenu size={20} />
+                </div>
             </button>
             <AnimatePresence>
                 {hamburgerIsOpen && (
