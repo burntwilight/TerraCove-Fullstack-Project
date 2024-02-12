@@ -31,7 +31,7 @@ const FilterSection: React.FC<FilterSectionProps> = () => {
     };
 
     return (
-        <div className='flex flex-col h-full p-2 sm:p-4 bg-background'>
+        <div className='flex flex-col h-full p-6 bg-background'>
             <div className='flex-1 overflow-y-auto'>
                 <label className='block text-sm sm:text-md pb-2 font-medium'>
                     Filter by Category

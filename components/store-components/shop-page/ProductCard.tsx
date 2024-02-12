@@ -39,7 +39,10 @@ const Card: React.FC<CardProps> = ({ imageUrl, itemName, price, id }) => {
                 href={`/collections/item/${id}`}
                 className='flex flex-col items-center justify-end h-full'
             >
-                <motion.div whileHover={{ filter: 'brightness(70%)' }}>
+                <motion.div
+                    className='h-full w-full'
+                    whileHover={{ filter: 'brightness(70%)' }}
+                >
                     <Image
                         width={400}
                         height={600}
@@ -53,6 +56,7 @@ const Card: React.FC<CardProps> = ({ imageUrl, itemName, price, id }) => {
                             transition-transform 
                             duration-200
                             rounded-md
+                            object-cover
                         '
                     />
                 </motion.div>
