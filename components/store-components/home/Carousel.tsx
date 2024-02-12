@@ -70,11 +70,11 @@ const Carousel: React.FC<CarouselProps> = ({ itemsInformation }) => {
                     </div>
                 </button>
                 <motion.div className='w-fit flex' animate={controls}>
-                    {itemsInformation.map((item, idx) => (
+                    {itemsInformation.map((item) => (
                         <Card
                             key={item.id}
                             id={item.id}
-                            imageUrl={LOCALMODELIMAGES[idx]}
+                            imageUrl={item.imageUrl}
                             itemName={item.name}
                             price={item.price}
                         />

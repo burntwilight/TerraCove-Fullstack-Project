@@ -19,7 +19,7 @@ const ReviewItem: React.FC<ReviewItemsProps> = ({
 }) => {
     const splitName = customerName.split(' ');
     return (
-        <div className='flex flex-col items-center px-8'>
+        <div className='flex flex-col items-center px-8 h-full'>
             <Avatar className='h-24 w-24 sm:h-32 sm:w-32'>
                 <AvatarImage src={imgUrl} alt='Image' />
                 <AvatarFallback className='bg-white'>
@@ -27,7 +27,7 @@ const ReviewItem: React.FC<ReviewItemsProps> = ({
                 </AvatarFallback>
             </Avatar>
             <h2
-                className='text-xl text-center pt-2'
+                className='text-xl text-center pt-2 whitespace-nowrap'
                 style={{
                     transform: isInView ? 'none' : 'translateY(100px)',
                     opacity: isInView ? 1 : 0,
@@ -38,7 +38,7 @@ const ReviewItem: React.FC<ReviewItemsProps> = ({
                 {customerName}
             </h2>
             <p
-                className='text-center text-sm max-w-[200px] text-ellipsis line-clamp-2'
+                className='text-center text-sm max-w-[200px] text-ellipsis line-clamp-2 my-auto'
                 style={{
                     transform: isInView ? 'none' : 'translateY(100px)',
                     opacity: isInView ? 1 : 0,

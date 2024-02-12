@@ -4,9 +4,10 @@ import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import ReviewItem from './ReviewItem';
 import LOCALAVATARIMAGES from '@/constants/localAvatarImages';
+import { Reviews } from '@prisma/client';
 
 interface ReviewSectionProps {
-    reviews: any;
+    reviews: Reviews[];
 }
 
 const ReviewSection: React.FC<ReviewSectionProps> = ({ reviews }) => {
@@ -43,13 +44,13 @@ const ReviewSection: React.FC<ReviewSectionProps> = ({ reviews }) => {
                                     <ReviewItem
                                         customerName={review.customerName}
                                         review={review.review}
-                                        imgUrl={LOCALAVATARIMAGES[index]}
+                                        imgUrl={review.avatarImageUrl}
                                         isInView={isInView}
                                     />
                                 </li>
                             ))}
                             {reviews.map((review: any, index: number) => (
-                                <li key={index + reviews.length + 1}>
+                                <li key={index + review.id}>
                                     <ReviewItem
                                         customerName={review.customerName}
                                         review={review.review}
