@@ -45,7 +45,7 @@ const Summary = () => {
             <div className='mt-2'>
                 <ul>
                     {items.map((item) => (
-                        <li className='flex items-center'>
+                        <li key={item.id} className='flex items-center'>
                             {/* <span>{item.quantity}</span> */}
                             <span className='flex-1 '>
                                 <span className='text-xs'>{'x 1'}</span>{' '}
