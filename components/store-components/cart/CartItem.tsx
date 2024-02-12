@@ -45,9 +45,9 @@ const CartItem: React.FC<CartItemProps> = ({ data }) => {
                     </div>
 
                     <div className='mt-1 flex text-sm'>
-                        <p className=''>{'Temporary'}</p>
+                        <p className=''>{''}</p>
                         <p className='ml-4 border-l border-foreground pl-4 '>
-                            {'Temporary'}
+                            {''}
                         </p>
                     </div>
                     <Currency value={data.price} />

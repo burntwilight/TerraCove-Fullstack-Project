@@ -42,6 +42,20 @@ const Summary = () => {
             <h2 className='text-lg font-medium text-foreground'>
                 Order summary
             </h2>
+            <div className='mt-2'>
+                <ul>
+                    {items.map((item) => (
+                        <li className='flex items-center'>
+                            {/* <span>{item.quantity}</span> */}
+                            <span className='flex-1 '>
+                                <span className='text-xs'>{'x 1'}</span>{' '}
+                                {item.name}
+                            </span>
+                            <Currency value={item.price} />
+                        </li>
+                    ))}
+                </ul>
+            </div>
             <div className='mt-6 space-y-4'>
                 <div className='flex items-center justify-between border-t border-foreground pt-4'>
                     <div className='text-base font-medium text-foreground'>
